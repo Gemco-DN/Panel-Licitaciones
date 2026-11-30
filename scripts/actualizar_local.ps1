@@ -1,4 +1,4 @@
-# Toma el Excel que OneDrive sincroniza desde SharePoint en este PC, regenera
+﻿# Toma el Excel que OneDrive sincroniza desde SharePoint en este PC, regenera
 # data/data.json y lo sube a GitHub si cambió. Lo ejecuta la tarea programada
 # "Panel Licitaciones" (ver instalar_tarea.ps1). Deja registro en logs/actualizar.log.
 param(

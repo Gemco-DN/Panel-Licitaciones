@@ -1,4 +1,4 @@
-# Instala (o reinstala) la tarea programada que actualiza el panel cada 30 minutos.
+﻿# Instala (o reinstala) la tarea programada que actualiza el panel cada 30 minutos.
 # Uso:  powershell -ExecutionPolicy Bypass -File scripts\instalar_tarea.ps1 -Excel "C:\...\DN-PL-Licitaciones 2027-1.0.xlsx"
 param(
   [Parameter(Mandatory = $true)][string]$Excel,
