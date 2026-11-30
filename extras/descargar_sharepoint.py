@@ -1,20 +1,20 @@
 """
 Descarga el Excel de licitaciones desde SharePoint usando Microsoft Graph
-(credenciales de aplicación de Azure / Entra ID). Lo usa el workflow de GitHub Actions.
+(credenciales de aplicación de Entra ID). Lo usa el workflow de GitHub Actions.
 
-Variables de entorno (se cargan como Secrets en GitHub):
-  AZURE_TENANT_ID      Id del tenant de GEMCO
-  AZURE_CLIENT_ID      Id de la app registrada
-  AZURE_CLIENT_SECRET  Secreto de la app
-  SP_HOST              ej: gemco.sharepoint.com
-  SP_SITE_PATH         ej: /sites/Licitaciones2026
-  SP_FILE_PATH         ruta dentro de "Documentos", ej: Seguimiento/DN-PL-Licitaciones 2027-1.0.xlsx
+Mismo método y mismos nombres de secrets que el panel anterior (Gemco-DN/Panel-Licitaciones),
+así que sirve la misma app de Azure:
+  SP_TENANT_ID      Id del tenant de GEMCO
+  SP_CLIENT_ID      Id de la app registrada
+  SP_CLIENT_SECRET  Secreto de la app
+  SP_FILE_URL       Enlace para compartir del Excel en SharePoint
 
 Uso: python scripts/descargar_sharepoint.py salida.xlsx
 """
+import base64
 import os
 import sys
-import urllib.parse
+import time
 
 import requests
 
@@ -30,11 +30,11 @@ def env(nombre):
 
 def token():
     r = requests.post(
-        f"https://login.microsoftonline.com/{env('AZURE_TENANT_ID')}/oauth2/v2.0/token",
+        f"https://login.microsoftonline.com/{env('SP_TENANT_ID')}/oauth2/v2.0/token",
         data={
             "grant_type": "client_credentials",
-            "client_id": env("AZURE_CLIENT_ID"),
-            "client_secret": env("AZURE_CLIENT_SECRET"),
+            "client_id": env("SP_CLIENT_ID"),
+            "client_secret": env("SP_CLIENT_SECRET"),
             "scope": "https://graph.microsoft.com/.default",
         },
         timeout=30,
@@ -43,26 +43,35 @@ def token():
     return r.json()["access_token"]
 
 
-def main():
-    salida = sys.argv[1] if len(sys.argv) > 1 else "licitaciones.xlsx"
+def descargar(salida):
     h = {"Authorization": f"Bearer {token()}"}
-
-    site = requests.get(f"{GRAPH}/sites/{env('SP_HOST')}:{env('SP_SITE_PATH')}", headers=h, timeout=30)
-    site.raise_for_status()
-    site_id = site.json()["id"]
-
-    ruta = urllib.parse.quote(env("SP_FILE_PATH").strip("/"))
-    meta = requests.get(f"{GRAPH}/sites/{site_id}/drive/root:/{ruta}", headers=h, timeout=30)
+    share_id = "u!" + base64.urlsafe_b64encode(env("SP_FILE_URL").encode()).decode().rstrip("=")
+    meta = requests.get(f"{GRAPH}/shares/{share_id}/driveItem", headers=h, timeout=30)
     meta.raise_for_status()
     info = meta.json()
     print(f"Archivo: {info['name']}  modificado: {info['lastModifiedDateTime']}  "
           f"por: {info.get('lastModifiedBy', {}).get('user', {}).get('displayName', '?')}")
-
-    contenido = requests.get(f"{GRAPH}/sites/{site_id}/drive/root:/{ruta}:/content", headers=h, timeout=120)
-    contenido.raise_for_status()
+    if "@microsoft.graph.downloadUrl" in info:
+        r = requests.get(info["@microsoft.graph.downloadUrl"], timeout=120)
+    else:
+        r = requests.get(
+            f"{GRAPH}/drives/{info['parentReference']['driveId']}/items/{info['id']}/content",
+            headers=h, timeout=120)
+    r.raise_for_status()
     with open(salida, "wb") as f:
-        f.write(contenido.content)
-    print(f"Descargado -> {salida} ({len(contenido.content):,} bytes)")
+        f.write(r.content)
+    print(f"Descargado -> {salida} ({len(r.content):,} bytes)")
+
+
+def main():
+    salida = sys.argv[1] if len(sys.argv) > 1 else "licitaciones.xlsx"
+    for intento in range(1, 4):
+        try:
+            return descargar(salida)
+        except requests.RequestException as e:
+            print(f"[intento {intento}/3] {e}", file=sys.stderr)
+            time.sleep(5)
+    raise SystemExit("No se pudo descargar el Excel")
 
 
 if __name__ == "__main__":

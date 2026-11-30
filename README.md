@@ -58,9 +58,9 @@ Para cambiar el Excel o la frecuencia, volver a correr `instalar_tarea.ps1`. Par
 
 ### Más adelante: sin depender de un PC
 En `extras/` quedan el workflow de GitHub Actions y el script de descarga por Microsoft Graph.
-Requiere que TI registre una app en Entra ID con permiso `Sites.Selected` (solo lectura del sitio)
-y cargar en GitHub los secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`,
-`SP_HOST`, `SP_SITE_PATH`, `SP_FILE_PATH`. Para activarlo: mover `extras/actualizar-datos.yml` a
+Usa la misma app de Azure y los mismos secrets que el panel anterior (`Gemco-DN/Panel-Licitaciones`):
+`SP_TENANT_ID`, `SP_CLIENT_ID`, `SP_CLIENT_SECRET` y `SP_FILE_URL` (enlace para compartir del Excel nuevo).
+Hay que pedir esos valores a quien configuró el panel anterior y cargarlos en este repo. Para activarlo: mover `extras/actualizar-datos.yml` a
 `.github/workflows/` y `extras/descargar_sharepoint.py` a `scripts/`, y desinstalar la tarea local.
 
 ## Prueba local

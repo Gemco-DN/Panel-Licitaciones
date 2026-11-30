@@ -12,6 +12,7 @@ import unicodedata
 import warnings
 from datetime import datetime, date, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import openpyxl
 
@@ -148,7 +149,7 @@ def main():
         licitaciones.append(item)
 
     data = {
-        "generado": datetime.now().isoformat(timespec="minutes"),
+        "generado": datetime.now(ZoneInfo("America/Santiago")).replace(tzinfo=None).isoformat(timespec="minutes"),
         "fuente": origen.name,
         "licitaciones": licitaciones,
     }

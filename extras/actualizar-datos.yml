@@ -23,16 +23,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install openpyxl requests
+      - run: pip install openpyxl requests tzdata
 
       - name: Descargar Excel desde SharePoint
         env:
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-          SP_HOST: ${{ secrets.SP_HOST }}
-          SP_SITE_PATH: ${{ secrets.SP_SITE_PATH }}
-          SP_FILE_PATH: ${{ secrets.SP_FILE_PATH }}
+          SP_TENANT_ID: ${{ secrets.SP_TENANT_ID }}
+          SP_CLIENT_ID: ${{ secrets.SP_CLIENT_ID }}
+          SP_CLIENT_SECRET: ${{ secrets.SP_CLIENT_SECRET }}
+          SP_FILE_URL: ${{ secrets.SP_FILE_URL }}
         run: python scripts/descargar_sharepoint.py "$RUNNER_TEMP/licitaciones.xlsx"
 
       - name: Generar data.json
