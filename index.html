@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEMCO · Licitaciones · Panel de seguimiento</title>
+<style>
+  :root{
+    --azul:#0b3fd1; --azul-osc:#0a2a8f; --tinta:#0f1b33; --gris:#5b6578; --linea:#e3e8f0;
+    --fondo:#f4f6fa; --card:#fff; --verde:#1f9d55; --naranja:#e8862a; --rojo:#d64545; --celeste:#3aa0e8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--fondo);color:var(--tinta);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  header{display:flex;align-items:center;gap:24px;padding:14px 32px;color:#fff;
+    background:linear-gradient(90deg,var(--azul-osc),var(--azul))}
+  .logo{font-weight:800;font-size:22px;letter-spacing:.5px}
+  .logo span{color:#7fb2ff}
+  .sub{opacity:.85;font-size:14px;border-left:1px solid rgba(255,255,255,.35);padding-left:20px}
+  .act{margin-left:auto;text-align:right;font-family:Consolas,monospace;font-size:12px;opacity:.9}
+  .act b{display:block;font-size:15px}
+  nav{display:flex;gap:6px}
+  nav button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+  nav button.on{background:#fff;color:var(--azul)}
+  main{padding:20px 32px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .kpi{background:var(--card);border-radius:10px;padding:14px 18px;display:flex;gap:14px;align-items:center;
+    box-shadow:0 1px 2px rgba(15,27,51,.06)}
+  .kpi i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}
+  .kpi small{display:block;color:var(--gris);font-size:12px}
+  .kpi b{font-size:28px;line-height:1.1}
+  .k1 i{background:#e3f6ec;color:var(--verde)} .k2 i{background:#fdf0e2;color:var(--naranja)}
+  .k3 i{background:#fde8e8;color:var(--rojo)}  .k4 i{background:#e4f1fc;color:var(--celeste)}
+  .panel{background:var(--card);border-radius:10px;padding:16px 20px;box-shadow:0 1px 2px rgba(15,27,51,.06)}
+  .ptitle{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .ptitle h2{margin:0;font-size:16px;letter-spacing:.5px;text-transform:uppercase}
+  .pill{background:var(--azul);color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+  .ptitle small{color:var(--gris)}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  th{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--gris);text-align:left;font-weight:600;
+    padding:8px 10px;border-bottom:1px solid var(--linea)}
+  td{padding:12px 10px;border-bottom:1px solid var(--linea);font-size:14px;vertical-align:middle}
+  td.id{font-family:Consolas,monospace;font-size:12.5px;color:var(--gris);border-left:4px solid var(--verde)}
+  tr.u2 td.id{border-left-color:var(--rojo)} tr.u3 td.id{border-left-color:var(--naranja)}
+  .linea{color:var(--azul);font-size:12px;font-weight:600}
+  .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cli{font-weight:600;text-transform:uppercase}
+  .eq{font-size:12.5px;text-transform:uppercase;color:#2b3550}
+  .cierre{font-family:Consolas,monospace;font-size:13px}
+  .cierre small{display:block;font-family:inherit;font-size:11.5px;color:var(--gris)}
+  tr.u2 .cierre small{color:var(--rojo);font-weight:600} tr.u3 .cierre small{color:var(--naranja)}
+  .gar{font-size:11px;background:#e4f1fc;color:#0a5aa0;border-radius:4px;padding:1px 6px;margin-left:6px}
+  .vacio{padding:40px;text-align:center;color:var(--gris)}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .dots span{width:22px;height:4px;border-radius:2px;background:var(--linea)} .dots span.on{background:var(--azul)}
+  /* análisis */
+  .filtros{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .filtros label{font-size:11px;text-transform:uppercase;color:var(--gris);display:flex;flex-direction:column;gap:4px}
+  .filtros select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;min-width:180px;background:#fff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .bar{display:grid;grid-template-columns:200px 1fr 40px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+  .bar .t{text-align:right;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .b{height:18px;background:#eef1f6;border-radius:3px;overflow:hidden}
+  .bar .b div{height:100%;background:var(--azul)}
+  .bar .n{font-weight:700}
+  .oculto{display:none}
+  @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">GEMCO<span>·</span></div>
+  <div class="sub">Licitaciones · Panel de seguimiento</div>
+  <nav>
+    <button data-vista="tv" class="on">Seguimiento</button>
+    <button data-vista="analisis">Análisis</button>
+  </nav>
+  <div class="act">Actualizado<b id="actualizado">—</b></div>
+</header>
+
+<main>
+  <section class="kpis">
+    <div class="kpi k1"><i>✓</i><div><small>Confirmadas</small><b id="kConf">0</b><small>cierran en los próximos 20 días</small></div></div>
+    <div class="kpi k2"><i>?</i><div><small>Por confirmar</small><b id="kPend">0</b><small>pendientes de estado</small></div></div>
+    <div class="kpi k3"><i>!</i><div><small>Cierran en ≤2 días</small><b id="kUrg">0</b><small>requieren atención</small></div></div>
+    <div class="kpi k4"><i>$</i><div><small>Requieren garantía</small><b id="kGar">0</b><small>de seriedad de oferta</small></div></div>
+  </section>
+
+  <section id="vTv" class="panel">
+    <div class="ptitle"><h2 id="tTitulo">Confirmadas</h2><span class="pill" id="tTotal">0</span><small id="tPag"></small></div>
+    <table>
+      <colgroup><col style="width:13%"><col style="width:11%"><col style="width:22%"><col style="width:24%"><col style="width:15%"><col style="width:15%"></colgroup>
+      <thead><tr><th>ID</th><th>Línea</th><th>Cliente</th><th>Licitación</th><th>Cierre</th><th>Vendedor</th></tr></thead>
+      <tbody id="tBody"></tbody>
+    </table>
+    <div class="dots" id="tDots"></div>
+  </section>
+
+  <section id="vAnalisis" class="oculto">
+    <div class="filtros">
+      <label>Vendedor<select id="fVend"></select></label>
+      <label>Línea de negocio<select id="fLinea"></select></label>
+      <label>Año de cierre<select id="fAnio"></select></label>
+      <label>Mes de cierre<select id="fMes"></select></label>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="ptitle"><h2>Estado de las licitaciones</h2></div><div id="gEstado"></div></div>
+      <div class="panel"><div class="ptitle"><h2>Motivos de descarte</h2></div><div id="gMotivo"></div></div>
+      <div class="panel"><div class="ptitle"><h2>Por línea de negocio</h2></div><div id="gLinea"></div></div>
+      <div class="panel"><div class="ptitle"><h2>Por responsable de licitación</h2></div><div id="gResp"></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const CFG = {
+  ventanaDias: 20,        // confirmadas que cierran dentro de N días
+  filasPorPagina: 6,
+  segundosPorPagina: 15,
+  minutosRecarga: 5,      // vuelve a leer data.json
+};
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const normEstado = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+
+let DATA = [], pantallas = [], iPantalla = 0, iPagina = 0, timer = null;
+
+async function cargar(){
+  try{
+    const r = await fetch("data/data.json?t=" + Date.now(), {cache:"no-store"});
+    const j = await r.json();
+    DATA = j.licitaciones.map(l => ({...l, cierre: l.f_cierre ? new Date(l.f_cierre) : null}));
+    const g = new Date(j.generado);
+    $("actualizado").textContent = isNaN(g) ? j.generado :
+      `${g.getFullYear()}-${String(g.getMonth()+1).padStart(2,"0")}-${String(g.getDate()).padStart(2,"0")} ${String(g.getHours()).padStart(2,"0")}:${String(g.getMinutes()).padStart(2,"0")}`;
+    armar();
+    llenarFiltros();
+    analisis();
+  }catch(e){
+    console.error(e);
+    $("tBody").innerHTML = `<tr><td colspan="6" class="vacio">No se pudo leer data/data.json</td></tr>`;
+  }
+}
+
+function diasHasta(d){
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const x = new Date(d); x.setHours(0,0,0,0);
+  return Math.round((x - hoy) / 864e5);
+}
+
+function armar(){
+  const ahora = new Date();
+  const abiertas = DATA.filter(l => l.cierre && l.cierre >= ahora).sort((a,b) => a.cierre - b.cierre);
+  const conf  = abiertas.filter(l => normEstado(l.estado) === "confirmada" && diasHasta(l.cierre) <= CFG.ventanaDias);
+  const pend  = abiertas.filter(l => normEstado(l.estado) === "sin confirmar");
+  const urg   = abiertas.filter(l => normEstado(l.estado) !== "descartada" && diasHasta(l.cierre) <= 2);
+  const gar   = abiertas.filter(l => normEstado(l.estado) !== "descartada" && l.garantia?.requiere);
+
+  $("kConf").textContent = conf.length; $("kPend").textContent = pend.length;
+  $("kUrg").textContent = urg.length;   $("kGar").textContent = gar.length;
+
+  pantallas = [
+    {titulo:"Confirmadas", filas:conf},
+    {titulo:"Por confirmar", filas:pend},
+    {titulo:"Cierran en ≤2 días", filas:urg},
+  ].filter((p,i) => i === 0 || p.filas.length);   // Confirmadas siempre; el resto solo si hay datos
+  if (iPantalla >= pantallas.length) { iPantalla = 0; iPagina = 0; }
+  pintar();
+  clearInterval(timer);
+  timer = setInterval(avanzar, CFG.segundosPorPagina * 1000);
+}
+
+function avanzar(){
+  const p = pantallas[iPantalla];
+  const paginas = Math.max(1, Math.ceil(p.filas.length / CFG.filasPorPagina));
+  if (++iPagina >= paginas){ iPagina = 0; iPantalla = (iPantalla + 1) % pantallas.length; }
+  pintar();
+}
+
+function fmtCierre(d){
+  const h = d.getHours(), m = String(d.getMinutes()).padStart(2,"0");
+  const hora = (h === 0 && m === "00") ? "" : `, ${String(h%12||12).padStart(2,"0")}:${m} ${h<12?"a.m.":"p.m."}`;
+  return `${String(d.getDate()).padStart(2,"0")}-${MESES[d.getMonth()].slice(0,3)}${hora}`;
+}
+
+function pintar(){
+  const p = pantallas[iPantalla];
+  const paginas = Math.max(1, Math.ceil(p.filas.length / CFG.filasPorPagina));
+  const filas = p.filas.slice(iPagina*CFG.filasPorPagina, (iPagina+1)*CFG.filasPorPagina);
+  $("tTitulo").textContent = p.titulo;
+  $("tTotal").textContent = p.filas.length;
+  $("tPag").textContent = `Pantalla ${iPantalla+1}/${pantallas.length}` + (paginas > 1 ? ` · página ${iPagina+1}/${paginas}` : "");
+  $("tBody").innerHTML = filas.length ? filas.map(l => {
+    const d = diasHasta(l.cierre);
+    const cls = d <= 2 ? "u2" : d <= 3 ? "u3" : "";
+    const txt = d === 0 ? "Cierra hoy" : d === 1 ? "Cierra mañana" : `Cierra en ${d} días`;
+    return `<tr class="${cls}">
+      <td class="id">${esc(l.id)}</td>
+      <td class="linea clamp">${esc(l.linea)}</td>
+      <td><div class="cli clamp">${esc(l.cliente)}</div></td>
+      <td><div class="eq clamp">${esc(l.nombre)}</div></td>
+      <td class="cierre">${fmtCierre(l.cierre)}${l.garantia?.requiere ? '<span class="gar">garantía</span>' : ""}<small>${txt}</small></td>
+      <td>${esc(l.vendedor)}</td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="vacio">Sin licitaciones en esta categoría</td></tr>`;
+  $("tDots").innerHTML = pantallas.map((_,i) => `<span class="${i===iPantalla?"on":""}"></span>`).join("");
+}
+
+/* ---------- Análisis ---------- */
+function opciones(sel, valores, todos="Todos"){
+  const prev = sel.value;
+  sel.innerHTML = `<option value="">${todos}</option>` + valores.map(v => `<option value="${esc(v.v)}">${esc(v.t)}</option>`).join("");
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+function llenarFiltros(){
+  const uniq = k => [...new Set(DATA.map(l => l[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+  opciones($("fVend"),  uniq("vendedor").map(v => ({v, t:v})));
+  opciones($("fLinea"), uniq("linea").map(v => ({v, t:v})), "Todas");
+  const anios = [...new Set(DATA.filter(l=>l.cierre).map(l => l.cierre.getFullYear()))].sort();
+  opciones($("fAnio"), anios.map(a => ({v:a, t:a})));
+  opciones($("fMes"),  MESES.map((m,i) => ({v:i, t:m})));
+}
+function barras(cont, pares){
+  const max = Math.max(1, ...pares.map(p => p[1]));
+  $(cont).innerHTML = pares.length ? pares.map(([t,n]) =>
+    `<div class="bar"><span class="t" title="${esc(t)}">${esc(t)}</span><span class="b"><div style="width:${n/max*100}%"></div></span><span class="n">${n}</span></div>`
+  ).join("") : `<div class="vacio">Sin datos</div>`;
+}
+function contar(arr, k){
+  const m = {}; arr.forEach(l => { const v = l[k] || "Sin información"; m[v] = (m[v]||0) + 1; });
+  return Object.entries(m).sort((a,b) => b[1]-a[1]);
+}
+function analisis(){
+  const v = $("fVend").value, li = $("fLinea").value, a = $("fAnio").value, m = $("fMes").value;
+  const f = DATA.filter(l =>
+    (!v || l.vendedor === v) && (!li || l.linea === li) &&
+    (!a || (l.cierre && l.cierre.getFullYear() == a)) &&
+    (!m || (l.cierre && l.cierre.getMonth() == m)));
+  barras("gEstado", contar(f, "estado"));
+  barras("gMotivo", contar(f.filter(l => normEstado(l.estado) === "descartada"), "motivo_descarte")
+    .sort((x,y) => x[0].localeCompare(y[0], "es", {numeric:true})));
+  barras("gLinea", contar(f, "linea"));
+  barras("gResp", contar(f, "resp_licitacion"));
+}
+["fVend","fLinea","fAnio","fMes"].forEach(id => $(id).addEventListener("change", analisis));
+
+/* ---------- Vistas ---------- */
+function vista(n){
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.vista === n));
+  $("vTv").classList.toggle("oculto", n !== "tv");
+  $("vAnalisis").classList.toggle("oculto", n !== "analisis");
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => vista(b.dataset.vista)));
+if (new URLSearchParams(location.search).get("vista") === "analisis") vista("analisis");
+
+cargar();
+setInterval(cargar, CFG.minutosRecarga * 60 * 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+name: Actualizar datos desde SharePoint
+
+on:
+  schedule:
+    # cada 30 min, lunes a viernes, 08:00-20:00 hora Chile (UTC-3) = 11:00-23:00 UTC
+    - cron: "*/30 11-23 * * 1-5"
+  workflow_dispatch: {}   # botón "Run workflow" para actualizar a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install openpyxl requests
+
+      - name: Descargar Excel desde SharePoint
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          SP_HOST: ${{ secrets.SP_HOST }}
+          SP_SITE_PATH: ${{ secrets.SP_SITE_PATH }}
+          SP_FILE_PATH: ${{ secrets.SP_FILE_PATH }}
+        run: python scripts/descargar_sharepoint.py "$RUNNER_TEMP/licitaciones.xlsx"
+
+      - name: Generar data.json
+        run: python scripts/build_data.py "$RUNNER_TEMP/licitaciones.xlsx" data/data.json
+
+      - name: Publicar si hubo cambios
+        run: |
+          # ignora el cambio de la marca "generado" para no hacer commits vacíos
+          if git diff --quiet -I '"generado"' -- data/data.json; then
+            echo "Sin cambios en los datos."
+            exit 0
+          fi
+          git config user.name  "panel-bot"
+          git config user.email "panel-bot@users.noreply.github.com"
+          git add data/data.json
+          git commit -m "Datos actualizados $(TZ=America/Santiago date '+%Y-%m-%d %H:%M')"
+          git push

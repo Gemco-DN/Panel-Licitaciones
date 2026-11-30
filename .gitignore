@@ -1,0 +1,6 @@
+# El Excel no se sube al repo: solo se publica data/data.json
+*.xlsx
+~$*
+__pycache__/
+logs/
+scripts/config_excel.txt
