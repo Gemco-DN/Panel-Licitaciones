@@ -206,7 +206,7 @@ function pintar(){
     const txt = d === 0 ? "Cierra hoy" : d === 1 ? "Cierra mañana" : `Cierra en ${d} días`;
     return `<tr class="${cls}">
       <td class="id">${esc(l.id)}</td>
-      <td class="linea clamp">${esc(l.linea)}</td>
+      <td><div class="linea clamp">${esc(l.linea)}</div></td>
       <td><div class="cli clamp">${esc(l.cliente)}</div></td>
       <td><div class="eq clamp">${esc(l.nombre)}</div></td>
       <td class="cierre">${fmtCierre(l.cierre)}${l.garantia?.requiere ? '<span class="gar">garantía</span>' : ""}<small>${txt}</small></td>
