@@ -64,6 +64,9 @@
   .bar .b div{height:100%;background:var(--azul)}
   .bar .n{font-weight:700}
   .oculto{display:none}
+  body.demo header::after{content:"DATOS DE MUESTRA";position:absolute;left:50%;transform:translateX(-50%);
+    background:#ffcc00;color:#000;font-weight:800;font-size:13px;letter-spacing:1px;padding:4px 14px;border-radius:4px}
+  header{position:relative}
   @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -126,12 +129,18 @@ const normEstado = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerC
 
 let DATA = [], pantallas = [], iPantalla = 0, iPagina = 0, timer = null;
 
+const DEMO = new URLSearchParams(location.search).has("demo");
+if (DEMO) document.body.classList.add("demo");
+
 async function cargar(){
   try{
-    const r = await fetch("data/data.json?t=" + Date.now(), {cache:"no-store"});
+    const r = await fetch((DEMO ? "data/demo.json" : "data/data.json") + "?t=" + Date.now(), {cache:"no-store"});
     const j = await r.json();
-    DATA = j.licitaciones.map(l => ({...l, cierre: l.f_cierre ? new Date(l.f_cierre) : null}));
-    const g = new Date(j.generado);
+    // en demo, las fechas se desplazan para que siempre queden relativas a hoy
+    const desfase = DEMO ? Date.now() - new Date(j.generado).getTime() : 0;
+    if (DEMO) j.generado = new Date().toISOString().slice(0,16);
+    DATA = j.licitaciones.map(l => ({...l, cierre: l.f_cierre ? new Date(new Date(l.f_cierre).getTime() + desfase) : null}));
+    const g = DEMO ? new Date() : new Date(j.generado);
     $("actualizado").textContent = isNaN(g) ? j.generado :
       `${g.getFullYear()}-${String(g.getMonth()+1).padStart(2,"0")}-${String(g.getDate()).padStart(2,"0")} ${String(g.getHours()).padStart(2,"0")}:${String(g.getMinutes()).padStart(2,"0")}`;
     armar();
