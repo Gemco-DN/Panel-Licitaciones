@@ -80,21 +80,23 @@
   .ptitle small.r{margin-left:auto}
   /* barras horizontales (simples o apiladas por estado) */
   .filas{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
-  .fila{display:grid;grid-template-columns:minmax(110px,42%) 1fr 58px;gap:8px;align-items:center;font-size:13px;min-height:0}
-  .fila .t{text-align:right;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fila{display:grid;grid-template-columns:minmax(120px,48%) 1fr 62px;gap:8px;align-items:center;font-size:14px;min-height:0}
+  /* nombres largos pasan a 2 líneas en vez de cortarse */
+  .fila .t{text-align:right;color:var(--tinta);line-height:1.15;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .fila .n{font-weight:700;font-variant-numeric:tabular-nums}
   .fila .n small{font-weight:400;color:var(--gris);margin-left:4px}
   .pista{display:flex;gap:2px;height:min(22px,70%);min-height:12px}
   .seg{height:100%;min-width:3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;overflow:hidden}
   .seg:first-child{border-radius:4px 0 0 4px} .seg:last-child{border-radius:0 4px 4px 0} .seg:only-child{border-radius:4px}
   /* torta de estados */
-  .dona{flex:1;min-height:0;display:flex;align-items:center;gap:20px}
-  .dona svg{height:100%;max-height:230px;max-width:48%;aspect-ratio:1;flex:none}
+  .dona{flex:1;min-height:0;display:flex;align-items:center;gap:16px}
+  .dona svg{height:100%;max-height:210px;max-width:38%;aspect-ratio:1;flex:none}
   .dona .c1{font-size:20px;font-weight:800;fill:var(--tinta)} .dona .c2{font-size:5.5px;fill:var(--gris);letter-spacing:.3px}
-  .dl{display:flex;flex-direction:column;gap:10px;font-size:14px;flex:1;min-width:0}
-  .dl div{display:flex;align-items:baseline;gap:8px;min-width:0}
-  .dl span.k{min-width:0} .dl span.k span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dl b{margin-left:auto;font-variant-numeric:tabular-nums} .dl small{color:var(--gris);width:38px;text-align:right;flex:none}
+  .dl{display:flex;flex-direction:column;gap:12px;font-size:16px;flex:1;min-width:0}
+  .dl div{display:flex;align-items:center;gap:8px;min-width:0}
+  .dl span.k{min-width:0} .dl span.k span{line-height:1.15}   /* nombre completo; si no cabe, 2 líneas */
+  .dl b{margin-left:auto;font-size:17px;font-variant-numeric:tabular-nums} .dl small{color:var(--gris);width:40px;text-align:right;flex:none}
   /* columnas por mes */
   .cols{flex:1;min-height:0;display:flex;align-items:stretch;gap:8px;padding-top:4px;border-bottom:1px solid #c2c2c2}
   .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
