@@ -91,15 +91,15 @@
   /* torta de estados */
   .dona{flex:1;min-height:0;display:flex;align-items:center;gap:20px}
   .dona svg{height:100%;max-height:260px;aspect-ratio:1;flex:none}
-  .dona .c1{font-size:30px;font-weight:800;fill:var(--tinta)} .dona .c2{font-size:11px;fill:var(--gris);letter-spacing:.5px}
+  .dona .c1{font-size:20px;font-weight:800;fill:var(--tinta)} .dona .c2{font-size:5.5px;fill:var(--gris);letter-spacing:.3px}
   .dl{display:flex;flex-direction:column;gap:12px;font-size:15px;flex:1}
   .dl div{display:flex;align-items:baseline;gap:8px}
   .dl b{margin-left:auto;font-variant-numeric:tabular-nums} .dl small{color:var(--gris);width:42px;text-align:right}
   /* columnas por mes */
   .cols{flex:1;min-height:0;display:flex;align-items:stretch;gap:8px;padding-top:4px;border-bottom:1px solid #c2c2c2}
-  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
   .col .tot{text-align:center;font-weight:700;font-size:13px;margin-bottom:3px}
-  .col .barra{background:var(--azul);border-radius:4px 4px 0 0;min-height:2px}
+  .col .barra{background:var(--azul);border-radius:4px 4px 0 0;min-height:2px;width:70%;max-width:90px}
   .meses{display:flex;gap:8px;margin-top:6px}
   .meses span{flex:1;text-align:center;font-size:12px;color:var(--gris);white-space:nowrap}
   #tip{position:fixed;pointer-events:none;background:#0f1b33;color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;
@@ -340,8 +340,8 @@ function dona(cont, items, centro){
   }).join("");
   $(cont).innerHTML = `<div class="dona">
     <svg viewBox="0 0 100 100" role="img" aria-label="${esc(centro)}">${arcos}
-      <text x="50" y="52" text-anchor="middle" class="c1">${tot}</text>
-      <text x="50" y="63" text-anchor="middle" class="c2">${esc(centro)}</text></svg>
+      <text x="50" y="53" text-anchor="middle" class="c1">${tot}</text>
+      <text x="50" y="62" text-anchor="middle" class="c2">${esc(centro)}</text></svg>
     <div class="dl">${items.map(x => `<div><span class="k"><i class="sw" style="background:${x.c}"></i>${esc(x.t)}</span>
       <b>${x.n}</b><small>${pct(x.n, tot)}</small></div>`).join("")}</div></div>`;
 }
