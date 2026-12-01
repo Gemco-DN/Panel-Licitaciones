@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-01T11:00",
+ "generado": "2026-12-01T11:28",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -22,13 +22,7 @@
    "motivo_descarte": "2. Por EETT",
    "resp_descarte": "Katherine Cáceres",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "1500000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000102-35-LP26",
@@ -50,13 +44,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "1. Oferta económica no competitiva",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "1. Oferta económica no competitiva"
   },
   {
    "id": "9000103-08-LR26",
@@ -78,13 +66,7 @@
    "motivo_descarte": "3. Por presupuesto",
    "resp_descarte": "Lorena Troncoso",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "3000000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000104-21-LE26",
@@ -106,13 +88,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "800000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000105-14-LQ26",
@@ -134,13 +110,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "2. Falta de documento administrativo",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "2. Falta de documento administrativo"
   },
   {
    "id": "9000106-40-LP26",
@@ -162,13 +132,7 @@
    "motivo_descarte": "10. Sin experiencia/certificados",
    "resp_descarte": "Katherine Cáceres",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "2500000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000107-03-LR26",
@@ -190,13 +154,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "SI",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "40",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000108-17-LE26",
@@ -218,13 +176,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "120",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000109-29-LP26",
@@ -246,13 +198,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "SI",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000110-05-LR26",
@@ -274,13 +220,7 @@
    "motivo_descarte": "7. No se asiste a visita",
    "resp_descarte": "Paula Salinas",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "15000",
-    "moneda": "USD"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000111-11-LE26",
@@ -302,13 +242,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": "",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "30",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": ""
   },
   {
    "id": "9000112-26-LP26",
@@ -330,13 +264,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "En evaluación",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "2000000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000113-09-LQ26",
@@ -358,13 +286,7 @@
    "motivo_descarte": "8. No se entrega muestra",
    "resp_descarte": "Lorena Troncoso",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "50",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000114-33-LE26",
@@ -386,13 +308,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": "",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": ""
   },
   {
    "id": "9000115-18-LR26",
@@ -414,13 +330,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "6. Garantía no presentada o con errores",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "4000000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "6. Garantía no presentada o con errores"
   },
   {
    "id": "9000116-02-LP26",
@@ -442,13 +352,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": "",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "900000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": ""
   },
   {
    "id": "9000117-44-LE26",
@@ -470,13 +374,7 @@
    "motivo_descarte": "6. Error asignación",
    "resp_descarte": "Sin información",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000118-27-LR26",
@@ -498,13 +396,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": "",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": ""
   },
   {
    "id": "9000119-13-LP26",
@@ -526,13 +418,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "En evaluación",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "3500000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000120-06-LE26",
@@ -554,13 +440,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": "",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": ""
   },
   {
    "id": "9000121-15-LE26",
@@ -582,13 +462,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "SI",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "1800000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000122-07-LP26",
@@ -610,13 +484,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "4. Incumplimiento de EETT",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "4. Incumplimiento de EETT"
   },
   {
    "id": "9000123-22-LR26",
@@ -638,13 +506,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "5. Menor puntaje técnico/evaluación",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "60",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": "5. Menor puntaje técnico/evaluación"
   },
   {
    "id": "9000124-31-LE26",
@@ -666,13 +528,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "SI",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "2200000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000125-04-LQ26",
@@ -694,13 +550,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "3. Falta de documento técnico",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "3. Falta de documento técnico"
   },
   {
    "id": "9000126-19-LP26",
@@ -722,13 +572,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "6. Garantía no presentada o con errores",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "700000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "6. Garantía no presentada o con errores"
   },
   {
    "id": "9000127-28-LR26",
@@ -750,13 +594,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "SI",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "45",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000128-10-LE26",
@@ -778,13 +616,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "1. Oferta económica no competitiva",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "5000000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "1. Oferta económica no competitiva"
   },
   {
    "id": "9000129-36-LP26",
@@ -806,13 +638,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "11. Licitación declarada desierta",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "11. Licitación declarada desierta"
   },
   {
    "id": "9000130-13-LR26",
@@ -834,13 +660,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "2. Falta de documento administrativo",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "20000",
-    "moneda": "USD"
-   }
+   "motivo_no_adj": "2. Falta de documento administrativo"
   },
   {
    "id": "9000131-24-LE26",
@@ -862,13 +682,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "En evaluación",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "20",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000132-01-LP26",
@@ -890,13 +704,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "En evaluación",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000133-38-LQ26",
@@ -918,13 +726,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "7. Plazo de entrega",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "1500000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "7. Plazo de entrega"
   },
   {
    "id": "9000134-25-LE26",
@@ -946,13 +748,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "NO",
-   "motivo_no_adj": "9. Muestra no conforme",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "35",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": "9. Muestra no conforme"
   },
   {
    "id": "9000135-16-LR26",
@@ -974,13 +770,7 @@
    "motivo_descarte": "N/A",
    "resp_descarte": "",
    "adjudicada": "N/A",
-   "motivo_no_adj": "12. Licitación revocada",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "25",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": "12. Licitación revocada"
   },
   {
    "id": "9000136-30-LE26",
@@ -1002,13 +792,7 @@
    "motivo_descarte": "1. Falta de Stock",
    "resp_descarte": "Lorena Troncoso",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "3000000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000137-09-LP26",
@@ -1030,13 +814,7 @@
    "motivo_descarte": "3. Por presupuesto",
    "resp_descarte": "Paula Salinas",
    "adjudicada": "N/A",
-   "motivo_no_adj": "N/A",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": "N/A"
   },
   {
    "id": "9000138-42-LE26",
@@ -1058,13 +836,7 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": "",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "2500000",
-    "moneda": "CLP"
-   }
+   "motivo_no_adj": ""
   },
   {
    "id": "9000139-20-LR26",
@@ -1086,13 +858,7 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": "",
-   "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "18",
-    "moneda": "UF"
-   }
+   "motivo_no_adj": ""
   },
   {
    "id": "9000140-12-LQ26",
@@ -1114,13 +880,7 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": "",
-   "garantia": {
-    "requiere": false,
-    "tipo": "N/A",
-    "monto": "N/A",
-    "moneda": "N/A"
-   }
+   "motivo_no_adj": ""
   }
  ]
 }
