@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-01T10:20",
+ "generado": "2026-12-01T10:24",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -31,7 +31,7 @@
   {
    "id": "9000102-35-LP26",
    "linea": "Endoscopía consumibles",
-   "estado": "Descartada",
+   "estado": "Confirmada",
    "resp_licitacion": "Paula Salinas",
    "resp_producto": "Felipe Muñiz",
    "vendedor": "Camilo Jofré",
@@ -45,13 +45,13 @@
    "preguntas": "No realizadas",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "1. Falta de Stock",
-   "resp_descarte": "Jaime Alarcón",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "25",
-    "moneda": "UF"
+    "requiere": false,
+    "tipo": "N/A",
+    "monto": "N/A",
+    "moneda": "N/A"
    }
   },
   {
@@ -83,7 +83,7 @@
   {
    "id": "9000104-21-LE26",
    "linea": "Traumatología equipos",
-   "estado": "Descartada",
+   "estado": "Revocada",
    "resp_licitacion": "Andrea Montero",
    "resp_producto": "Fabiola Barriga",
    "vendedor": "Claudia Kiger",
@@ -97,8 +97,8 @@
    "preguntas": "Sin información",
    "visita": "SI",
    "muestras": "NO",
-   "motivo_descarte": "4. Dirigida",
-   "resp_descarte": "Paula Salinas",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
     "requiere": true,
     "tipo": "Boleta de garantía bancaria",
@@ -109,7 +109,7 @@
   {
    "id": "9000105-14-LQ26",
    "linea": "Dental consumibles",
-   "estado": "Descartada",
+   "estado": "Confirmada",
    "resp_licitacion": "Bárbara Martínez",
    "resp_producto": "Lorena Troncoso",
    "vendedor": "Cristian Pérez",
@@ -123,13 +123,13 @@
    "preguntas": "Realizadas",
    "visita": "NO",
    "muestras": "SI",
-   "motivo_descarte": "9. Sin respuesta del ejecutivo",
-   "resp_descarte": "Pendiente",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "10",
-    "moneda": "UF"
+    "requiere": false,
+    "tipo": "N/A",
+    "monto": "N/A",
+    "moneda": "N/A"
    }
   },
   {
@@ -161,7 +161,7 @@
   {
    "id": "9000107-03-LR26",
    "linea": "Cardiología consumibles",
-   "estado": "Descartada",
+   "estado": "Confirmada",
    "resp_licitacion": "Nicol Retamal",
    "resp_producto": "Felipe Muñiz",
    "vendedor": "Eglys Ramirez",
@@ -175,8 +175,8 @@
    "preguntas": "Pendiente",
    "visita": "SI",
    "muestras": "NO",
-   "motivo_descarte": "11. Plazo de entrega",
-   "resp_descarte": "Ana Oyarce",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
     "requiere": true,
     "tipo": "Boleta de garantía bancaria",
@@ -187,7 +187,7 @@
   {
    "id": "9000108-17-LE26",
    "linea": "Cardiología equipos",
-   "estado": "Descartada",
+   "estado": "Revocada",
    "resp_licitacion": "Andrea Montero",
    "resp_producto": "Catalina Perez",
    "vendedor": "Jaime Alarcón",
@@ -201,8 +201,8 @@
    "preguntas": "Sin información",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "3. Por presupuesto",
-   "resp_descarte": "Jaime Alarcón",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
     "requiere": true,
     "tipo": "Póliza",
@@ -213,7 +213,7 @@
   {
    "id": "9000109-29-LP26",
    "linea": "Esterilización consumibles",
-   "estado": "Descartada",
+   "estado": "Confirmada",
    "resp_licitacion": "Bárbara Martínez",
    "resp_producto": "Fabiola Barriga",
    "vendedor": "Valentina Berrueta",
@@ -227,13 +227,13 @@
    "preguntas": "Realizadas",
    "visita": "Sin información",
    "muestras": "SI",
-   "motivo_descarte": "5. No comercializado",
-   "resp_descarte": "Lorena Troncoso",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
-    "requiere": true,
-    "tipo": "Certificado de fianza",
-    "monto": "1200000",
-    "moneda": "CLP"
+    "requiere": false,
+    "tipo": "N/A",
+    "monto": "N/A",
+    "moneda": "N/A"
    }
   },
   {
@@ -265,22 +265,22 @@
   {
    "id": "9000111-11-LE26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Descartada",
+   "estado": "Sin confirmar",
    "resp_licitacion": "Nicol Retamal",
    "resp_producto": "Brenda Gonzales",
    "vendedor": "Sebastián Aldana",
    "nombre": "PRUEBA - Servicio de mantención preventiva y correctiva de equipos de esterilización",
    "cliente": "Hospital de Rancagua",
    "f_notificacion": "2026-11-14T00:00",
-   "f_confirmacion": "2026-11-17T10:48",
+   "f_confirmacion": null,
    "f_foro": "2026-11-21T15:00",
    "f_cierre": "2026-12-05T00:00",
-   "f_adjudicacion": "2026-12-25T12:00",
+   "f_adjudicacion": null,
    "preguntas": "Pendiente",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "10. Sin experiencia/certificados",
-   "resp_descarte": "Katherine Cáceres",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
     "requiere": true,
     "tipo": "Póliza",
@@ -291,7 +291,7 @@
   {
    "id": "9000112-26-LP26",
    "linea": "Endoscopía equipos",
-   "estado": "Descartada",
+   "estado": "Confirmada",
    "resp_licitacion": "Andrea Montero",
    "resp_producto": "Felipe Muñiz",
    "vendedor": "Luis Guajardo",
@@ -305,8 +305,8 @@
    "preguntas": "Sin información",
    "visita": "Sin información",
    "muestras": "NO",
-   "motivo_descarte": "4. Dirigida",
-   "resp_descarte": "Jaime Alarcón",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
     "requiere": true,
     "tipo": "Certificado de fianza",
@@ -343,33 +343,33 @@
   {
    "id": "9000114-33-LE26",
    "linea": "Dental equipos",
-   "estado": "Descartada",
+   "estado": "Sin confirmar",
    "resp_licitacion": "Paula Salinas",
    "resp_producto": "Fabiola Barriga",
    "vendedor": "Paula Salinas",
    "nombre": "PRUEBA - Adquisición de equipo de rayos X intraoral",
    "cliente": "Hospital de Iquique",
    "f_notificacion": "2026-11-18T00:00",
-   "f_confirmacion": "2026-11-21T10:48",
+   "f_confirmacion": null,
    "f_foro": "2026-11-25T15:00",
    "f_cierre": "2026-12-09T00:00",
-   "f_adjudicacion": "2026-12-29T12:00",
-   "preguntas": "No realizadas",
+   "f_adjudicacion": null,
+   "preguntas": "Pendiente",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "2. Por EETT",
-   "resp_descarte": "Ana Oyarce",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "15",
-    "moneda": "UF"
+    "requiere": false,
+    "tipo": "N/A",
+    "monto": "N/A",
+    "moneda": "N/A"
    }
   },
   {
    "id": "9000115-18-LR26",
    "linea": "Cardiología consumibles",
-   "estado": "Descartada",
+   "estado": "Confirmada",
    "resp_licitacion": "Nicol Retamal",
    "resp_producto": "Lorena Troncoso",
    "vendedor": "Sebastián Durán",
@@ -383,8 +383,8 @@
    "preguntas": "Pendiente",
    "visita": "Sin información",
    "muestras": "NO",
-   "motivo_descarte": "1. Falta de Stock",
-   "resp_descarte": "Pendiente",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
     "requiere": true,
     "tipo": "Certificado de fianza",
@@ -395,22 +395,22 @@
   {
    "id": "9000116-02-LP26",
    "linea": "Esterilización consumibles",
-   "estado": "Descartada",
+   "estado": "Sin confirmar",
    "resp_licitacion": "Andrea Montero",
    "resp_producto": "Brenda Gonzales",
    "vendedor": "Katherine Cáceres",
    "nombre": "PRUEBA - Suministro de papel grado médico y bolsas de esterilización",
    "cliente": "Hospital de Ovalle",
    "f_notificacion": "2026-11-22T00:00",
-   "f_confirmacion": "2026-11-25T09:36",
+   "f_confirmacion": null,
    "f_foro": "2026-11-29T15:00",
    "f_cierre": "2026-12-13T00:00",
-   "f_adjudicacion": "2027-01-02T12:00",
-   "preguntas": "Sin información",
+   "f_adjudicacion": null,
+   "preguntas": "Pendiente",
    "visita": "SI",
    "muestras": "NO",
-   "motivo_descarte": "3. Por presupuesto",
-   "resp_descarte": "Katherine Cáceres",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
     "requiere": true,
     "tipo": "Boleta de garantía bancaria",
@@ -438,42 +438,42 @@
    "motivo_descarte": "6. Error asignación",
    "resp_descarte": "Sin información",
    "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "8",
-    "moneda": "UF"
+    "requiere": false,
+    "tipo": "N/A",
+    "monto": "N/A",
+    "moneda": "N/A"
    }
   },
   {
    "id": "9000118-27-LR26",
    "linea": "Traumatología equipos",
-   "estado": "Descartada",
+   "estado": "Sin confirmar",
    "resp_licitacion": "Paula Salinas",
    "resp_producto": "Catalina Perez",
    "vendedor": "Alan Osorio",
    "nombre": "PRUEBA - Adquisición de arco en C para pabellón de traumatología",
    "cliente": "Hospital de Los Ángeles",
    "f_notificacion": "2026-11-26T00:00",
-   "f_confirmacion": "2026-11-29T12:00",
+   "f_confirmacion": null,
    "f_foro": "2026-12-03T15:00",
    "f_cierre": "2026-12-17T00:00",
-   "f_adjudicacion": "2027-01-06T12:00",
-   "preguntas": "No realizadas",
+   "f_adjudicacion": null,
+   "preguntas": "Pendiente",
    "visita": "Sin información",
    "muestras": "NO",
-   "motivo_descarte": "11. Plazo de entrega",
-   "resp_descarte": "Paula Salinas",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
-    "requiere": true,
-    "tipo": "Boleta de garantía bancaria",
-    "monto": "25000",
-    "moneda": "USD"
+    "requiere": false,
+    "tipo": "N/A",
+    "monto": "N/A",
+    "moneda": "N/A"
    }
   },
   {
    "id": "9000119-13-LP26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Descartada",
+   "estado": "Confirmada",
    "resp_licitacion": "Nicol Retamal",
    "resp_producto": "Fabiola Barriga",
    "vendedor": "Camilo Jofré",
@@ -487,8 +487,8 @@
    "preguntas": "Pendiente",
    "visita": "SI",
    "muestras": "NO",
-   "motivo_descarte": "9. Sin respuesta del ejecutivo",
-   "resp_descarte": "Jaime Alarcón",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
     "requiere": true,
     "tipo": "Certificado de fianza",
@@ -499,27 +499,27 @@
   {
    "id": "9000120-06-LE26",
    "linea": "Dental consumibles",
-   "estado": "Descartada",
+   "estado": "Sin confirmar",
    "resp_licitacion": "Andrea Montero",
    "resp_producto": "Lorena Troncoso",
    "vendedor": "Claudia Kiger",
    "nombre": "PRUEBA - Suministro de resinas compuestas y adhesivos dentales",
    "cliente": "Servicio de Salud Araucanía Sur",
    "f_notificacion": "2026-12-01T00:00",
-   "f_confirmacion": "2026-12-04T10:48",
+   "f_confirmacion": null,
    "f_foro": "2026-12-08T15:00",
    "f_cierre": "2026-12-22T00:00",
-   "f_adjudicacion": "2027-01-11T12:00",
-   "preguntas": "Sin información",
+   "f_adjudicacion": null,
+   "preguntas": "Pendiente",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "5. No comercializado",
-   "resp_descarte": "Lorena Troncoso",
+   "motivo_descarte": "N/A",
+   "resp_descarte": "",
    "garantia": {
-    "requiere": true,
-    "tipo": "Póliza",
-    "monto": "12",
-    "moneda": "UF"
+    "requiere": false,
+    "tipo": "N/A",
+    "monto": "N/A",
+    "moneda": "N/A"
    }
   }
  ]
