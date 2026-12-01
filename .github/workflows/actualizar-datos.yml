@@ -5,11 +5,6 @@ on:
     # cada 30 min, lunes a viernes, 08:00-20:00 hora Chile (UTC-3) = 11:00-23:00 UTC
     - cron: "*/30 11-23 * * 1-5"
   workflow_dispatch: {}   # botón "Run workflow" para actualizar a mano
-  # Solo para probar en la rama panel-nuevo (el botón "Run workflow" y el horario
-  # funcionan únicamente en la rama principal). Quitar al pasar a main.
-  push:
-    branches: [panel-nuevo]
-    paths: [".github/workflows/**", "scripts/**"]
 
 permissions:
   contents: write

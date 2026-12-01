@@ -4,8 +4,8 @@ Panel web estático (GitHub Pages) que muestra el estado de las licitaciones a p
 Excel `DN-PL-Licitaciones 2027-1.0.xlsx` alojado en SharePoint.
 
 ```
-SharePoint (Excel) ─► OneDrive en el PC ─► tarea cada 30 min ─► data/data.json ─► index.html (GitHub Pages)
-                                           build_data.py + git push               se recarga cada 5 min
+SharePoint (Excel) ─► GitHub Actions cada 30 min ─► data/data.json ─► index.html (GitHub Pages)
+                      Graph + build_data.py                          se recarga cada 5 min
 ```
 
 ## Archivos
@@ -36,7 +36,7 @@ Reglas del panel: **Confirmadas** = estado "Confirmada" con cierre en ≤20 día
 "Sin confirmar" con cierre futuro; **Cierran en ≤2 días** = no descartadas que cierran hoy, mañana o pasado.
 Los parámetros están en `CFG` al inicio del `<script>` de `index.html`.
 
-## Puesta en marcha (opción actual: PC con OneDrive sincronizado)
+## Alternativa sin Actions: PC con OneDrive sincronizado (desactivada)
 
 ```
 Excel en SharePoint ─(OneDrive sync)─► este PC ─(tarea cada 30 min)─► data/data.json ─(git push)─► GitHub Pages
@@ -56,7 +56,7 @@ Limitación: solo actualiza mientras el PC esté encendido y con la sesión inic
 Para cambiar el Excel o la frecuencia, volver a correr `instalar_tarea.ps1`. Para quitarla:
 `Unregister-ScheduledTask -TaskName "Panel Licitaciones"`.
 
-### Sin depender de un PC: GitHub Actions
+## Actualización actual: GitHub Actions
 `.github/workflows/actualizar-datos.yml` descarga el Excel por Microsoft Graph
 (`scripts/descargar_sharepoint.py`) cada 30 min en horario hábil y publica `data.json`.
 Corre en `Gemco-DN/Panel-Licitaciones` con los secrets de la app de Azure del panel anterior
