@@ -17,7 +17,7 @@ SharePoint (Excel) ─► OneDrive en el PC ─► tarea cada 30 min ─► data
 | `scripts/build_data.py` | Lee la tabla `PPublicas` y la `Checklist` (garantías) del Excel y escribe `data.json`. |
 | `scripts/actualizar_local.ps1` | Copia el Excel sincronizado, regenera `data.json` y hace `git push` si cambió. |
 | `scripts/instalar_tarea.ps1` | Registra la tarea programada de Windows que corre lo anterior cada 30 min. |
-| `extras/` | Opción futura vía GitHub Actions + Microsoft Graph (desactivada). |
+| `.github/workflows/actualizar-datos.yml` + `scripts/descargar_sharepoint.py` | Actualización vía GitHub Actions + Microsoft Graph (ver abajo). |
 
 ## Columnas que usa el panel
 
@@ -56,12 +56,15 @@ Limitación: solo actualiza mientras el PC esté encendido y con la sesión inic
 Para cambiar el Excel o la frecuencia, volver a correr `instalar_tarea.ps1`. Para quitarla:
 `Unregister-ScheduledTask -TaskName "Panel Licitaciones"`.
 
-### Más adelante: sin depender de un PC
-En `extras/` quedan el workflow de GitHub Actions y el script de descarga por Microsoft Graph.
-Usa la misma app de Azure y los mismos secrets que el panel anterior (`Gemco-DN/Panel-Licitaciones`):
-`SP_TENANT_ID`, `SP_CLIENT_ID`, `SP_CLIENT_SECRET` y `SP_FILE_URL` (enlace para compartir del Excel nuevo).
-Hay que pedir esos valores a quien configuró el panel anterior y cargarlos en este repo. Para activarlo: mover `extras/actualizar-datos.yml` a
-`.github/workflows/` y `extras/descargar_sharepoint.py` a `scripts/`, y desinstalar la tarea local.
+### Sin depender de un PC: GitHub Actions
+`.github/workflows/actualizar-datos.yml` descarga el Excel por Microsoft Graph
+(`scripts/descargar_sharepoint.py`) cada 30 min en horario hábil y publica `data.json`.
+Corre en `Gemco-DN/Panel-Licitaciones` con los secrets de la app de Azure del panel anterior
+(`SP_TENANT_ID`, `SP_CLIENT_ID`, `SP_CLIENT_SECRET`) más `SP_FILE_URL_NUEVO`, el enlace para
+compartir del Excel nuevo. `SP_FILE_URL` se conserva para el panel anterior.
+
+Volver al panel anterior: está respaldado en la rama `respaldo-panel-anterior` y el tag
+`panel-anterior-2026-12-01` de `Gemco-DN/Panel-Licitaciones`.
 
 ## Prueba local
 
