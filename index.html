@@ -72,16 +72,15 @@
   .filtros select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;min-width:170px;background:#fff}
   .dl span.k{display:inline-flex;align-items:center;gap:6px}
   .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
-  .agrid{flex:1;min-height:640px;display:grid;gap:16px;   /* en pantallas bajas, scroll en vez de aplastar */
-   
-    grid-template-columns:1fr 1.15fr 1.15fr;grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);
-    grid-template-areas:"est resp mes" "lin lin mot"}
+  .agrid{flex:1;min-height:540px;display:grid;gap:14px;   /* en pantallas bajas, scroll en vez de aplastar */
+    grid-template-columns:1fr 1.2fr 1.1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"est lin mes" "adj noa mot"}
   .agrid .panel{display:flex;flex-direction:column;min-height:0;overflow:hidden}
   .ch{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
   .ptitle small.r{margin-left:auto}
   /* barras horizontales (simples o apiladas por estado) */
   .filas{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
-  .fila{display:grid;grid-template-columns:minmax(120px,190px) 1fr 64px;gap:10px;align-items:center;font-size:14px;min-height:0}
+  .fila{display:grid;grid-template-columns:minmax(110px,42%) 1fr 58px;gap:8px;align-items:center;font-size:13px;min-height:0}
   .fila .t{text-align:right;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fila .n{font-weight:700;font-variant-numeric:tabular-nums}
   .fila .n small{font-weight:400;color:var(--gris);margin-left:4px}
@@ -90,16 +89,17 @@
   .seg:first-child{border-radius:4px 0 0 4px} .seg:last-child{border-radius:0 4px 4px 0} .seg:only-child{border-radius:4px}
   /* torta de estados */
   .dona{flex:1;min-height:0;display:flex;align-items:center;gap:20px}
-  .dona svg{height:100%;max-height:260px;aspect-ratio:1;flex:none}
+  .dona svg{height:100%;max-height:230px;max-width:48%;aspect-ratio:1;flex:none}
   .dona .c1{font-size:20px;font-weight:800;fill:var(--tinta)} .dona .c2{font-size:5.5px;fill:var(--gris);letter-spacing:.3px}
-  .dl{display:flex;flex-direction:column;gap:12px;font-size:15px;flex:1}
-  .dl div{display:flex;align-items:baseline;gap:8px}
-  .dl b{margin-left:auto;font-variant-numeric:tabular-nums} .dl small{color:var(--gris);width:42px;text-align:right}
+  .dl{display:flex;flex-direction:column;gap:10px;font-size:14px;flex:1;min-width:0}
+  .dl div{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .dl span.k{min-width:0} .dl span.k span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dl b{margin-left:auto;font-variant-numeric:tabular-nums} .dl small{color:var(--gris);width:38px;text-align:right;flex:none}
   /* columnas por mes */
   .cols{flex:1;min-height:0;display:flex;align-items:stretch;gap:8px;padding-top:4px;border-bottom:1px solid #c2c2c2}
   .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
   .col .tot{text-align:center;font-weight:700;font-size:13px;margin-bottom:3px}
-  .col .barra{background:var(--azul);border-radius:4px 4px 0 0;min-height:2px;width:70%;max-width:90px}
+  .col .barra{background:#1468c8;border-radius:4px 4px 0 0;min-height:2px;width:70%;max-width:90px}
   .meses{display:flex;gap:8px;margin-top:6px}
   .meses span{flex:1;text-align:center;font-size:12px;color:var(--gris);white-space:nowrap}
   #tip{position:fixed;pointer-events:none;background:#0f1b33;color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;
@@ -109,7 +109,7 @@
     background:#ffcc00;color:#000;font-weight:800;font-size:13px;letter-spacing:1px;padding:4px 14px;border-radius:4px}
   header{position:relative}
   @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}
-    .agrid{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"est" "resp" "mes" "lin" "mot"}
+    .agrid{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"est" "lin" "mes" "adj" "noa" "mot"}
     .agrid .panel{min-height:320px}}
 </style>
 </head>
@@ -151,9 +151,10 @@
     </div>
     <div class="agrid">
       <div class="panel" style="grid-area:est"><div class="ptitle"><h2>Estado de las licitaciones</h2></div><div class="ch" id="gEstado"></div></div>
-      <div class="panel" style="grid-area:resp"><div class="ptitle"><h2>Por responsable de licitación</h2></div><div class="ch" id="gResp"></div></div>
-      <div class="panel" style="grid-area:mes"><div class="ptitle"><h2>Por mes de cierre</h2></div><div class="ch" id="gMes"></div></div>
       <div class="panel" style="grid-area:lin"><div class="ptitle"><h2>Por línea de negocio</h2></div><div class="ch" id="gLinea"></div></div>
+      <div class="panel" style="grid-area:mes"><div class="ptitle"><h2>Por mes de cierre</h2></div><div class="ch" id="gMes"></div></div>
+      <div class="panel" style="grid-area:adj"><div class="ptitle"><h2>Adjudicación</h2><small class="r" id="aTot"></small></div><div class="ch" id="gAdj"></div></div>
+      <div class="panel" style="grid-area:noa"><div class="ptitle"><h2>Motivos de no adjudicación</h2><small class="r" id="nTot"></small></div><div class="ch" id="gNoAdj"></div></div>
       <div class="panel" style="grid-area:mot"><div class="ptitle"><h2>Motivos de descarte</h2><small class="r" id="mTot"></small></div><div class="ch" id="gMotivo"></div></div>
     </div>
   </section>
@@ -291,33 +292,33 @@ function llenarFiltros(){
   opciones($("fAnio"), anios.map(a => ({v:a, t:a})));
   opciones($("fMes"),  MESES.map((m,i) => ({v:i, t:m})));
 }
-// Paleta categórica (8 colores validados para daltonismo, en orden fijo).
-// Cada elemento recibe siempre el mismo color: se asigna por nombre sobre TODOS los datos,
-// así los filtros no repintan los gráficos.
-const PALETA = ["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"];
+// Paleta corporativa (la de "Suma Actividades"), en pares fuerte/claro.
+const P = {azul:"#1468c8", celeste:"#2a9fe0", morado:"#6528c4", lavanda:"#a77de0", verdeAz:"#0f8f8c",
+           turquesa:"#21bcc4", naranjo:"#e0803f", durazno:"#f0b896", rojo:"#c63048", rosado:"#e88a9a"};
+const PARES = [[P.azul,P.celeste],[P.morado,P.lavanda],[P.verdeAz,P.turquesa],[P.naranjo,P.durazno],[P.rojo,P.rosado]];
+const PAR_EXTRA = ["#5b6b82","#a3afc2"];
 const GRIS = "#9aa3b5";
-const ORDEN_ESTADOS = ["confirmada","sin confirmar","revocada","descartada"];
+// colores fijos por significado (no cambian al filtrar)
+const COL_ESTADO = {"confirmada":P.azul, "sin confirmar":P.turquesa, "revocada":P.lavanda, "descartada":P.naranjo};
+const ORDEN_ESTADOS = Object.keys(COL_ESTADO);
+const ADJ = [{k:"si", t:"Adjudicada", c:P.verdeAz}, {k:"no", t:"No adjudicada", c:P.rojo},
+             {k:"en evaluacion", t:"En evaluación", c:P.morado}];
 const pct = (n, tot) => tot ? Math.round(n / tot * 100) + "%" : "";
 const VACIO = `<div class="vacio">Sin datos</div>`;
 const SIN = "Sin información";
-// "Endoscopía equipos" → "Endoscopía": la especialidad define el color; equipos/consumibles, el tono
+// "Endoscopía equipos" → "Endoscopía": la especialidad define el color; equipos tono fuerte, consumibles tono claro
 const familia = linea => (linea || SIN).replace(/\s+(equipos?|consumibles?)$/i, "").trim();
 const esConsumible = linea => /consumibles?$/i.test(linea || "");
 const motivoLimpio = m => (m || "").replace(/^\s*\d+\s*[.)-]\s*/, "").trim() || "Sin motivo";
 
-function colores(valores, orden, desde = 0){
-  const u = [...new Set(valores.map(v => v || SIN))];
-  u.sort(orden || ((a,b) => a.localeCompare(b, "es")));
-  const m = new Map();
-  u.forEach((v,i) => m.set(v, v === SIN || i >= PALETA.length ? GRIS : PALETA[(i + desde) % PALETA.length]));
-  return v => m.get(v || SIN) || GRIS;
-}
-let C = {};
-function asignarColores(){
-  const iE = s => { const i = ORDEN_ESTADOS.indexOf(normEstado(s)); return i < 0 ? 99 : i; };
-  C.estado = colores(DATA.map(l => l.estado), (a,b) => iE(a) - iE(b) || a.localeCompare(b, "es"));
-  C.resp   = colores(DATA.map(l => l.resp_licitacion), null, 4);   // otros colores que la torta de estados
-  C.fam    = colores(DATA.map(l => familia(l.linea)));
+// asigna un par de colores por especialidad sobre TODOS los datos (los filtros no repintan);
+// primero las especialidades que tienen equipos y consumibles, que usan los dos tonos
+function coloresFamilia(){
+  const fams = new Map();
+  DATA.forEach(l => { const f = familia(l.linea); fams.set(f, (fams.get(f) || new Set()).add(esConsumible(l.linea))); });
+  const orden = [...fams.keys()].sort((a,b) => fams.get(b).size - fams.get(a).size || a.localeCompare(b, "es"));
+  const m = new Map(orden.map((f,i) => [f, PARES[i] || PAR_EXTRA]));
+  return linea => (m.get(familia(linea)) || PAR_EXTRA)[esConsumible(linea) ? 1 : 0];
 }
 
 function contar(arr, clave){
@@ -326,7 +327,7 @@ function contar(arr, clave){
   return [...m].map(([t,n]) => ({t, n})).sort((a,b) => b.n - a.n || a.t.localeCompare(b.t, "es"));
 }
 
-function dona(cont, items, centro){
+function dona(cont, items, centro, valorCentro){
   if (!items.length) return $(cont).innerHTML = VACIO;
   const tot = items.reduce((s,x) => s + x.n, 0);
   const r = 40, CIRC = 2 * Math.PI * r, hueco = items.length > 1 ? 0.8 : 0;
@@ -340,9 +341,9 @@ function dona(cont, items, centro){
   }).join("");
   $(cont).innerHTML = `<div class="dona">
     <svg viewBox="0 0 100 100" role="img" aria-label="${esc(centro)}">${arcos}
-      <text x="50" y="53" text-anchor="middle" class="c1">${tot}</text>
+      <text x="50" y="53" text-anchor="middle" class="c1">${valorCentro ?? tot}</text>
       <text x="50" y="62" text-anchor="middle" class="c2">${esc(centro)}</text></svg>
-    <div class="dl">${items.map(x => `<div><span class="k"><i class="sw" style="background:${x.c}"></i>${esc(x.t)}</span>
+    <div class="dl">${items.map(x => `<div><span class="k" title="${esc(x.t)}"><i class="sw" style="background:${x.c}"></i><span>${esc(x.t)}</span></span>
       <b>${x.n}</b><small>${pct(x.n, tot)}</small></div>`).join("")}</div></div>`;
 }
 
@@ -378,24 +379,39 @@ function analisis(){
     (!v || l.vendedor === v) && (!li || l.linea === li) &&
     (!a || (l.cierre && l.cierre.getFullYear() == a)) &&
     (!m || (l.cierre && l.cierre.getMonth() == m)));
-  asignarColores();
+
+  // 1. estado
   const iE = t => { const i = ORDEN_ESTADOS.indexOf(normEstado(t)); return i < 0 ? 99 : i; };
-  dona("gEstado", contar(f, l => l.estado).sort((x,y) => iE(x.t) - iE(y.t)).map(x => ({...x, c:C.estado(x.t)})), "LICITACIONES");
-  dona("gResp", contar(f, l => l.resp_licitacion).map(x => ({...x, c:C.resp(x.t)})), "LICITACIONES");
-  porMes("gMes", f);
-  // líneas: color por especialidad; consumibles en tono más claro que equipos
-  // agrupadas por especialidad (la de más licitaciones primero), equipos antes que consumibles
+  dona("gEstado", contar(f, l => l.estado).sort((x,y) => iE(x.t) - iE(y.t))
+    .map(x => ({...x, c: COL_ESTADO[normEstado(x.t)] || GRIS})), "LICITACIONES");
+
+  // 2. línea de negocio, agrupada por especialidad (la de más licitaciones primero), equipos antes que consumibles
+  const colLinea = coloresFamilia();
   const totFam = {}; f.forEach(l => { const k = familia(l.linea); totFam[k] = (totFam[k]||0) + 1; });
-  const lineas = contar(f, l => l.linea).sort((x,y) =>
-    (totFam[familia(y.t)]||0) - (totFam[familia(x.t)]||0) || familia(x.t).localeCompare(familia(y.t), "es") ||
-    esConsumible(x.t) - esConsumible(y.t));
-  barras("gLinea", lineas.map(x => {
-    const c = C.fam(familia(x.t));
-    return {...x, c: esConsumible(x.t) ? `color-mix(in srgb, ${c} 55%, #fff)` : c};
-  }));
+  barras("gLinea", contar(f, l => l.linea).sort((x,y) =>
+      (totFam[familia(y.t)]||0) - (totFam[familia(x.t)]||0) || familia(x.t).localeCompare(familia(y.t), "es") ||
+      esConsumible(x.t) - esConsumible(y.t))
+    .map(x => ({...x, c: colLinea(x.t)})));
+
+  // 3. mes de cierre
+  porMes("gMes", f);
+
+  // 4. adjudicación: solo licitaciones con resultado (Sí / No / En evaluación); al centro, la tasa Sí / (Sí + No)
+  const adj = ADJ.map(e => ({...e, n: f.filter(l => normEstado(l.adjudicada) === e.k).length})).filter(e => e.n);
+  const si = adj.find(e => e.k === "si")?.n || 0, no = adj.find(e => e.k === "no")?.n || 0;
+  dona("gAdj", adj, si + no ? "ADJUDICACIÓN" : "LICITACIONES", si + no ? pct(si, si + no) : undefined);
+  $("aTot").textContent = adj.length ? `${adj.reduce((s,e) => s + e.n, 0)} con resultado` : "";
+
+  // 5. motivos de no adjudicación
+  const noAdj = f.filter(l => normEstado(l.adjudicada) === "no");
+  $("nTot").textContent = noAdj.length ? `${noAdj.length} no adjudicadas` : "";
+  barras("gNoAdj", contar(noAdj, l => motivoLimpio(l.motivo_no_adj)).map(x => ({...x, c: P.rojo})),
+    `<div class="vacio">Sin licitaciones no adjudicadas</div>`);
+
+  // 6. motivos de descarte
   const desc = f.filter(l => normEstado(l.estado) === "descartada");
   $("mTot").textContent = desc.length ? `${desc.length} descartadas` : "";
-  barras("gMotivo", contar(desc, l => motivoLimpio(l.motivo_descarte)).map(x => ({...x, c:"var(--azul)"})),
+  barras("gMotivo", contar(desc, l => motivoLimpio(l.motivo_descarte)).map(x => ({...x, c: P.naranjo})),
     `<div class="vacio">Sin licitaciones descartadas</div>`);
 }
 

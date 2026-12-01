@@ -44,6 +44,8 @@ COLUMNAS = {
     "muestras": ["MUESTRAS"],
     "motivo_descarte": ["MOTIVO DESCARTE"],
     "resp_descarte": ["RESPONSABLE DEL DESCARTE"],
+    "adjudicada": ["ADJUDICADA"],
+    "motivo_no_adj": ["MOTIVO NO ADJUDICACION"],
 }
 
 COL_CHECKLIST = {
