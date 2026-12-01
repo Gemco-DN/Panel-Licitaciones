@@ -14,7 +14,7 @@ SharePoint (Excel) ─► GitHub Actions cada 30 min ─► data/data.json ─�
 |---|---|
 | `index.html` | El panel. Vista **Seguimiento** (TV, rota pantallas) y vista **Análisis** (`?vista=analisis`). |
 | `data/data.json` | Datos que lee el panel. Lo genera el script; no se edita a mano. |
-| `scripts/build_data.py` | Lee la tabla `PPublicas` y la `Checklist` (garantías) del Excel y escribe `data.json`. |
+| `scripts/build_data.py` | Lee la tabla `PPublicas` del Excel y escribe `data.json`. |
 | `scripts/actualizar_local.ps1` | Copia el Excel sincronizado, regenera `data.json` y hace `git push` si cambió. |
 | `scripts/instalar_tarea.ps1` | Registra la tarea programada de Windows que corre lo anterior cada 30 min. |
 | `.github/workflows/actualizar-datos.yml` + `scripts/descargar_sharepoint.py` | Actualización vía GitHub Actions + Microsoft Graph (ver abajo). |
@@ -30,7 +30,6 @@ Productos, VENDEDOR, NOMBRE LICITACIÓN, CLIENTE, FECHA DE NOTIFICACIÓN, FECHA 
 FECHA CIERRE FORO DE PREGUNTAS, FECHA DE CIERRE, Fecha adjudicación, PREGUNTAS REALIZADAS,
 VISITA, MUESTRAS, MOTIVO DESCARTE, RESPONSABLE DEL DESCARTE.
 
-Hoja `Checklist`: se cruza por *ID Licitación* para saber si *Requiere garantía de seriedad*.
 
 Reglas del panel: **Confirmadas** = estado "Confirmada" con cierre en ≤20 días; **Por confirmar** =
 "Sin confirmar" con cierre futuro; **Cierran en ≤2 días** = no descartadas que cierran hoy, mañana o pasado.

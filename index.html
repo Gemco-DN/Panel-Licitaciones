@@ -23,14 +23,14 @@
   nav button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
   nav button.on{background:#fff;color:var(--azul)}
   main{padding:20px 32px}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
   .kpi{background:var(--card);border-radius:10px;padding:14px 18px;display:flex;gap:14px;align-items:center;
     box-shadow:0 1px 2px rgba(15,27,51,.06)}
   .kpi i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}
   .kpi small{display:block;color:var(--gris);font-size:12px}
   .kpi b{font-size:28px;line-height:1.1}
   .k1 i{background:#e3f6ec;color:var(--verde)} .k2 i{background:#fdf0e2;color:var(--naranja)}
-  .k3 i{background:#fde8e8;color:var(--rojo)}  .k4 i{background:#e4f1fc;color:var(--celeste)}
+  .k3 i{background:#fde8e8;color:var(--rojo)}
   .panel{background:var(--card);border-radius:10px;padding:16px 20px;box-shadow:0 1px 2px rgba(15,27,51,.06)}
   .ptitle{display:flex;align-items:center;gap:10px;margin-bottom:10px}
   .ptitle h2{margin:0;font-size:16px;letter-spacing:.5px;text-transform:uppercase}
@@ -56,9 +56,6 @@
   .caja .d i{width:10px;height:10px;border-radius:50%;background:var(--s-c);flex:none}
   tr.s-rojo .caja .d i{animation:latido 1.2s ease-in-out infinite}
   @keyframes latido{50%{opacity:.25}}
-  .caja .g{font-size:12px;color:#0a3d7a;background:#fff;border:1px solid #c9dcf3;border-radius:4px;padding:1px 6px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .caja .g b{font-weight:700}
   .vacio{padding:40px;text-align:center;color:var(--gris)}
   .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
   .dots span{width:22px;height:4px;border-radius:2px;background:var(--linea)} .dots span.on{background:var(--azul)}
@@ -131,7 +128,6 @@
     <div class="kpi k1"><i>✓</i><div><small>Confirmadas</small><b id="kConf">0</b><small>cierran en los próximos 20 días</small></div></div>
     <div class="kpi k2"><i>?</i><div><small>Por confirmar</small><b id="kPend">0</b><small>pendientes de estado</small></div></div>
     <div class="kpi k3"><i>!</i><div><small>Cierran en ≤2 días</small><b id="kUrg">0</b><small>requieren atención</small></div></div>
-    <div class="kpi k4"><i>$</i><div><small>Requieren garantía</small><b id="kGar">0</b><small>de seriedad de oferta</small></div></div>
   </section>
 
   <section id="vTv" class="panel">
@@ -176,17 +172,6 @@ function semaforo(d){
   const s = CFG.semaforo;
   return d <= s.rojo ? "s-rojo" : d <= s.naranja ? "s-naranja" : d <= s.amarillo ? "s-amarillo" : "s-verde";
 }
-function fmtGarantia(g){
-  if (!g?.requiere) return "";
-  const tipo = /boleta/i.test(g.tipo) ? "Boleta" : /fianza/i.test(g.tipo) ? "Fianza" : /p[oó]liza/i.test(g.tipo) ? "Póliza"
-             : (g.tipo && g.tipo !== "N/A" ? g.tipo : "");
-  const n = Number(String(g.monto).replace(/[^\d,]/g, "").replace(",", "."));   // "1.500.000" → 1500000; "40,5" → 40.5
-  const num = isFinite(n) && n ? n.toLocaleString("es-CL") : "";
-  const mon = (g.moneda || "").toUpperCase();
-  const monto = !num ? "" : mon === "CLP" ? `$${num}` : mon === "USD" ? `US$${num}` : `${mon} ${num}`.trim();
-  const det = [tipo, monto].filter(Boolean).join(" · ");
-  return `<span class="g" title="${esc([g.tipo, g.monto, g.moneda].join(" "))}"><b>Garantía</b>${det ? " · " + esc(det) : ""}</span>`;
-}
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -229,10 +214,9 @@ function armar(){
   const conf  = abiertas.filter(l => normEstado(l.estado) === "confirmada" && diasHasta(l.cierre) <= CFG.ventanaDias);
   const pend  = abiertas.filter(l => normEstado(l.estado) === "sin confirmar");
   const urg   = abiertas.filter(l => normEstado(l.estado) !== "descartada" && diasHasta(l.cierre) <= 2);
-  const gar   = abiertas.filter(l => normEstado(l.estado) !== "descartada" && l.garantia?.requiere);
 
   $("kConf").textContent = conf.length; $("kPend").textContent = pend.length;
-  $("kUrg").textContent = urg.length;   $("kGar").textContent = gar.length;
+  $("kUrg").textContent = urg.length;
 
   pantallas = [
     {titulo:"Confirmadas", filas:conf},
@@ -274,7 +258,7 @@ function pintar(){
       <td><div class="cli clamp">${esc(l.cliente)}</div></td>
       <td><div class="eq clamp">${esc(l.nombre)}</div></td>
       <td><div class="caja"><span class="f">${fmtCierre(l.cierre)}</span>
-        <span class="d"><i></i>${txt}</span>${fmtGarantia(l.garantia)}</div></td>
+        <span class="d"><i></i>${txt}</span></div></td>
       <td>${esc(l.vendedor)}</td></tr>`;
   }).join("") : `<tr><td colspan="6" class="vacio">Sin licitaciones en esta categoría</td></tr>`;
   $("tDots").innerHTML = pantallas.map((_,i) => `<span class="${i===iPantalla?"on":""}"></span>`).join("");

@@ -1,5 +1,5 @@
 """
-Lee el Excel de licitaciones (tabla PPublicas + Checklist) y genera data/data.json
+Lee el Excel de licitaciones (tabla PPublicas) y genera data/data.json
 para el panel. Las columnas se buscan por NOMBRE (sin tildes ni mayúsculas), no por
 posición, así que reordenar o agregar columnas en el Excel no rompe el panel.
 
@@ -47,15 +47,6 @@ COLUMNAS = {
     "adjudicada": ["ADJUDICADA"],
     "motivo_no_adj": ["MOTIVO NO ADJUDICACION"],
 }
-
-COL_CHECKLIST = {
-    "id": ["ID LICITACION"],
-    "garantia": ["REQUIERE GARANTIA DE SERIEDAD SI NO"],
-    "tipo_garantia": ["TIPO DE GARANTIA"],
-    "monto_garantia": ["MONTO GARANTIA"],
-    "moneda_garantia": ["MONEDA GARANTIA"],
-}
-
 
 def a_fecha(v):
     """Convierte celdas de fecha (datetime, serial Excel o texto) a ISO; None si no aplica."""
@@ -129,25 +120,11 @@ def main():
 
     wb = openpyxl.load_workbook(origen, data_only=True)
 
-    garantias = {}
-    try:
-        for r in leer_tabla(wb, "Tabla14", "Checklist", COL_CHECKLIST):
-            garantias[norm(r["id"])] = {
-                "requiere": texto(r.get("garantia")).upper() == "SI",
-                "tipo": texto(r.get("tipo_garantia")),
-                "monto": texto(r.get("monto_garantia")),
-                "moneda": texto(r.get("moneda_garantia")),
-            }
-    except SystemExit as e:
-        print(f"[aviso] Checklist no leído: {e}", file=sys.stderr)
-
     licitaciones = []
     for r in leer_tabla(wb, "PPublicas", "PPublicas", COLUMNAS):
         item = {}
         for campo, v in r.items():
             item[campo] = a_fecha(v) if campo.startswith("f_") else texto(v)
-        g = garantias.get(norm(item["id"]))
-        item["garantia"] = g if g else {"requiere": False}
         licitaciones.append(item)
 
     data = {

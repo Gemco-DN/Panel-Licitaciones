@@ -73,7 +73,6 @@ def main():
             "visita": random.choice(L["VISITA"]), "muestras": "NO",
             "motivo_descarte": random.choice(motivos) if desc else "N/A",
             "resp_descarte": random.choice(resp_desc) if desc else "",
-            "garantia": {"requiere": random.random() < 0.25},
         }
 
     datos = (
