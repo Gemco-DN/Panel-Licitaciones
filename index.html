@@ -54,20 +54,58 @@
   .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
   .dots span{width:22px;height:4px;border-radius:2px;background:var(--linea)} .dots span.on{background:var(--azul)}
   /* análisis */
-  .filtros{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  /* colores por estado (validados para daltonismo; cada valor lleva etiqueta visible) */
+  :root{--e-conf:#1a8f5c; --e-pend:#f2a600; --e-rev:#9aa3b5; --e-desc:#d64545}
+  body{display:flex;flex-direction:column}
+  main{flex:1;min-height:0;display:flex;flex-direction:column}
+  body.va .kpis{display:none}
+  #vAnalisis{flex:1;min-height:0;display:flex;flex-direction:column}
+  .filtros{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;align-items:flex-end}
   .filtros label{font-size:11px;text-transform:uppercase;color:var(--gris);display:flex;flex-direction:column;gap:4px}
-  .filtros select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;min-width:180px;background:#fff}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .bar{display:grid;grid-template-columns:200px 1fr 40px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
-  .bar .t{text-align:right;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar .b{height:18px;background:#eef1f6;border-radius:3px;overflow:hidden}
-  .bar .b div{height:100%;background:var(--azul)}
-  .bar .n{font-weight:700}
+  .filtros select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;min-width:170px;background:#fff}
+  .leyenda{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--gris);flex-wrap:wrap}
+  .leyenda span,.dl span.k{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+  .agrid{flex:1;min-height:0;display:grid;gap:16px;
+    grid-template-columns:1fr 1.15fr 1.15fr;grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);
+    grid-template-areas:"est resp mes" "lin lin mot"}
+  .agrid .panel{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .ch{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+  .ptitle small.r{margin-left:auto}
+  /* barras horizontales (simples o apiladas por estado) */
+  .filas{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+  .fila{display:grid;grid-template-columns:minmax(120px,190px) 1fr 64px;gap:10px;align-items:center;font-size:14px;min-height:0}
+  .fila .t{text-align:right;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fila .n{font-weight:700;font-variant-numeric:tabular-nums}
+  .fila .n small{font-weight:400;color:var(--gris);margin-left:4px}
+  .pista{display:flex;gap:2px;height:min(22px,70%);min-height:12px}
+  .seg{height:100%;min-width:3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;overflow:hidden}
+  .seg:first-child{border-radius:4px 0 0 4px} .seg:last-child{border-radius:0 4px 4px 0} .seg:only-child{border-radius:4px}
+  .seg.osc{color:#0b0b0b}
+  /* torta de estados */
+  .dona{flex:1;min-height:0;display:flex;align-items:center;gap:20px}
+  .dona svg{height:100%;max-height:260px;aspect-ratio:1;flex:none}
+  .dona .c1{font-size:30px;font-weight:800;fill:var(--tinta)} .dona .c2{font-size:11px;fill:var(--gris);letter-spacing:.5px}
+  .dl{display:flex;flex-direction:column;gap:12px;font-size:15px;flex:1}
+  .dl div{display:flex;align-items:baseline;gap:8px}
+  .dl b{margin-left:auto;font-variant-numeric:tabular-nums} .dl small{color:var(--gris);width:42px;text-align:right}
+  /* columnas por mes */
+  .cols{flex:1;min-height:0;display:flex;align-items:stretch;gap:8px;padding-top:4px;border-bottom:1px solid #c2c2c2}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0}
+  .col .tot{text-align:center;font-weight:700;font-size:13px;margin-bottom:3px}
+  .col .pila{display:flex;flex-direction:column-reverse;gap:2px}
+  .col .pila .seg{min-height:3px;border-radius:0} .col .pila .seg:last-child{border-radius:4px 4px 0 0}
+  .meses{display:flex;gap:8px;margin-top:6px}
+  .meses span{flex:1;text-align:center;font-size:12px;color:var(--gris);white-space:nowrap}
+  #tip{position:fixed;pointer-events:none;background:#0f1b33;color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:9;display:none;white-space:nowrap}
   .oculto{display:none}
   body.demo header::after{content:"DATOS DE MUESTRA";position:absolute;left:50%;transform:translateX(-50%);
     background:#ffcc00;color:#000;font-weight:800;font-size:13px;letter-spacing:1px;padding:4px 14px;border-radius:4px}
   header{position:relative}
-  @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+  @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}
+    .agrid{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"est" "resp" "mes" "lin" "mot"}
+    .agrid .panel{min-height:320px}}
 </style>
 </head>
 <body>
@@ -105,14 +143,17 @@
       <label>Línea de negocio<select id="fLinea"></select></label>
       <label>Año de cierre<select id="fAnio"></select></label>
       <label>Mes de cierre<select id="fMes"></select></label>
+      <div class="leyenda" id="leyenda"></div>
     </div>
-    <div class="grid2">
-      <div class="panel"><div class="ptitle"><h2>Estado de las licitaciones</h2></div><div id="gEstado"></div></div>
-      <div class="panel"><div class="ptitle"><h2>Motivos de descarte</h2></div><div id="gMotivo"></div></div>
-      <div class="panel"><div class="ptitle"><h2>Por línea de negocio</h2></div><div id="gLinea"></div></div>
-      <div class="panel"><div class="ptitle"><h2>Por responsable de licitación</h2></div><div id="gResp"></div></div>
+    <div class="agrid">
+      <div class="panel" style="grid-area:est"><div class="ptitle"><h2>Estado de las licitaciones</h2></div><div class="ch" id="gEstado"></div></div>
+      <div class="panel" style="grid-area:resp"><div class="ptitle"><h2>Por responsable de licitación</h2></div><div class="ch" id="gResp"></div></div>
+      <div class="panel" style="grid-area:mes"><div class="ptitle"><h2>Por mes de cierre</h2></div><div class="ch" id="gMes"></div></div>
+      <div class="panel" style="grid-area:lin"><div class="ptitle"><h2>Por línea de negocio</h2></div><div class="ch" id="gLinea"></div></div>
+      <div class="panel" style="grid-area:mot"><div class="ptitle"><h2>Motivos de descarte</h2><small class="r" id="mTot"></small></div><div class="ch" id="gMotivo"></div></div>
     </div>
   </section>
+  <div id="tip"></div>
 </main>
 
 <script>
@@ -229,28 +270,130 @@ function llenarFiltros(){
   opciones($("fAnio"), anios.map(a => ({v:a, t:a})));
   opciones($("fMes"),  MESES.map((m,i) => ({v:i, t:m})));
 }
-function barras(cont, pares){
-  const max = Math.max(1, ...pares.map(p => p[1]));
-  $(cont).innerHTML = pares.length ? pares.map(([t,n]) =>
-    `<div class="bar"><span class="t" title="${esc(t)}">${esc(t)}</span><span class="b"><div style="width:${n/max*100}%"></div></span><span class="n">${n}</span></div>`
-  ).join("") : `<div class="vacio">Sin datos</div>`;
+// Estados en orden fijo: el color sigue al estado, nunca a su posición.
+const ESTADOS = [
+  {k:"confirmada",    t:"Confirmada",    c:"var(--e-conf)"},
+  {k:"sin confirmar", t:"Sin confirmar", c:"var(--e-pend)", osc:true},
+  {k:"revocada",      t:"Revocada",      c:"var(--e-rev)",  osc:true},
+  {k:"descartada",    t:"Descartada",    c:"var(--e-desc)"},
+];
+const OTRO = {k:"otro", t:"Otro", c:"#3aa0e8"};
+const estadoDe = l => ESTADOS.find(e => e.k === normEstado(l.estado)) || OTRO;
+const pct = (n, tot) => tot ? Math.round(n / tot * 100) + "%" : "";
+const VACIO = `<div class="vacio">Sin datos</div>`;
+
+// agrupa por una clave y cuenta por estado: [{t, tot, por:{k:n}}]
+function porEstado(arr, clave){
+  const m = new Map();
+  arr.forEach(l => {
+    const t = clave(l) || "Sin información";
+    if (!m.has(t)) m.set(t, {t, tot:0, por:{}});
+    const g = m.get(t), e = estadoDe(l).k;
+    g.tot++; g.por[e] = (g.por[e]||0) + 1;
+  });
+  return [...m.values()];
 }
-function contar(arr, k){
-  const m = {}; arr.forEach(l => { const v = l[k] || "Sin información"; m[v] = (m[v]||0) + 1; });
-  return Object.entries(m).sort((a,b) => b[1]-a[1]);
+const estadosPresentes = grupos => [...ESTADOS, OTRO].filter(e => grupos.some(g => g.por[e.k]));
+
+function segmentos(g, total, max, vertical){
+  return estadosPresentes([g]).map(e => {
+    const n = g.por[e.k], tam = n / max * 100;
+    const tip = `${esc(g.t)} · ${e.t}: ${n} (${pct(n, total)})`;
+    return `<div class="seg${e.osc ? " osc" : ""}" data-tip="${tip}"
+      style="background:${e.c};${vertical ? "height" : "width"}:${tam}%">${tam >= (vertical ? 9 : 6) ? n : ""}</div>`;
+  }).join("");
 }
+
+function apiladas(cont, grupos){
+  if (!grupos.length) return $(cont).innerHTML = VACIO;
+  const max = Math.max(...grupos.map(g => g.tot));
+  const total = grupos.reduce((s,g) => s + g.tot, 0);
+  $(cont).innerHTML = `<div class="filas">` + grupos.map(g =>
+    `<div class="fila"><span class="t" title="${esc(g.t)}">${esc(g.t)}</span>
+      <div class="pista">${segmentos(g, g.tot, max)}</div>
+      <span class="n">${g.tot}<small>${pct(g.tot, total)}</small></span></div>`).join("") + `</div>`;
+}
+
+function dona(cont, arr){
+  if (!arr.length) return $(cont).innerHTML = VACIO;
+  const [g] = porEstado(arr, () => "Total");
+  const r = 40, C = 2 * Math.PI * r, hueco = 0.8;   // 0.8 de unidad de separación entre trozos
+  const es = estadosPresentes([g]);
+  let ac = 0;
+  const arcos = es.map(e => {
+    const n = g.por[e.k], largo = n / g.tot * C;
+    const s = `<circle r="${r}" cx="50" cy="50" fill="none" style="stroke:${e.c}" stroke-width="16"
+      stroke-dasharray="${Math.max(largo - (es.length > 1 ? hueco : 0), 0.5)} ${C}" stroke-dashoffset="${-ac}"
+      transform="rotate(-90 50 50)" data-tip="${e.t}: ${n} (${pct(n, g.tot)})"/>`;
+    ac += largo; return s;
+  }).join("");
+  $(cont).innerHTML = `<div class="dona">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Estado de las licitaciones">${arcos}
+      <text x="50" y="52" text-anchor="middle" class="c1">${g.tot}</text>
+      <text x="50" y="63" text-anchor="middle" class="c2">LICITACIONES</text></svg>
+    <div class="dl">${es.map(e => `<div><span class="k"><i class="sw" style="background:${e.c}"></i>${e.t}</span>
+      <b>${g.por[e.k]}</b><small>${pct(g.por[e.k], g.tot)}</small></div>`).join("")}</div></div>`;
+}
+
+function porMes(cont, arr){
+  const con = arr.filter(l => l.cierre);
+  if (!con.length) return $(cont).innerHTML = VACIO;
+  const clave = d => d.getFullYear() * 12 + d.getMonth();
+  const ks = con.map(l => clave(l.cierre));
+  const hasta = Math.max(...ks), desde = Math.max(Math.min(...ks), hasta - 11);   // máx. 12 meses
+  const grupos = [];
+  for (let k = desde; k <= hasta; k++){
+    const [g] = porEstado(con.filter(l => clave(l.cierre) === k), () => "");
+    const t = `${MESES[k % 12].slice(0,3)} ${String(Math.floor(k / 12)).slice(2)}`;
+    grupos.push(g ? {...g, t} : {t, tot:0, por:{}});
+  }
+  const max = Math.max(...grupos.map(g => g.tot));
+  $(cont).innerHTML = `<div class="cols">${grupos.map(g => `<div class="col">
+      <div class="tot">${g.tot || ""}</div><div class="pila" style="height:${g.tot / max * 85}%">${segmentos(g, g.tot, g.tot, true)}</div>
+    </div>`).join("")}</div>
+    <div class="meses">${grupos.map(g => `<span>${g.t}</span>`).join("")}</div>`;
+}
+
+function motivos(cont, arr){
+  const d = arr.filter(l => estadoDe(l).k === "descartada");
+  $("mTot").textContent = d.length ? `${d.length} descartadas` : "";
+  if (!d.length) return $(cont).innerHTML = `<div class="vacio">Sin licitaciones descartadas</div>`;
+  const m = {};
+  d.forEach(l => { const t = (l.motivo_descarte || "").replace(/^\s*\d+\s*[.)-]\s*/, "").trim() || "Sin motivo";
+                   m[t] = (m[t]||0) + 1; });
+  const pares = Object.entries(m).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], "es"));
+  const max = pares[0][1];
+  $(cont).innerHTML = `<div class="filas">` + pares.map(([t,n]) =>
+    `<div class="fila"><span class="t" title="${esc(t)}">${esc(t)}</span>
+      <div class="pista"><div class="seg" style="background:var(--e-desc);width:${n/max*100}%"
+        data-tip="${esc(t)}: ${n} (${pct(n, d.length)})"></div></div>
+      <span class="n">${n}<small>${pct(n, d.length)}</small></span></div>`).join("") + `</div>`;
+}
+
 function analisis(){
   const v = $("fVend").value, li = $("fLinea").value, a = $("fAnio").value, m = $("fMes").value;
   const f = DATA.filter(l =>
     (!v || l.vendedor === v) && (!li || l.linea === li) &&
     (!a || (l.cierre && l.cierre.getFullYear() == a)) &&
     (!m || (l.cierre && l.cierre.getMonth() == m)));
-  barras("gEstado", contar(f, "estado"));
-  barras("gMotivo", contar(f.filter(l => normEstado(l.estado) === "descartada"), "motivo_descarte")
-    .sort((x,y) => x[0].localeCompare(y[0], "es", {numeric:true})));
-  barras("gLinea", contar(f, "linea"));
-  barras("gResp", contar(f, "resp_licitacion"));
+  const orden = gs => gs.sort((x,y) => y.tot - x.tot || x.t.localeCompare(y.t, "es"));
+  $("leyenda").innerHTML = estadosPresentes(porEstado(DATA, l => "x")).map(e =>
+    `<span><i class="sw" style="background:${e.c}"></i>${e.t}</span>`).join("");
+  dona("gEstado", f);
+  apiladas("gResp", orden(porEstado(f, l => l.resp_licitacion)));
+  porMes("gMes", f);
+  apiladas("gLinea", orden(porEstado(f, l => l.linea)));
+  motivos("gMotivo", f);
 }
+
+// tooltip al pasar el mouse por cualquier marca con data-tip
+document.addEventListener("mousemove", ev => {
+  const t = ev.target.closest?.("[data-tip]"), tip = $("tip");
+  if (!t) return tip.style.display = "none";
+  tip.textContent = t.dataset.tip; tip.style.display = "block";
+  const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (ev.clientY + 16) + "px";
+});
 ["fVend","fLinea","fAnio","fMes"].forEach(id => $(id).addEventListener("change", analisis));
 
 /* ---------- Vistas ---------- */
@@ -258,6 +401,7 @@ function vista(n){
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.vista === n));
   $("vTv").classList.toggle("oculto", n !== "tv");
   $("vAnalisis").classList.toggle("oculto", n !== "analisis");
+  document.body.classList.toggle("va", n === "analisis");
 }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => vista(b.dataset.vista)));
 if (new URLSearchParams(location.search).get("vista") === "analisis") vista("analisis");
