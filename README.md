@@ -4,7 +4,7 @@ Panel web estático (GitHub Pages) que muestra el estado de las licitaciones a p
 Excel `DN-PL-Licitaciones 2027-1.0.xlsx` alojado en SharePoint.
 
 ```
-SharePoint (Excel) ─► GitHub Actions cada 2 h ─► data/data.json ─► index.html (GitHub Pages)
+SharePoint (Excel) ─► GitHub Actions cada 1 h ─► data/data.json ─► index.html (GitHub Pages)
                       Graph + build_data.py                          datos cada 5 min; página nueva en ≤2 min
 ```
 
@@ -57,7 +57,7 @@ Para cambiar el Excel o la frecuencia, volver a correr `instalar_tarea.ps1`. Par
 
 ## Actualización actual: GitHub Actions
 `.github/workflows/actualizar-datos.yml` descarga el Excel por Microsoft Graph
-(`scripts/descargar_sharepoint.py`) cada 2 horas de 08:13 a 20:13 (lun-vie, hora Chile) y publica `data.json`. Para actualizar a mano: Actions → *Actualizar datos desde SharePoint* → *Run workflow*.
+(`scripts/descargar_sharepoint.py`) cada 1 hora de 08:13 a 20:13 (lun-vie, hora Chile) y publica `data.json`. Para actualizar a mano: Actions → *Actualizar datos desde SharePoint* → *Run workflow*.
 Corre en `Gemco-DN/Panel-Licitaciones` con los secrets de la app de Azure del panel anterior
 (`SP_TENANT_ID`, `SP_CLIENT_ID`, `SP_CLIENT_SECRET`) más `SP_FILE_URL_NUEVO`, el enlace para
 compartir del Excel nuevo. `SP_FILE_URL` se conserva para el panel anterior.
