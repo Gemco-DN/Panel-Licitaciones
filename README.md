@@ -58,7 +58,6 @@ Para cambiar el Excel o la frecuencia, volver a correr `instalar_tarea.ps1`. Par
 ## Actualización actual: GitHub Actions
 `.github/workflows/actualizar-datos.yml` descarga el Excel por Microsoft Graph
 (`scripts/descargar_sharepoint.py`) a las 08:13 y 20:13 (lun-vie, hora Chile) y publica `data.json`. Para actualizar a mano: Actions → *Actualizar datos desde SharePoint* → *Run workflow*.
-Si hay pocas licitaciones (caben en una página) el panel muestra todo en una sola pantalla, agrupado, en vez de rotar.
 Corre en `Gemco-DN/Panel-Licitaciones` con los secrets de la app de Azure del panel anterior
 (`SP_TENANT_ID`, `SP_CLIENT_ID`, `SP_CLIENT_SECRET`) más `SP_FILE_URL_NUEVO`, el enlace para
 compartir del Excel nuevo. `SP_FILE_URL` se conserva para el panel anterior.
