@@ -1,24 +1,26 @@
 name: Actualizar datos desde SharePoint
 
+# Actualiza cada 30 min, lun-vie de 08:13 a 20:43 hora Chile, todo en GitHub (sin PC):
+#  - El job "siguiente" espera hasta el próximo :13/:43 y lanza la siguiente ejecución él mismo.
+#    Así no depende del programador de GitHub, que retrasa o se salta ejecuciones.
+#  - El "schedule" queda de respaldo: arranca la cadena cada mañana o la retoma si se cortó.
 on:
   schedule:
-    # Cada 1 hora, lunes a viernes: 08:13, 09:13 ... 20:13 hora Chile (UTC-3) = 11:13-23:13 UTC.
-    # Minuto 13 (no :00): en la hora en punto GitHub concentra la carga y
-    # retrasa o descarta ejecuciones programadas.
-    # Con horario de invierno (UTC-4) quedan una hora antes (07:13 ... 19:13).
-    - cron: "13 11-23 * * 1-5"
+    # minutos 13 y 43 (no :00/:30, donde GitHub concentra la carga), 11-23 UTC = 08-20 hora Chile (UTC-3)
+    - cron: "13,43 11-23 * * 1-5"
   workflow_dispatch: {}   # botón "Run workflow" para actualizar a mano
 
 permissions:
-  contents: write
-
-concurrency:
-  group: actualizar-datos
-  cancel-in-progress: false
+  contents: write   # publicar data.json
+  actions: write    # lanzar la siguiente ejecución de la cadena
 
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: actualizar-datos
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
@@ -51,4 +53,41 @@ jobs:
           git config user.email "panel-bot@users.noreply.github.com"
           git add data/data.json
           git commit -m "Datos actualizados $(TZ=America/Santiago date '+%Y-%m-%d %H:%M')"
+          git pull --rebase -q
           git push
+
+  siguiente:
+    # corre aunque la actualización haya fallado, para que la cadena no se corte
+    needs: actualizar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      # una sola cadena: si arranca otra (horario, manual), la espera anterior se cancela
+      group: cadena-actualizacion
+      cancel-in-progress: true
+    steps:
+      - name: Esperar al próximo :13/:43 y lanzar la siguiente actualización
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          espera=$(python3 - <<'EOF'
+          import datetime as dt, zoneinfo
+          ahora = dt.datetime.now(zoneinfo.ZoneInfo("America/Santiago"))
+          n = ahora.replace(second=0, microsecond=0)
+          while True:
+              n += dt.timedelta(minutes=1)
+              if n.minute in (13, 43):
+                  break
+          habil = n.weekday() < 5 and (8, 13) <= (n.hour, n.minute) <= (20, 43)
+          print(int((n - ahora).total_seconds()) if habil else -1)
+          EOF
+          )
+          if [ "$espera" -lt 0 ]; then
+            echo "Fuera de horario: la cadena se detiene y la retoma el horario de mañana."
+            exit 0
+          fi
+          echo "Próxima actualización en $((espera / 60)) min."
+          sleep "$espera"
+          gh workflow run actualizar-datos.yml --ref main
