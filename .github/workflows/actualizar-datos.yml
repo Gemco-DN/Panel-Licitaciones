@@ -1,13 +1,13 @@
 name: Actualizar datos desde SharePoint
 
-# Actualiza cada 30 min, lun-vie de 08:13 a 20:43 hora Chile, todo en GitHub (sin PC):
-#  - El job "siguiente" espera hasta el próximo :13/:43 y lanza la siguiente ejecución él mismo.
+# Actualiza cada 2 horas, lun-vie a las 08:13, 10:13 ... 20:13 hora Chile, todo en GitHub (sin PC):
+#  - El job "siguiente" espera hasta el próximo horario (08:13, 10:13 ...) y lanza la siguiente ejecución él mismo.
 #    Así no depende del programador de GitHub, que retrasa o se salta ejecuciones.
 #  - El "schedule" queda de respaldo: arranca la cadena cada mañana o la retoma si se cortó.
 on:
   schedule:
-    # minutos 13 y 43 (no :00/:30, donde GitHub concentra la carga), 11-23 UTC = 08-20 hora Chile (UTC-3)
-    - cron: "13,43 11-23 * * 1-5"
+    # minuto 13 (no :00, donde GitHub concentra la carga); 11,13..23 UTC = 08,10..20 hora Chile (UTC-3)
+    - cron: "13 11-23/2 * * 1-5"
   workflow_dispatch: {}   # botón "Run workflow" para actualizar a mano
 
 permissions:
@@ -65,13 +65,13 @@ jobs:
     needs: actualizar
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 130
     concurrency:
       # una sola cadena: si arranca otra (horario, manual), la espera anterior se cancela
       group: cadena-actualizacion
       cancel-in-progress: true
     steps:
-      - name: Esperar al próximo :13/:43 y lanzar la siguiente actualización
+      - name: Esperar al próximo horario (cada 2 h) y lanzar la siguiente actualización
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -82,9 +82,9 @@ jobs:
           n = ahora.replace(second=0, microsecond=0)
           while True:
               n += dt.timedelta(minutes=1)
-              if n.minute in (13, 43):
+              if n.minute == 13 and n.hour % 2 == 0:
                   break
-          habil = n.weekday() < 5 and (8, 13) <= (n.hour, n.minute) <= (20, 43)
+          habil = n.weekday() < 5 and (8, 13) <= (n.hour, n.minute) <= (20, 13)
           print(int((n - ahora).total_seconds()) if habil else -1)
           EOF
           )
