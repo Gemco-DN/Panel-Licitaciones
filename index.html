@@ -165,6 +165,7 @@ const CFG = {
   filasPorPagina: 6,
   segundosPorPagina: 15,
   minutosRecarga: 5,      // vuelve a leer data.json
+  minutosVersion: 2,      // revisa si se publicó un index.html nuevo y recarga la página
   // semáforo de cierre: días restantes hasta los que aplica cada color (más que eso = verde)
   semaforo: {rojo: 2, naranja: 5, amarillo: 10},
 };
@@ -412,7 +413,9 @@ document.addEventListener("mousemove", ev => {
 ["fVend","fLinea","fAnio","fMes"].forEach(id => $(id).addEventListener("change", analisis));
 
 /* ---------- Vistas ---------- */
+let vistaActual = "tv";
 function vista(n){
+  vistaActual = n;
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.vista === n));
   $("vTv").classList.toggle("oculto", n !== "tv");
   $("vAnalisis").classList.toggle("oculto", n !== "analisis");
@@ -421,8 +424,27 @@ function vista(n){
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => vista(b.dataset.vista)));
 if (new URLSearchParams(location.search).get("vista") === "analisis") vista("analisis");
 
+/* ---------- Recarga automática si se publica una nueva versión del panel ---------- */
+let versionPanel = null;
+async function revisarVersion(){
+  try{
+    const r = await fetch(location.pathname + "?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) return;
+    const t = await r.text();
+    if (versionPanel === null) { versionPanel = t; return; }
+    if (t === versionPanel) return;
+    // parámetro "v" nuevo para que el navegador no use la copia en caché; conserva la vista abierta
+    const q = new URLSearchParams(location.search);
+    q.set("v", Date.now());
+    if (vistaActual === "analisis") q.set("vista", "analisis"); else q.delete("vista");
+    location.replace(location.pathname + "?" + q);
+  }catch(e){ /* sin red: se reintenta en la próxima vuelta */ }
+}
+
 cargar();
 setInterval(cargar, CFG.minutosRecarga * 60 * 1000);
+revisarVersion();
+setInterval(revisarVersion, CFG.minutosVersion * 60 * 1000);
 </script>
 </body>
 </html>
