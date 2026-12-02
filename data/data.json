@@ -1,18 +1,18 @@
 {
- "generado": "2026-12-02T16:13",
+ "generado": "2026-12-02T18:13",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
    "id": "948354-182-LP26",
    "linea": "Endoscopía equipos",
-   "estado": "Sin confirmar",
-   "resp_licitacion": "",
+   "estado": "Confirmada",
+   "resp_licitacion": "Bárbara Martínez",
    "resp_producto": "",
    "vendedor": "Sebastián Aldana",
    "nombre": "ADQUISICIÓN DE 3 FIBROBRONCOSCOPIOS VIDEO BRONCOSCOPIOS FLEXIBLES PARA EL HOSPITAL DIPRECA",
    "cliente": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
    "f_notificacion": "2026-12-01T00:00",
-   "f_confirmacion": null,
+   "f_confirmacion": "2026-12-02T00:00",
    "f_foro": "2026-12-04T15:00",
    "f_cierre": "2026-12-21T16:00",
    "f_adjudicacion": "2027-04-29T18:00",
