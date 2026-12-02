@@ -2,8 +2,11 @@ name: Actualizar datos desde SharePoint
 
 on:
   schedule:
-    # cada 30 min, lunes a viernes, 08:00-20:00 hora Chile (UTC-3) = 11:00-23:00 UTC
-    - cron: "*/30 11-23 * * 1-5"
+    # 2 veces al día, lunes a viernes: 08:13 y 20:13 hora Chile (UTC-3) = 11:13 y 23:13 UTC.
+    # Minuto 13 (no :00): en la hora en punto GitHub concentra la carga y
+    # retrasa o descarta ejecuciones programadas.
+    # Con horario de invierno (UTC-4) quedan a las 07:13 y 19:13.
+    - cron: "13 11,23 * * 1-5"
   workflow_dispatch: {}   # botón "Run workflow" para actualizar a mano
 
 permissions:

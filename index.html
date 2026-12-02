@@ -56,6 +56,7 @@
   .caja .d i{width:10px;height:10px;border-radius:50%;background:var(--s-c);flex:none}
   tr.s-rojo .caja .d i{animation:latido 1.2s ease-in-out infinite}
   @keyframes latido{50%{opacity:.25}}
+  tr.grupo td{padding:14px 10px 6px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--azul)}
   .vacio{padding:40px;text-align:center;color:var(--gris)}
   .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
   .dots span{width:22px;height:4px;border-radius:2px;background:var(--linea)} .dots span.on{background:var(--azul)}
@@ -223,6 +224,15 @@ function armar(){
     {titulo:"Por confirmar", filas:pend},
     {titulo:"Cierran en ≤2 días", filas:urg},
   ].filter((p,i) => i === 0 || p.filas.length);   // Confirmadas siempre; el resto solo si hay datos
+
+  // Si caben todas en una página, una sola pantalla con grupos en vez de rotar.
+  // "Cierran en ≤2 días" solo suma las que no estén ya en otro grupo (el semáforo rojo ya las marca).
+  const vistas = new Set();
+  const grupos = pantallas.map(p => ({titulo:p.titulo, filas:p.filas.filter(l => !vistas.has(l) && vistas.add(l))}))
+                          .filter(g => g.filas.length);
+  if (pantallas.length > 1 && vistas.size <= CFG.filasPorPagina)
+    pantallas = [{titulo:"Licitaciones abiertas", filas:grupos.flatMap(g => g.filas), grupos}];
+
   if (iPantalla >= pantallas.length) { iPantalla = 0; iPagina = 0; }
   pintar();
   clearInterval(timer);
@@ -249,7 +259,7 @@ function pintar(){
   $("tTitulo").textContent = p.titulo;
   $("tTotal").textContent = p.filas.length;
   $("tPag").textContent = `Pantalla ${iPantalla+1}/${pantallas.length}` + (paginas > 1 ? ` · página ${iPagina+1}/${paginas}` : "");
-  $("tBody").innerHTML = filas.length ? filas.map(l => {
+  const fila = l => {
     const d = diasHasta(l.cierre);
     const txt = d === 0 ? "Cierra hoy" : d === 1 ? "Cierra mañana" : `Cierra en ${d} días`;
     return `<tr class="${semaforo(d)}">
@@ -260,7 +270,11 @@ function pintar(){
       <td><div class="caja"><span class="f">${fmtCierre(l.cierre)}</span>
         <span class="d"><i></i>${txt}</span></div></td>
       <td>${esc(l.vendedor)}</td></tr>`;
-  }).join("") : `<tr><td colspan="6" class="vacio">Sin licitaciones en esta categoría</td></tr>`;
+  };
+  $("tBody").innerHTML = p.grupos
+    ? p.grupos.map(g => `<tr class="grupo"><td colspan="6">${esc(g.titulo)} <span class="pill">${g.filas.length}</span></td></tr>`
+                        + g.filas.map(fila).join("")).join("")
+    : filas.length ? filas.map(fila).join("") : `<tr><td colspan="6" class="vacio">Sin licitaciones en esta categoría</td></tr>`;
   $("tDots").innerHTML = pantallas.map((_,i) => `<span class="${i===iPantalla?"on":""}"></span>`).join("");
 }
 
