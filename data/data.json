@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-02T08:56",
+ "generado": "2026-12-02T10:03",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -107,6 +107,28 @@
    "preguntas": "",
    "visita": "NO",
    "muestras": "SI",
+   "motivo_descarte": "",
+   "resp_descarte": "",
+   "adjudicada": "",
+   "motivo_no_adj": ""
+  },
+  {
+   "id": "948806-155-LE26",
+   "linea": "",
+   "estado": "",
+   "resp_licitacion": "",
+   "resp_producto": "",
+   "vendedor": "",
+   "nombre": "ADQUISICIÓN DE KIT PLACA DE OSTEOSÍNTESIS DE PATELA EN MODALIDAD DE CONSIGNACIÓN EN TRÁNSITO POR SISTEMA DE SUMINISTRO PARA EL HOSPITAL DIPRECA",
+   "cliente": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
+   "f_notificacion": "2026-12-02T00:00",
+   "f_confirmacion": null,
+   "f_foro": null,
+   "f_cierre": null,
+   "f_adjudicacion": null,
+   "preguntas": "",
+   "visita": "",
+   "muestras": "",
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
