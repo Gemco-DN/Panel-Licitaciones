@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-02T11:47",
+ "generado": "2026-12-02T13:16",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -115,14 +115,14 @@
   {
    "id": "948806-155-LE26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
-   "resp_licitacion": "",
+   "estado": "Confirmada",
+   "resp_licitacion": "Nicol Retamal",
    "resp_producto": "",
    "vendedor": "Claudia Kiger",
    "nombre": "ADQUISICIÓN DE KIT PLACA DE OSTEOSÍNTESIS DE PATELA EN MODALIDAD DE CONSIGNACIÓN EN TRÁNSITO POR SISTEMA DE SUMINISTRO PARA EL HOSPITAL DIPRECA",
    "cliente": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
    "f_notificacion": "2026-12-02T00:00",
-   "f_confirmacion": null,
+   "f_confirmacion": "2026-12-02T00:00",
    "f_foro": "2026-12-04T15:59",
    "f_cierre": "2026-12-11T16:00",
    "f_adjudicacion": "2027-03-11T20:00",
