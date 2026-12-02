@@ -42,17 +42,21 @@ jobs:
       - name: Generar data.json
         run: python scripts/build_data.py "$RUNNER_TEMP/licitaciones.xlsx" data/data.json
 
-      - name: Publicar si hubo cambios
+      - name: Publicar
         run: |
-          # ignora el cambio de la marca "generado" para no hacer commits vacíos
+          # siempre publica: aunque los datos no cambien, la marca "generado" muestra en el
+          # panel ("Actualizado") la hora de la última revisión
+          hora=$(TZ=America/Santiago date '+%Y-%m-%d %H:%M')
           if git diff --quiet -I '"generado"' -- data/data.json; then
-            echo "Sin cambios en los datos."
-            exit 0
+            mensaje="Revisión sin cambios $hora"
+          else
+            mensaje="Datos actualizados $hora"
           fi
+          if git diff --quiet -- data/data.json; then echo "Nada que publicar."; exit 0; fi
           git config user.name  "panel-bot"
           git config user.email "panel-bot@users.noreply.github.com"
           git add data/data.json
-          git commit -m "Datos actualizados $(TZ=America/Santiago date '+%Y-%m-%d %H:%M')"
+          git commit -m "$mensaje"
           git pull --rebase -q
           git push
 
