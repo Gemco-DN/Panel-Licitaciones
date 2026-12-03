@@ -57,7 +57,7 @@ Para cambiar el Excel o la frecuencia, volver a correr `instalar_tarea.ps1`. Par
 
 ## Actualización actual: GitHub Actions
 `.github/workflows/actualizar-datos.yml` descarga el Excel por Microsoft Graph
-(`scripts/descargar_sharepoint.py`) cada 2 horas, a las 08:13, 10:13 ... 20:13 (lun-vie, hora Chile), y publica `data.json`. Todo corre en GitHub (no depende de ningún PC): cada ejecución espera al siguiente horario y lanza la próxima (job `siguiente`), porque el `schedule` de GitHub se atrasa o se salta; el `schedule` queda solo para arrancar la cadena cada mañana o retomarla si se cortó. Para actualizar a mano: Actions → *Actualizar datos desde SharePoint* → *Run workflow*.
+(`scripts/descargar_sharepoint.py`) cada 2 horas, a las 08:13, 10:13 ... 20:13 (lun-vie, hora Chile), y publica `data.json`. Todo corre en GitHub (no depende de ningún PC): cada ejecución espera al siguiente horario y lanza la próxima (job `siguiente`), porque el `schedule` de GitHub se atrasa o se salta; de noche y fin de semana la cadena sigue viva con ejecuciones "solo esperar" (tramos de hasta 5 h 50 min, sin descargar ni publicar) hasta las 08:13 del día hábil siguiente; el `schedule` queda solo de respaldo para retomarla si se cortó. Para actualizar a mano: Actions → *Actualizar datos desde SharePoint* → *Run workflow*.
 Corre en `Gemco-DN/Panel-Licitaciones` con los secrets de la app de Azure del panel anterior
 (`SP_TENANT_ID`, `SP_CLIENT_ID`, `SP_CLIENT_SECRET`) más `SP_FILE_URL_NUEVO`, el enlace para
 compartir del Excel nuevo. `SP_FILE_URL` se conserva para el panel anterior.
