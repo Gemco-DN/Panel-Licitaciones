@@ -149,7 +149,7 @@
     </div>
     <div class="agrid">
       <div class="panel" style="grid-area:est"><div class="ptitle"><h2>Estado de las licitaciones</h2></div><div class="ch" id="gEstado"></div></div>
-      <div class="panel" style="grid-area:lin"><div class="ptitle"><h2>Por línea de negocio</h2></div><div class="ch" id="gLinea"></div></div>
+      <div class="panel" style="grid-area:lin"><div class="ptitle"><h2>Por línea de negocio</h2><small class="r">sin descartadas</small></div><div class="ch" id="gLinea"></div></div>
       <div class="panel" style="grid-area:mes"><div class="ptitle"><h2>Por mes de cierre</h2></div><div class="ch" id="gMes"></div></div>
       <div class="panel" style="grid-area:adj"><div class="ptitle"><h2>Adjudicación</h2><small class="r" id="aTot"></small></div><div class="ch" id="gAdj"></div></div>
       <div class="panel" style="grid-area:noa"><div class="ptitle"><h2>Motivos de no adjudicación</h2><small class="r" id="nTot"></small></div><div class="ch" id="gNoAdj"></div></div>
@@ -372,10 +372,11 @@ function analisis(){
   dona("gEstado", contar(f, l => l.estado).sort((x,y) => iE(x.t) - iE(y.t))
     .map(x => ({...x, c: COL_ESTADO[normEstado(x.t)] || GRIS})), "LICITACIONES");
 
-  // 2. línea de negocio, agrupada por especialidad (la de más licitaciones primero), equipos antes que consumibles
+  // 2. línea de negocio (sin descartadas), agrupada por especialidad (la de más licitaciones primero), equipos antes que consumibles
   const colLinea = coloresFamilia();
-  const totFam = {}; f.forEach(l => { const k = familia(l.linea); totFam[k] = (totFam[k]||0) + 1; });
-  barras("gLinea", contar(f, l => l.linea).sort((x,y) =>
+  const fLin = f.filter(l => normEstado(l.estado) !== "descartada");
+  const totFam = {}; fLin.forEach(l => { const k = familia(l.linea); totFam[k] = (totFam[k]||0) + 1; });
+  barras("gLinea", contar(fLin, l => l.linea).sort((x,y) =>
       (totFam[familia(y.t)]||0) - (totFam[familia(x.t)]||0) || familia(x.t).localeCompare(familia(y.t), "es") ||
       esConsumible(x.t) - esConsumible(y.t))
     .map(x => ({...x, c: colLinea(x.t)})));
