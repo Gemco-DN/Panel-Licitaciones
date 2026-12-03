@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-03T16:13",
+ "generado": "2026-12-03T17:09",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -225,14 +225,14 @@
   {
    "id": "1070620-139-LP26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "resp_licitacion": "",
    "resp_producto": "",
    "vendedor": "Cesibel Sevilla",
    "nombre": "PZM-SUM. INS. PROTESIS Y OTROS ENDOSCOPIA\nPublicación: 02/12/2026 1",
    "cliente": "HOSPITAL DOCTOR ERNESTO TORRES GALDAMES - Hospital Dr. Ernesto Torres Galdames",
    "f_notificacion": "2026-12-03T00:00",
-   "f_confirmacion": null,
+   "f_confirmacion": "2026-12-03T00:00",
    "f_foro": "2026-12-07T17:00",
    "f_cierre": "2026-12-14T17:00",
    "f_adjudicacion": "2027-01-27T17:00",
