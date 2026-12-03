@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-02T20:13",
+ "generado": "2026-12-03T10:52",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -137,22 +137,22 @@
   {
    "id": "359-138-LE26",
    "linea": "Esterilización consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Descartada",
    "resp_licitacion": "",
    "resp_producto": "",
    "vendedor": "Camilo Jofré",
    "nombre": "EMPAQUES MIXTOS CON COMODATO",
    "cliente": "Instituto Nacional del Cancer - Inst Nacional del Cancer Adquisiciones",
    "f_notificacion": "2026-12-02T00:00",
-   "f_confirmacion": null,
+   "f_confirmacion": "2026-12-03T00:00",
    "f_foro": "2026-12-07T16:00",
    "f_cierre": "2026-12-11T16:00",
    "f_adjudicacion": "2027-02-01T16:00",
    "preguntas": "",
    "visita": "NO",
    "muestras": "SI",
-   "motivo_descarte": "",
-   "resp_descarte": "",
+   "motivo_descarte": "3. Por presupuesto",
+   "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
    "motivo_no_adj": ""
   },
