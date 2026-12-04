@@ -71,7 +71,7 @@
   .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
   .agrid{flex:1;min-height:540px;display:grid;gap:14px;   /* en pantallas bajas, scroll en vez de aplastar */
     grid-template-columns:1fr 1.2fr 1.1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"est lin mes" "adj noa mot"}
+    grid-template-areas:"est lin mes" "mot adj noa"}
   .agrid .panel{display:flex;flex-direction:column;min-height:0;overflow:hidden}
   .ch{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
   .ptitle small.r{margin-left:auto}
@@ -108,7 +108,7 @@
     background:#ffcc00;color:#000;font-weight:800;font-size:13px;letter-spacing:1px;padding:4px 14px;border-radius:4px}
   header{position:relative}
   @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}
-    .agrid{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"est" "lin" "mes" "adj" "noa" "mot"}
+    .agrid{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"est" "mot" "lin" "mes" "adj" "noa"}
     .agrid .panel{min-height:320px}}
 </style>
 </head>
