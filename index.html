@@ -14,8 +14,8 @@
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
   header{display:flex;align-items:center;gap:24px;padding:14px 32px;color:#fff;
     background:linear-gradient(90deg,var(--azul-osc),var(--azul))}
-  .logo{font-weight:800;font-size:22px;letter-spacing:.5px}
-  .logo span{color:#7fb2ff}
+  .logo{display:flex;align-items:center}
+  .logo img{height:40px;width:auto;display:block}
   .sub{opacity:.85;font-size:14px;border-left:1px solid rgba(255,255,255,.35);padding-left:20px}
   .act{margin-left:auto;text-align:right;font-family:Consolas,monospace;font-size:12px;opacity:.9}
   .act b{display:block;font-size:15px}
@@ -64,9 +64,22 @@
   main{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
   body.va .kpis{display:none}
   #vAnalisis{flex:1;min-height:0;display:flex;flex-direction:column}
-  .filtros{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;align-items:flex-end}
+  /* filtros: menú desplegable en la cabecera (solo en Análisis) */
+  .fwrap{position:relative;display:none;align-items:center;gap:10px;min-width:0}
+  body.va .fwrap{display:flex}
+  #fBtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;
+    padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  #fBtn:hover,#fBtn[aria-expanded="true"]{background:rgba(255,255,255,.22)}
+  #fCnt{background:#fff;color:var(--azul);border-radius:999px;padding:0 7px;font-size:11px;font-weight:700}
+  #fCnt:empty{display:none}
+  #fRes{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+  .filtros{position:absolute;top:calc(100% + 10px);left:0;z-index:10;background:#fff;color:var(--tinta);
+    border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(15,27,51,.25);
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;width:440px}
+  .filtros[hidden]{display:none}
   .filtros label{font-size:11px;text-transform:uppercase;color:var(--gris);display:flex;flex-direction:column;gap:4px}
-  .filtros select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;min-width:170px;background:#fff}
+  .filtros select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;width:100%;background:#fff}
+  #fLimpiar{grid-column:1/-1;justify-self:end;background:none;border:0;color:var(--azul);font:inherit;font-size:13px;cursor:pointer;padding:2px 0}
   .dl span.k{display:inline-flex;align-items:center;gap:6px}
   .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
   .agrid{flex:1;min-height:540px;display:grid;gap:14px;   /* en pantallas bajas, scroll en vez de aplastar */
@@ -114,12 +127,23 @@
 </head>
 <body>
 <header>
-  <div class="logo">GEMCO<span>·</span></div>
+  <div class="logo"><img src="assets/logo-gemco.png" alt="GEMCO Medical solutions"></div>
   <div class="sub">Licitaciones · Panel de seguimiento</div>
   <nav>
     <button data-vista="tv" class="on">Seguimiento</button>
     <button data-vista="analisis">Análisis</button>
   </nav>
+  <div class="fwrap">
+    <button id="fBtn" type="button" aria-expanded="false" aria-controls="fPanel">Filtros <span id="fCnt"></span> ▾</button>
+    <span id="fRes"></span>
+    <div class="filtros" id="fPanel" hidden>
+      <label>Vendedor<select id="fVend"></select></label>
+      <label>Línea de negocio<select id="fLinea"></select></label>
+      <label>Año de cierre<select id="fAnio"></select></label>
+      <label>Mes de cierre<select id="fMes"></select></label>
+      <button id="fLimpiar" type="button">Limpiar filtros</button>
+    </div>
+  </div>
   <div class="act">Actualizado<b id="actualizado">—</b></div>
 </header>
 
@@ -141,12 +165,6 @@
   </section>
 
   <section id="vAnalisis" class="oculto">
-    <div class="filtros">
-      <label>Vendedor<select id="fVend"></select></label>
-      <label>Línea de negocio<select id="fLinea"></select></label>
-      <label>Año de cierre<select id="fAnio"></select></label>
-      <label>Mes de cierre<select id="fMes"></select></label>
-    </div>
     <div class="agrid">
       <div class="panel" style="grid-area:est"><div class="ptitle"><h2>Estado de las licitaciones</h2></div><div class="ch" id="gEstado"></div></div>
       <div class="panel" style="grid-area:lin"><div class="ptitle"><h2>Por línea de negocio</h2><small class="r">sin descartadas</small></div><div class="ch" id="gLinea"></div></div>
@@ -197,6 +215,7 @@ async function cargar(){
     armar();
     llenarFiltros();
     analisis();
+    resumenFiltros();
   }catch(e){
     console.error(e);
     $("tBody").innerHTML = `<tr><td colspan="6" class="vacio">No se pudo leer data/data.json</td></tr>`;
@@ -411,7 +430,23 @@ document.addEventListener("mousemove", ev => {
   const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8);
   tip.style.left = x + "px"; tip.style.top = (ev.clientY + 16) + "px";
 });
-["fVend","fLinea","fAnio","fMes"].forEach(id => $(id).addEventListener("change", analisis));
+/* ---------- Menú de filtros ---------- */
+const FILTROS = ["fVend","fLinea","fAnio","fMes"];
+function resumenFiltros(){
+  const act = FILTROS.map(id => $(id)).filter(s => s.value !== "").map(s => s.options[s.selectedIndex].text);
+  $("fCnt").textContent = act.length || "";
+  $("fRes").textContent = act.join(" · ");
+}
+function menuFiltros(abrir){
+  $("fPanel").hidden = !abrir;
+  $("fBtn").setAttribute("aria-expanded", abrir);
+}
+FILTROS.forEach(id => $(id).addEventListener("change", () => { analisis(); resumenFiltros(); }));
+$("fBtn").addEventListener("click", e => { e.stopPropagation(); menuFiltros($("fPanel").hidden); });
+$("fPanel").addEventListener("click", e => e.stopPropagation());
+document.addEventListener("click", () => menuFiltros(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") menuFiltros(false); });
+$("fLimpiar").addEventListener("click", () => { FILTROS.forEach(id => $(id).value = ""); analisis(); resumenFiltros(); });
 
 /* ---------- Vistas ---------- */
 let vistaActual = "tv";
@@ -421,6 +456,7 @@ function vista(n){
   $("vTv").classList.toggle("oculto", n !== "tv");
   $("vAnalisis").classList.toggle("oculto", n !== "analisis");
   document.body.classList.toggle("va", n === "analisis");
+  if (n !== "analisis") menuFiltros(false);
 }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => vista(b.dataset.vista)));
 if (new URLSearchParams(location.search).get("vista") === "analisis") vista("analisis");
