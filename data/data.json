@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T16:13",
+ "generado": "2026-12-09T18:13",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -467,22 +467,22 @@
   {
    "id": "948355-109-LE26",
    "linea": "Dental consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Descartada",
    "resp_licitacion": "",
    "resp_producto": "",
    "vendedor": "Valentina Berrueta",
    "nombre": "ADQUISICIÓN DE CEPILLOS LIMPIADORES PARA ESTERILIZACIÓN POR SISTEMA DE SUMINISTRO PARA EL HOSPITAL DIPRECA",
    "cliente": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
    "f_notificacion": "2026-12-07T00:00",
-   "f_confirmacion": null,
+   "f_confirmacion": "2026-12-09T00:00",
    "f_foro": "2026-12-07T15:59",
    "f_cierre": "2026-12-10T16:00",
    "f_adjudicacion": "2027-03-10T19:00",
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "",
-   "resp_descarte": "",
+   "motivo_descarte": "1. Falta de Stock",
+   "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
    "motivo_no_adj": ""
   },
