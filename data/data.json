@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T12:13",
+ "generado": "2026-12-09T14:13",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -27,7 +27,7 @@
   {
    "id": "1057540-92-LE26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Confirmada",
+   "estado": "Descartada",
    "resp_licitacion": "Andrea Montero",
    "resp_producto": "",
    "vendedor": "Eglys Ramirez",
@@ -41,8 +41,8 @@
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "",
-   "resp_descarte": "",
+   "motivo_descarte": "3. Por presupuesto",
+   "resp_descarte": "Pendiente",
    "adjudicada": "",
    "motivo_no_adj": ""
   },
@@ -712,7 +712,7 @@
    "estado": "Sin confirmar",
    "resp_licitacion": "",
    "resp_producto": "",
-   "vendedor": "Cesibel Sevilla",
+   "vendedor": "Alan Osorio",
    "nombre": "SUMINISTRO DE INSUMOS MÉDICOS PARA EL CENTRO DE SALUD CAPREDENA SANTIAGO",
    "cliente": "CAJA DE PREVISION DE LA DEFENSA NACIONAL - U. ADQUISICIONES CENTRO SALUD Y REHABILITACION",
    "f_notificacion": "2026-12-09T00:00",
