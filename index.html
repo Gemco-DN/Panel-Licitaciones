@@ -96,9 +96,20 @@
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .fila .n{font-weight:700;font-variant-numeric:tabular-nums}
   .fila .n small{font-weight:400;color:var(--gris);margin-left:4px}
-  .pista{display:flex;gap:2px;height:min(22px,70%);min-height:12px}
+  /* alto fijo: todas las barras del mismo grosor aunque el nombre ocupe 2 líneas */
+  .pista{display:flex;gap:2px;height:16px}
   .seg{height:100%;min-width:3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;overflow:hidden}
   .seg:first-child{border-radius:4px 0 0 4px} .seg:last-child{border-radius:0 4px 4px 0} .seg:only-child{border-radius:4px}
+  /* ranking: tabla compacta con barra fina bajo el nombre (para listas largas de motivos) */
+  .rank{width:100%;border-collapse:collapse;table-layout:fixed}
+  .rank td{padding:5px 6px;border-bottom:1px solid var(--linea);font-size:13.5px;vertical-align:middle}
+  .rank tr:last-child td{border-bottom:0}
+  .rank td.p{width:28px;color:var(--gris);font-size:12px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+  .rank td.m .nom{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+  .rank td.m .bar{display:block;height:5px;border-radius:3px;margin-top:4px;min-width:3px}
+  .rank td.c{width:40px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .rank td.q{width:44px;text-align:right;color:var(--gris);font-size:12px;font-variant-numeric:tabular-nums}
+  .rank tr.otros td{color:var(--gris);font-style:italic}
   /* torta de estados */
   .dona{flex:1;min-height:0;display:flex;align-items:center;gap:16px}
   .dona svg{height:100%;max-height:210px;max-width:38%;aspect-ratio:1;flex:none}
@@ -363,6 +374,23 @@ function barras(cont, items, vacio){
       <span class="n">${x.n}<small>${pct(x.n, tot)}</small></span></div>`).join("") + `</div>`;
 }
 
+// lista larga → tabla de ranking: los TOP primeros y el resto agrupado en "Otros" (detalle en el tooltip)
+function ranking(cont, items, color, TOP = 7){
+  const tot = items.reduce((s,x) => s + x.n, 0), max = items[0].n;
+  const top = items.slice(0, TOP), resto = items.slice(TOP);
+  const fila = (pos, t, n, tip, cls = "") => `<tr class="${cls}" data-tip="${esc(tip)}">
+      <td class="p">${pos}</td>
+      <td class="m"><span class="nom">${esc(t)}</span>
+        <span class="bar" style="background:${cls ? GRIS : color};width:${n/max*100}%"></span></td>
+      <td class="c">${n}</td><td class="q">${pct(n, tot)}</td></tr>`;
+  let html = top.map((x,i) => fila(i + 1, x.t, x.n, `${x.t}: ${x.n} (${pct(x.n, tot)})`)).join("");
+  if (resto.length) {
+    const n = resto.reduce((s,x) => s + x.n, 0);
+    html += fila("…", `Otros (${resto.length} motivos)`, n, resto.map(x => `${x.t}: ${x.n}`).join(" · "), "otros");
+  }
+  $(cont).innerHTML = `<table class="rank">${html}</table>`;
+}
+
 function porMes(cont, arr){
   const con = arr.filter(l => l.cierre);
   if (!con.length) return $(cont).innerHTML = VACIO;
@@ -391,14 +419,10 @@ function analisis(){
   dona("gEstado", contar(f, l => l.estado).sort((x,y) => iE(x.t) - iE(y.t))
     .map(x => ({...x, c: COL_ESTADO[normEstado(x.t)] || GRIS})), "LICITACIONES");
 
-  // 2. línea de negocio (sin descartadas), agrupada por especialidad (la de más licitaciones primero), equipos antes que consumibles
+  // 2. línea de negocio (sin descartadas), de mayor a menor cantidad de licitaciones
   const colLinea = coloresFamilia();
   const fLin = f.filter(l => normEstado(l.estado) !== "descartada");
-  const totFam = {}; fLin.forEach(l => { const k = familia(l.linea); totFam[k] = (totFam[k]||0) + 1; });
-  barras("gLinea", contar(fLin, l => l.linea).sort((x,y) =>
-      (totFam[familia(y.t)]||0) - (totFam[familia(x.t)]||0) || familia(x.t).localeCompare(familia(y.t), "es") ||
-      esConsumible(x.t) - esConsumible(y.t))
-    .map(x => ({...x, c: colLinea(x.t)})));
+  barras("gLinea", contar(fLin, l => l.linea).map(x => ({...x, c: colLinea(x.t)})));
 
   // 3. mes de cierre
   porMes("gMes", f);
@@ -418,8 +442,10 @@ function analisis(){
   // 6. motivos de descarte
   const desc = f.filter(l => normEstado(l.estado) === "descartada");
   $("mTot").textContent = desc.length ? `${desc.length} descartadas` : "";
-  barras("gMotivo", contar(desc, l => motivoLimpio(l.motivo_descarte)).map(x => ({...x, c: P.naranjo})),
-    `<div class="vacio">Sin licitaciones descartadas</div>`);
+  // hasta 6 motivos: barras; más: tabla de ranking (top 7 + "Otros")
+  const mots = contar(desc, l => motivoLimpio(l.motivo_descarte));
+  if (mots.length > 6) ranking("gMotivo", mots, P.naranjo);
+  else barras("gMotivo", mots.map(x => ({...x, c: P.naranjo})), `<div class="vacio">Sin licitaciones descartadas</div>`);
 }
 
 // tooltip al pasar el mouse por cualquier marca con data-tip
