@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T14:13",
+ "generado": "2026-12-10T16:13",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -775,22 +775,22 @@
   {
    "id": "1952-110-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Descartada",
    "resp_licitacion": "",
    "resp_producto": "",
    "vendedor": "Claudia Kiger",
    "nombre": "CS. SIST ENCLAVIJADO ENDOMEDULAR Y FRACTURA DE MAN",
    "cliente": "Hospital Villarrica - Hospital Villarrica",
    "f_notificacion": "2026-12-09T00:00",
-   "f_confirmacion": null,
+   "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-15T17:00",
    "f_cierre": "2026-12-30T15:30",
    "f_adjudicacion": "2027-04-29T17:00",
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "",
-   "resp_descarte": "",
+   "motivo_descarte": "5. No comercializado",
+   "resp_descarte": "Katherine Cáceres",
    "adjudicada": "",
    "motivo_no_adj": ""
   },
