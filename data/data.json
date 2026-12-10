@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T12:13",
+ "generado": "2026-12-10T14:13",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -159,14 +159,14 @@
   {
    "id": "1057935-23-LE26",
    "linea": "Dental equipos",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "resp_licitacion": "",
    "resp_producto": "",
    "vendedor": "Daniela Muñoz",
    "nombre": "Adquisición de Equipos N° 3 para Establecimientos Dependientes del Servicio de Salud Los Ríos",
    "cliente": "SERVICIO DE SALUD LOS RIOS",
    "f_notificacion": "2026-12-02T00:00",
-   "f_confirmacion": null,
+   "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-07T09:00",
    "f_cierre": "2026-12-14T15:01",
    "f_adjudicacion": "2027-03-15T19:00",
@@ -744,7 +744,7 @@
    "f_adjudicacion": "2027-03-01T15:00",
    "preguntas": "",
    "visita": "NO",
-   "muestras": "NO",
+   "muestras": "SI",
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
