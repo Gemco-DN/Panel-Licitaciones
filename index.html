@@ -173,7 +173,7 @@
     <div class="ptitle"><h2 id="tTitulo">Confirmadas</h2><span class="pill" id="tTotal">0</span><small id="tPag"></small></div>
     <table>
       <colgroup><col style="width:11%"><col style="width:9%"><col style="width:18%"><col style="width:21%"><col style="width:19%"><col style="width:11%"><col style="width:11%"></colgroup>
-      <thead><tr><th>ID</th><th>Línea</th><th>Cliente</th><th>Licitación</th><th>Cierre</th><th>Vendedor</th><th>Falcon</th></tr></thead>
+      <thead><tr><th>ID</th><th>Línea</th><th>Cliente</th><th>Licitación</th><th>Cierre</th><th>Falcon</th><th>Vendedor</th></tr></thead>
       <tbody id="tBody"></tbody>
     </table>
     <div class="dots" id="tDots"></div>
@@ -306,8 +306,8 @@ function pintar(){
       <td><div class="eq clamp">${esc(l.nombre)}</div></td>
       <td><div class="caja"><span class="f">${fmtCierre(l.cierre)}</span>
         <span class="d"><i></i>${txt}</span></div></td>
-      <td>${esc(l.vendedor)}</td>
-      <td>${badgeFalcon(l)}</td></tr>`;
+      <td>${badgeFalcon(l)}</td>
+      <td>${esc(l.vendedor)}</td></tr>`;
   }).join("") : `<tr><td colspan="7" class="vacio">Sin licitaciones en esta categoría</td></tr>`;
   $("tDots").innerHTML = pantallas.map((_,i) => `<span class="${i===iPantalla?"on":""}"></span>`).join("");
 }
