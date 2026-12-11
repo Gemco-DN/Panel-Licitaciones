@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-11T10:13",
+ "generado": "2026-12-11T12:13",
  "fuente": "licitaciones.xlsx",
  "licitaciones": [
   {
@@ -985,8 +985,8 @@
    "f_cierre": "2027-01-11T15:32",
    "f_adjudicacion": "2027-03-22T19:52",
    "preguntas": "",
-   "visita": "",
-   "muestras": "",
+   "visita": "NO",
+   "muestras": "NO",
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
