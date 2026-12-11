@@ -25,7 +25,7 @@ jobs:
   actualizar:
     if: ${{ !inputs.solo_esperar }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25   # Falcon: máx. 12 consultas por minuto
     concurrency:
       group: actualizar-datos
       cancel-in-progress: false
@@ -47,7 +47,11 @@ jobs:
           SP_FILE_URL: ${{ secrets.SP_FILE_URL_NUEVO }}
         run: python scripts/descargar_sharepoint.py "$RUNNER_TEMP/licitaciones.xlsx"
 
-      - name: Generar data.json
+      - name: Generar data.json (con la Condición de Falcon)
+        env:
+          FALCON_EMAIL: ${{ secrets.FALCON_EMAIL }}
+          FALCON_PASSWORD: ${{ secrets.FALCON_PASSWORD }}
+          FALCON_TENANT: ${{ secrets.FALCON_TENANT }}
         run: python scripts/build_data.py "$RUNNER_TEMP/licitaciones.xlsx" data/data.json
 
       - name: Publicar

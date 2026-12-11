@@ -31,6 +31,39 @@ FECHA CIERRE FORO DE PREGUNTAS, FECHA DE CIERRE, Fecha adjudicación, PREGUNTAS 
 VISITA, MUESTRAS, MOTIVO DESCARTE, RESPONSABLE DEL DESCARTE.
 
 
+## Falcon (FalicApp) como fuente principal
+
+`build_data.py` combina dos fuentes por ID de licitación:
+
+- **Falcon** (API, `scripts/falcon.py`): todas las licitaciones incorporadas desde `DESDE_FALCON`
+  (sin las eliminadas por "Error asignación"), con nombre, cliente (organismo), fechas de notificación,
+  cierre y adjudicación, estado (Eliminada = Descartada; si no, la situación Confirmada/Sin confirmar
+  de su última actividad), motivo de descarte, vendedor, responsable y la *Condición*
+  (En proceso, Cotizada…). Lo que Falcon trae manda sobre el Excel.
+- **Excel**: lo que la API aún no entrega o Falcon no tiene: **línea de negocio**, fecha del foro,
+  responsable de productos, visita, muestras, preguntas, responsable del descarte, adjudicación
+  y motivo de no adjudicación. Las licitaciones que están solo en el Excel se mantienen.
+
+**Etiquetas**: cuando la API empiece a entregar `extension.tags`, la línea de negocio sale sola de
+ahí (la primera etiqueta que coincida con una línea conocida del Excel); hasta entonces viene del Excel.
+Lo mismo con la fecha del foro (`enquiryPeriod`).
+
+El detalle de cada licitación (estado interno, vendedor, responsable) solo se pide si cambió en Falcon
+desde la publicación anterior, para respetar el límite de 12 consultas por minuto.
+Si Falcon falla, el panel se actualiza con el Excel y lo último que se trajo de Falcon.
+
+En el panel, la columna **Falcon** muestra la Condición: las cotizadas en verde, con la alerta de
+cierre sin parpadear; el KPI "Cierran en ≤2 días" dice cuántas faltan por cotizar
+(qué cuenta como cotizada: `falconListo` en `CFG` de `index.html`).
+
+Secrets necesarios: `FALCON_EMAIL`, `FALCON_PASSWORD` y `FALCON_TENANT` (la "Empresa" del login).
+Pruebas manuales (preguntan las credenciales): `python scripts/falcon.py 948354-182-LP26` (condición) y
+`python scripts/falcon.py --revisar 948354-182-LP26` (¿llegan etiquetas y fecha del foro?).
+
+**Comparar Excel vs Falcon** (para ver qué columnas podría llenar Falcon solo):
+`python scripts/comparar_falcon.py --meses 6` deja `falcon_comparacion/reporte.md` y `falcon_crudo.json`.
+Esa carpeta tiene datos internos y está en `.gitignore`: no se publica.
+
 Reglas del panel: **Confirmadas** = estado "Confirmada" con cierre en ≤20 días; **Por confirmar** =
 "Sin confirmar" con cierre futuro; **Cierran en ≤2 días** = no descartadas que cierran hoy, mañana o pasado.
 Los parámetros están en `CFG` al inicio del `<script>` de `index.html`.

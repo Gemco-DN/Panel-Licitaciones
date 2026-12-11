@@ -4,3 +4,6 @@
 __pycache__/
 logs/
 scripts/config_excel.txt
+
+# reporte local de comparación con Falcon (datos internos, no publicar)
+falcon_comparacion/

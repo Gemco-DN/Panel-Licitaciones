@@ -56,6 +56,10 @@
   .caja .d i{width:10px;height:10px;border-radius:50%;background:var(--s-c);flex:none}
   tr.s-rojo .caja .d i{animation:latido 1.2s ease-in-out infinite}
   @keyframes latido{50%{opacity:.25}}
+  /* Condición en Falcon: cotizada = ya no requiere acción (la alerta deja de parpadear) */
+  .fal{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:#eef1f6;color:var(--gris)}
+  .fal.pen{background:#fdf0c8;color:#7d5700} .fal.ok{background:#d9f2e6;color:#13663f}
+  tr.cotizada .caja .d i{animation:none}
   .vacio{padding:40px;text-align:center;color:var(--gris)}
   .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
   .dots span{width:22px;height:4px;border-radius:2px;background:var(--linea)} .dots span.on{background:var(--azul)}
@@ -162,14 +166,14 @@
   <section class="kpis">
     <div class="kpi k1"><i>✓</i><div><small>Confirmadas</small><b id="kConf">0</b><small>cierran en los próximos 20 días</small></div></div>
     <div class="kpi k2"><i>?</i><div><small>Por confirmar</small><b id="kPend">0</b><small>pendientes de estado</small></div></div>
-    <div class="kpi k3"><i>!</i><div><small>Cierran en ≤2 días</small><b id="kUrg">0</b><small>requieren atención</small></div></div>
+    <div class="kpi k3"><i>!</i><div><small>Cierran en ≤2 días</small><b id="kUrg">0</b><small id="kUrgTxt">requieren atención</small></div></div>
   </section>
 
   <section id="vTv" class="panel">
     <div class="ptitle"><h2 id="tTitulo">Confirmadas</h2><span class="pill" id="tTotal">0</span><small id="tPag"></small></div>
     <table>
-      <colgroup><col style="width:12%"><col style="width:10%"><col style="width:20%"><col style="width:22%"><col style="width:22%"><col style="width:14%"></colgroup>
-      <thead><tr><th>ID</th><th>Línea</th><th>Cliente</th><th>Licitación</th><th>Cierre</th><th>Vendedor</th></tr></thead>
+      <colgroup><col style="width:11%"><col style="width:9%"><col style="width:18%"><col style="width:21%"><col style="width:19%"><col style="width:11%"><col style="width:11%"></colgroup>
+      <thead><tr><th>ID</th><th>Línea</th><th>Cliente</th><th>Licitación</th><th>Cierre</th><th>Vendedor</th><th>Falcon</th></tr></thead>
       <tbody id="tBody"></tbody>
     </table>
     <div class="dots" id="tDots"></div>
@@ -197,6 +201,8 @@ const CFG = {
   minutosVersion: 2,      // revisa si se publicó un index.html nuevo y recarga la página
   // semáforo de cierre: días restantes hasta los que aplica cada color (más que eso = verde)
   semaforo: {rojo: 2, naranja: 5, amarillo: 10},
+  // Condición en Falcon que cuenta como "ya cotizada" (sin tildes ni mayúsculas)
+  falconListo: /cotizad|ofertad/,
 };
 function semaforo(d){
   const s = CFG.semaforo;
@@ -229,8 +235,15 @@ async function cargar(){
     resumenFiltros();
   }catch(e){
     console.error(e);
-    $("tBody").innerHTML = `<tr><td colspan="6" class="vacio">No se pudo leer data/data.json</td></tr>`;
+    $("tBody").innerHTML = `<tr><td colspan="7" class="vacio">No se pudo leer data/data.json</td></tr>`;
   }
+}
+
+const cotizada = l => CFG.falconListo.test(normEstado(l.falcon));
+function badgeFalcon(l){
+  if (!l.falcon) return `<span class="fal">—</span>`;
+  const c = cotizada(l) ? "ok" : normEstado(l.falcon) === "en proceso" ? "pen" : "";
+  return `<span class="fal ${c}">${cotizada(l) ? "✓ " : ""}${esc(l.falcon)}</span>`;
 }
 
 function diasHasta(d){
@@ -248,6 +261,9 @@ function armar(){
 
   $("kConf").textContent = conf.length; $("kPend").textContent = pend.length;
   $("kUrg").textContent = urg.length;
+  // si hay datos de Falcon, el KPI dice cuántas faltan por cotizar
+  $("kUrgTxt").textContent = urg.some(l => l.falcon)
+    ? `${urg.filter(l => !cotizada(l)).length} sin cotizar en Falcon` : "requieren atención";
 
   pantallas = [
     {titulo:"Confirmadas", filas:conf},
@@ -283,15 +299,16 @@ function pintar(){
   $("tBody").innerHTML = filas.length ? filas.map(l => {
     const d = diasHasta(l.cierre);
     const txt = d === 0 ? "Cierra hoy" : d === 1 ? "Cierra mañana" : `Cierra en ${d} días`;
-    return `<tr class="${semaforo(d)}">
+    return `<tr class="${semaforo(d)}${cotizada(l) ? " cotizada" : ""}">
       <td class="id">${esc(l.id)}</td>
       <td><div class="linea clamp">${esc(l.linea)}</div></td>
       <td><div class="cli clamp">${esc(l.cliente)}</div></td>
       <td><div class="eq clamp">${esc(l.nombre)}</div></td>
       <td><div class="caja"><span class="f">${fmtCierre(l.cierre)}</span>
         <span class="d"><i></i>${txt}</span></div></td>
-      <td>${esc(l.vendedor)}</td></tr>`;
-  }).join("") : `<tr><td colspan="6" class="vacio">Sin licitaciones en esta categoría</td></tr>`;
+      <td>${esc(l.vendedor)}</td>
+      <td>${badgeFalcon(l)}</td></tr>`;
+  }).join("") : `<tr><td colspan="7" class="vacio">Sin licitaciones en esta categoría</td></tr>`;
   $("tDots").innerHTML = pantallas.map((_,i) => `<span class="${i===iPantalla?"on":""}"></span>`).join("");
 }
 
