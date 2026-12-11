@@ -115,7 +115,8 @@ def leer_tabla(wb, nombre_tabla, hoja_preferida, mapa):
 # ---------------------------------------------------------------- Falcon (FalicApp)
 # Falcon es la fuente principal de lo que entrega su API; el Excel completa lo que no tiene
 # (línea de negocio mientras la API no entregue las etiquetas, visita, muestras, adjudicación...).
-DESDE_FALCON = "2026-12-01"   # licitaciones incorporadas a Falcon desde esta fecha
+DESDE_FALCON = "2026-12-01"   # todas las licitaciones incorporadas a Falcon desde esta fecha (historial del panel)
+DIAS_ABIERTAS = 120           # y además las abiertas (no eliminadas, sin cerrar) incorporadas en estos días previos
 EXCLUIR_MOTIVOS = ["ERROR ASIGNACION"]   # eliminadas por error: no son descartes reales
 # campos que vienen de Falcon cuando la licitación está ahí (el resto, del Excel)
 CAMPOS_FALCON = ["nombre", "cliente", "f_notificacion", "f_cierre", "f_adjudicacion", "f_foro",
@@ -187,7 +188,8 @@ def combinar_falcon(excel, destino):
             raise RuntimeError("no configurado (faltan los secrets FALCON_*)")
         cli = falcon.Cliente()
         hasta = datetime.now() + timedelta(days=1)
-        t, listado = datetime.fromisoformat(DESDE_FALCON), {}
+        desde = datetime.fromisoformat(DESDE_FALCON)
+        t, listado = min(desde, datetime.now() - timedelta(days=DIAS_ABIERTAS)), {}
         while t < hasta:  # la API acepta rangos de máx. 30 días
             fin = min(t + timedelta(days=30), hasta)
             for x in cli.buscar(t, fin):
@@ -208,10 +210,16 @@ def combinar_falcon(excel, destino):
 
     lineas = {norm(l.get("linea")) for l in excel if l.get("linea")}
     resultado, detalles = dict(por_id), 0
+    ahora = datetime.now(ZoneInfo("America/Santiago")).replace(tzinfo=None).isoformat(timespec="minutes")
     for i, x in listado.items():
         e = x.get("extension") or {}
-        if e.get("isDeleted") and any(m in norm(e.get("deletedReason")) for m in EXCLUIR_MOTIVOS) and i not in por_id:
-            continue
+        if i not in por_id:
+            if e.get("isDeleted") and any(m in norm(e.get("deletedReason")) for m in EXCLUIR_MOTIVOS):
+                continue
+            # anteriores a DESDE_FALCON: solo si siguen abiertas (para no traer todo el historial)
+            abierta = not e.get("isDeleted") and (_fecha((x.get("tenderPeriod") or {}).get("endDate")) or "") >= ahora
+            if (x.get("createdDate") or "") < DESDE_FALCON and not abierta:
+                continue
         previo = anterior.get(i) or por_id.get(i) or {}
         # el detalle (estado interno, vendedor, responsables) solo se pide si la licitación no está eliminada
         # y cambió en Falcon desde la última publicación: así se respeta el límite de 12 consultas/min
