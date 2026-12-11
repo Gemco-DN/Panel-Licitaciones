@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-11T12:13",
- "fuente": "licitaciones.xlsx",
+ "generado": "2026-12-11T12:19",
+ "fuente": "Falcon + Excel (licitaciones.xlsx)",
  "licitaciones": [
   {
    "id": "948354-182-LP26",
@@ -121,7 +121,7 @@
    "vendedor": "Claudia Kiger",
    "nombre": "ADQUISICIÓN DE KIT PLACA DE OSTEOSÍNTESIS DE PATELA EN MODALIDAD DE CONSIGNACIÓN EN TRÁNSITO POR SISTEMA DE SUMINISTRO PARA EL HOSPITAL DIPRECA",
    "cliente": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
-   "f_notificacion": "2026-12-02T00:00",
+   "f_notificacion": "2026-12-02T09:42",
    "f_confirmacion": "2026-12-02T00:00",
    "f_foro": "2026-12-04T15:59",
    "f_cierre": "2026-12-11T16:00",
@@ -132,7 +132,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Cotizada",
+   "falcon_gestion": "2026-12-02T12:23:37.03"
   },
   {
    "id": "359-138-LE26",
@@ -142,8 +144,8 @@
    "resp_producto": "",
    "vendedor": "Camilo Jofré",
    "nombre": "EMPAQUES MIXTOS CON COMODATO",
-   "cliente": "Instituto Nacional del Cancer - Inst Nacional del Cancer Adquisiciones",
-   "f_notificacion": "2026-12-02T00:00",
+   "cliente": "Instituto Nacional del Cancer",
+   "f_notificacion": "2026-12-02T09:40",
    "f_confirmacion": "2026-12-03T00:00",
    "f_foro": "2026-12-07T16:00",
    "f_cierre": "2026-12-11T16:00",
@@ -154,18 +156,20 @@
    "motivo_descarte": "3. Por presupuesto",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-03T09:19:28.77"
   },
   {
    "id": "1057935-23-LE26",
    "linea": "Dental equipos",
-   "estado": "Confirmada",
+   "estado": "Sin confirmar",
    "resp_licitacion": "",
    "resp_producto": "",
-   "vendedor": "Daniela Muñoz",
+   "vendedor": "Daniela Munoz",
    "nombre": "Adquisición de Equipos N° 3 para Establecimientos Dependientes del Servicio de Salud Los Ríos",
    "cliente": "SERVICIO DE SALUD LOS RIOS",
-   "f_notificacion": "2026-12-02T00:00",
+   "f_notificacion": "2026-12-02T09:42",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-07T09:00",
    "f_cierre": "2026-12-14T15:01",
@@ -176,7 +180,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-02T10:03:30.993"
   },
   {
    "id": "635-204-L126",
@@ -186,8 +192,8 @@
    "resp_producto": "",
    "vendedor": "Valentina Berrueta",
    "nombre": "ADQUISICION DE SILLON DENTAL OT 6451 SALUD DEL PERSONAL, SSAP",
-   "cliente": "SERVICIO DE SALUD DE ARICA Y PARINACOTA - SERVICIO DE SALUD DE ARICA",
-   "f_notificacion": "2026-12-03T00:00",
+   "cliente": "SERVICIO DE SALUD DE ARICA Y PARINACOTA",
+   "f_notificacion": "2026-12-03T10:31",
    "f_confirmacion": "2026-12-09T00:00",
    "f_foro": "2026-12-04T09:57",
    "f_cierre": "2026-12-09T15:02",
@@ -195,10 +201,12 @@
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "9. Sin respuesta del ejecutivo",
+   "motivo_descarte": "9. Sin respuesta del Ejecutivo",
    "resp_descarte": "Paula Salinas",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-09T08:59:48.527"
   },
   {
    "id": "2917-24-LE26",
@@ -208,8 +216,8 @@
    "resp_producto": "",
    "vendedor": "Valentina Berrueta",
    "nombre": "Insumos Dentales Sol.360",
-   "cliente": "Ilustre Municipalidad de Río Negro",
-   "f_notificacion": "2026-12-03T00:00",
+   "cliente": "Ilustre Municipalidad de Río Negro - Salud",
+   "f_notificacion": "2026-12-03T10:32",
    "f_confirmacion": "2026-12-09T00:00",
    "f_foro": "2026-12-04T14:05",
    "f_cierre": "2026-12-09T16:00",
@@ -217,10 +225,12 @@
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "9. Sin respuesta del ejecutivo",
+   "motivo_descarte": "9. Sin respuesta del Ejecutivo",
    "resp_descarte": "Paula Salinas",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-09T09:00:36.993"
   },
   {
    "id": "1070620-139-LP26",
@@ -229,9 +239,9 @@
    "resp_licitacion": "Andrea Montero",
    "resp_producto": "",
    "vendedor": "Cesibel Sevilla",
-   "nombre": "PZM-SUM. INS. PROTESIS Y OTROS ENDOSCOPIA\nPublicación: 02/12/2026 1",
-   "cliente": "HOSPITAL DOCTOR ERNESTO TORRES GALDAMES - Hospital Dr. Ernesto Torres Galdames",
-   "f_notificacion": "2026-12-03T00:00",
+   "nombre": "PZM-SUM. INS. PROTESIS Y OTROS ENDOSCOPIA",
+   "cliente": "HOSPITAL DOCTOR ERNESTO TORRES GALDAMES",
+   "f_notificacion": "2026-12-03T10:32",
    "f_confirmacion": "2026-12-04T00:00",
    "f_foro": "2026-12-07T17:00",
    "f_cierre": "2026-12-14T17:00",
@@ -242,7 +252,9 @@
    "motivo_descarte": "2. Por EETT",
    "resp_descarte": "Karen Morales",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-07T08:10:02.037"
   },
   {
    "id": "1350296-106-L126",
@@ -253,7 +265,7 @@
    "vendedor": "Valentina Berrueta",
    "nombre": "CONVENIO DE SUMINISTRO DE DETERGENTE PARA LAVACHATAS PARA EL HOSPITAL DE ALTO HOSPICIO POR 24 MESES”",
    "cliente": "HOSPITAL DE ALTO HOSPICIO",
-   "f_notificacion": "2026-12-04T00:00",
+   "f_notificacion": "2026-12-04T09:42",
    "f_confirmacion": null,
    "f_foro": "2026-12-07T15:00",
    "f_cierre": "2026-12-11T15:00",
@@ -261,21 +273,23 @@
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "9. Sin respuesta del ejecutivo",
+   "motivo_descarte": "9. Sin respuesta del Ejecutivo",
    "resp_descarte": "Paula Salinas",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-10T08:59:52.37"
   },
   {
    "id": "557639-120-LE26",
    "linea": "Dental equipos",
    "estado": "Confirmada",
-   "resp_licitacion": "",
+   "resp_licitacion": "Andrea Montero",
    "resp_producto": "",
-   "vendedor": "Camilo Jofré",
+   "vendedor": "Camilo Jofre",
    "nombre": "ESCÁNER DIGITAL PLACAS FÓSFORO RADIOG. INTRAORAL",
    "cliente": "CORP MUNICIPAL DE SERVICIOS PUBLICOS TRASPASADOS DE RANCAGUA",
-   "f_notificacion": "2026-12-04T00:00",
+   "f_notificacion": "2026-12-04T09:15",
    "f_confirmacion": "2026-12-04T00:00",
    "f_foro": "2026-12-06T20:00",
    "f_cierre": "2026-12-14T15:05",
@@ -286,7 +300,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-09T09:56:12.673"
   },
   {
    "id": "1434-39-LE26",
@@ -297,7 +313,7 @@
    "vendedor": "Daniela Muñoz",
    "nombre": "EQUIPAMIENTO DENTAL",
    "cliente": "DIRECCION GENERAL DE AERONAUTICA CIVIL",
-   "f_notificacion": "2026-12-04T00:00",
+   "f_notificacion": "2026-12-04T09:42",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-07T15:30",
    "f_cierre": "2026-12-15T15:01",
@@ -308,7 +324,9 @@
    "motivo_descarte": "3. Por presupuesto",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-10T08:58:25.997"
   },
   {
    "id": "956-76-LE26",
@@ -319,7 +337,7 @@
    "vendedor": "Daniela Muñoz",
    "nombre": "Adquisición de Unidades Dentales para el Centro de Referencia de Salud Odontológica",
    "cliente": "SERVICIO DE SALUD VALPARAISO SAN ANTONIO",
-   "f_notificacion": "2026-12-04T00:00",
+   "f_notificacion": "2026-12-04T10:03",
    "f_confirmacion": null,
    "f_foro": "2026-12-09T15:00",
    "f_cierre": "2026-12-14T15:10",
@@ -327,21 +345,23 @@
    "preguntas": "",
    "visita": "SI",
    "muestras": "NO",
-   "motivo_descarte": "3. Por presupuesto",
+   "motivo_descarte": "2. Por EETT",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-10T09:02:01.76"
   },
   {
    "id": "1658-298-LE26",
    "linea": "Contrato Mantenimiento",
    "estado": "Confirmada",
-   "resp_licitacion": "Bárbara Martínez",
+   "resp_licitacion": "Barbara Martinez",
    "resp_producto": "",
    "vendedor": "Eglys Ramirez",
    "nombre": "P.367-2026 “SERVICIO DE MANTENCIÓN PREVENTIVA DE AUTOCLAVE MELAG CLINICLAVE 45 Y PLANTA DE TRATAMIENTO DE AGUA – CESFAM EL CARMEN”",
    "cliente": "I MUNICIPALIDAD DE TEMUCO",
-   "f_notificacion": "2026-12-04T00:00",
+   "f_notificacion": "2026-12-04T12:16",
    "f_confirmacion": "2026-12-04T00:00",
    "f_foro": "2026-12-07T08:00",
    "f_cierre": "2026-12-15T15:00",
@@ -352,18 +372,20 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-09T14:20:16.653"
   },
   {
    "id": "4422-3-LE26",
    "linea": "Contrato Mantenimiento",
    "estado": "Confirmada",
-   "resp_licitacion": "",
+   "resp_licitacion": "Barbara Martinez",
    "resp_producto": "",
    "vendedor": "Eglys Ramirez",
    "nombre": "Mantención Esterilizador Autoclave",
    "cliente": "DIRECCION PREVISION DE CARABINEROS DE CHILE",
-   "f_notificacion": "2026-12-04T00:00",
+   "f_notificacion": "2026-12-04T12:13",
    "f_confirmacion": "2026-12-07T00:00",
    "f_foro": "2026-12-07T09:00",
    "f_cierre": "2026-12-18T20:00",
@@ -374,7 +396,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-10T12:57:37.323"
   },
   {
    "id": "635-217-LE26",
@@ -384,19 +408,21 @@
    "resp_producto": "",
    "vendedor": "Cristian Pérez",
    "nombre": "CONVENIO DE MANTENIMIENTO PREVENTIVO Y CORRECTIVO DE SILLÓN DENTAL Y EQUIPOS PROFILAXIS DENTAL DE LA UNIDAD DE SALUD DEL PERSONAL",
-   "cliente": "SERVICIO DE SALUD DE ARICA Y PARINACOTA - SERVICIO DE SALUD DE ARICA",
-   "f_notificacion": "2026-12-07T00:00",
+   "cliente": "SERVICIO DE SALUD DE ARICA Y PARINACOTA",
+   "f_notificacion": "2026-12-07T08:49",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-10T14:00",
    "f_cierre": "2026-12-16T15:30",
-   "f_adjudicacion": "2027-01-03T17:00",
+   "f_adjudicacion": "2027-01-13T17:00",
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
    "motivo_descarte": "5. No comercializado",
    "resp_descarte": "Alexis Flores",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-10T11:37:31.727"
   },
   {
    "id": "1057049-462-LP26",
@@ -407,7 +433,7 @@
    "vendedor": "Cristian Pérez",
    "nombre": "APC - MP Y MC DE RX DE MEDIANA COMPLEJIDAD",
    "cliente": "SERV SALUD METROPOLITANO CENTRAL HOSPITAL CLINICO SAN BORJA ARRIARAN",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T08:54",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-08T12:00",
    "f_cierre": "2026-12-22T15:30",
@@ -418,7 +444,9 @@
    "motivo_descarte": "5. No comercializado",
    "resp_descarte": "Alexis Flores",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-10T11:42:59.087"
   },
   {
    "id": "1057429-133-LP26",
@@ -429,7 +457,7 @@
    "vendedor": "Claudia Kiger",
    "nombre": "CONSIGNACIÓN TRAUMA ARTROSCOPIA Y LIGAMENTOS",
    "cliente": "SERVICIO NACIONAL DE SALUD HOSPITAL DE CORONEL",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T08:58",
    "f_confirmacion": "2026-12-09T00:00",
    "f_foro": "2026-12-14T17:00",
    "f_cierre": "2026-12-28T15:01",
@@ -440,7 +468,9 @@
    "motivo_descarte": "5. No comercializado",
    "resp_descarte": "Katherine Cáceres",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-09T15:41:08.04"
   },
   {
    "id": "1511-67-LP26",
@@ -451,7 +481,7 @@
    "vendedor": "Claudia Kiger",
    "nombre": "SUMINISTRO INSUMOS GENERALES HC",
    "cliente": "SERVICIO DE SALUD DEL MAULE HOSPITAL DE",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T09:30",
    "f_confirmacion": null,
    "f_foro": "2026-12-10T16:00",
    "f_cierre": "2026-12-24T11:59",
@@ -462,7 +492,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-07T09:45:28.627"
   },
   {
    "id": "948355-109-LE26",
@@ -473,7 +505,7 @@
    "vendedor": "Valentina Berrueta",
    "nombre": "ADQUISICIÓN DE CEPILLOS LIMPIADORES PARA ESTERILIZACIÓN POR SISTEMA DE SUMINISTRO PARA EL HOSPITAL DIPRECA",
    "cliente": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T08:50",
    "f_confirmacion": "2026-12-09T00:00",
    "f_foro": "2026-12-07T15:59",
    "f_cierre": "2026-12-10T16:00",
@@ -484,7 +516,9 @@
    "motivo_descarte": "1. Falta de Stock",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-09T17:04:05.353"
   },
   {
    "id": "1395-82-LE26",
@@ -494,8 +528,8 @@
    "resp_producto": "",
    "vendedor": "Daniela Muñoz",
    "nombre": "Adquisicion Unidad Dental para H. Ovalle",
-   "cliente": "SERVICIO DE SALUD COQUIMBO - Servicio de Salud Coquimbo",
-   "f_notificacion": "2026-12-07T00:00",
+   "cliente": "SERVICIO DE SALUD COQUIMBO",
+   "f_notificacion": "2026-12-07T13:45",
    "f_confirmacion": "2026-12-09T00:00",
    "f_foro": "2026-12-14T12:00",
    "f_cierre": "2026-12-22T17:00",
@@ -506,29 +540,33 @@
    "motivo_descarte": "2. Por EETT",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-09T09:17:43.077"
   },
   {
    "id": "1058078-80-LE26",
    "linea": "Endoscopía equipos",
    "estado": "Confirmada",
-   "resp_licitacion": "Bárbara Martínez",
+   "resp_licitacion": "Andrea Montero",
    "resp_producto": "",
    "vendedor": "Cesibel Sevilla",
    "nombre": "Compra de Kit percutáneo de gastrostomía endoscópica para El Hospital San José de Melipilla",
    "cliente": "Hospital San José de Melipilla",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T09:26",
    "f_confirmacion": "2026-12-09T00:00",
    "f_foro": "2026-12-11T15:00",
    "f_cierre": "2026-12-17T17:00",
-   "f_adjudicacion": "2026-12-17T17:00",
+   "f_adjudicacion": "2027-02-17T17:00",
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-09T09:19:36.343"
   },
   {
    "id": "1057389-81-LE26",
@@ -539,10 +577,10 @@
    "vendedor": "Luis Guajardo",
    "nombre": "EQUIPOS MEDICOS - SILLON DENTAL Y REFRIGERADOR VER",
    "cliente": "SERVICIO SALUD ARAUCANIA NORTE HOSPITAL VICTORIA",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T08:55",
    "f_confirmacion": "2026-12-07T00:00",
    "f_foro": "2026-12-06T17:00",
-   "f_cierre": "2026-12-09T16:00",
+   "f_cierre": "2026-12-11T12:00",
    "f_adjudicacion": "2026-12-21T16:24",
    "preguntas": "",
    "visita": "NO",
@@ -550,7 +588,9 @@
    "motivo_descarte": "3. Por presupuesto",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-07T16:17:08.74"
   },
   {
    "id": "608-243-LP26",
@@ -561,7 +601,7 @@
    "vendedor": "Alan Osorio",
    "nombre": "CME ADQUISICIÓN DE SONDAS MÉDICAS DE ALIMENTACIÓN ENTERAL Y DESECHABLES GASTROSTOMÍA ASPIRACIÓN NELATON MARCAPASO TRANSITORIO INTRAUTERINAS Y DISPOSITIVOS ASOCIADOS PARA EL HOSPITAL DR. GUSTAVO FRICKE",
    "cliente": "HOSPITAL DR GUSTAVO FRICKE DE VINA DEL MAR",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T08:52",
    "f_confirmacion": "2026-12-07T00:00",
    "f_foro": "2026-12-14T14:00",
    "f_cierre": "2026-12-29T14:00",
@@ -572,7 +612,9 @@
    "motivo_descarte": "5. No comercializado",
    "resp_descarte": "Karen Morales",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-07T16:16:37.557"
   },
   {
    "id": "968521-11-LP26",
@@ -582,8 +624,8 @@
    "resp_producto": "",
    "vendedor": "Alan Osorio",
    "nombre": "CONTRATO SUMINISTRO INSUMOS DE ESTERILIZACIÓN",
-   "cliente": "SERVICIO DE SALUD DEL MAULE HOSPITAL SAN JAVIER - INSUMOS CLINICOS",
-   "f_notificacion": "2026-12-07T00:00",
+   "cliente": "SERVICIO DE SALUD DEL MAULE HOSPITAL SAN JAVIER",
+   "f_notificacion": "2026-12-07T08:52",
    "f_confirmacion": "2026-12-07T00:00",
    "f_foro": "2026-12-10T15:59",
    "f_cierre": "2026-12-21T16:21",
@@ -591,10 +633,12 @@
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "10. Sin experiencia/certificados",
+   "motivo_descarte": "2. Por EETT",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-07T16:15:53.08"
   },
   {
    "id": "619133-153-LE26",
@@ -603,9 +647,9 @@
    "resp_licitacion": "",
    "resp_producto": "",
    "vendedor": "Alan Osorio",
-   "nombre": "ONVENIO SUMINISTRO ADQUISICION DE SONDAS CATETER Y ADAPTADOR PARA EL HOSPITAL SAN CAMILO",
+   "nombre": "CONVENIO SUMINISTRO ADQUISICION DE SONDAS CATETER Y ADAPTADOR PARA EL HOSPITAL SAN CAMILO",
    "cliente": "SERVICIO SALUD SAN FELIPE LOS ANDES HOSP",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T13:44",
    "f_confirmacion": "2026-12-07T00:00",
    "f_foro": "2026-12-11T15:40",
    "f_cierre": "2026-12-18T10:00",
@@ -616,7 +660,9 @@
    "motivo_descarte": "5. No comercializado",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-07T16:15:13.387"
   },
   {
    "id": "4359-10-L126",
@@ -627,18 +673,20 @@
    "vendedor": "Luis Guajardo",
    "nombre": "Insumos Dentales para Depto. de Salud Nacimiento",
    "cliente": "I MUNICIPALIDAD DE NACIMIENTO",
-   "f_notificacion": "2026-12-07T00:00",
+   "f_notificacion": "2026-12-07T13:43",
    "f_confirmacion": "2026-12-07T00:00",
    "f_foro": "2026-12-11T09:30",
-   "f_cierre": "2026-12-09T08:00",
+   "f_cierre": "2026-12-11T09:30",
    "f_adjudicacion": "2026-12-18T18:53",
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "1. Falta de Stock",
+   "motivo_descarte": "5. No comercializado",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-07T16:14:47.383"
   },
   {
    "id": "1180703-41-L126",
@@ -649,7 +697,7 @@
    "vendedor": "Karen Morales",
    "nombre": "ADQUISICIÓN DE GABINETES PARA ALMACENAMIENTO DE 6 ENDOSCOPIOS",
    "cliente": "SERVICIO DE SALUD DE ARICA Y PARINACOTA",
-   "f_notificacion": "2026-12-09T00:00",
+   "f_notificacion": "2026-12-09T09:10",
    "f_confirmacion": null,
    "f_foro": "2026-12-09T17:00",
    "f_cierre": "2026-12-14T15:00",
@@ -660,7 +708,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-09T11:42:36.38"
   },
   {
    "id": "507428-175-LE26",
@@ -668,10 +718,10 @@
    "estado": "Confirmada",
    "resp_licitacion": "Nicol Retamal",
    "resp_producto": "",
-   "vendedor": "Camilo Jofré",
+   "vendedor": "Camilo Jofre",
    "nombre": "ADQUISICIÓN DE EQUIPO LAVADORA ULTRASÓNICA NHA",
-   "cliente": "Servicio de Salud Chiloé - Servicio de Salud Chiloé",
-   "f_notificacion": "2026-12-09T00:00",
+   "cliente": "Servicio de Salud Chiloé",
+   "f_notificacion": "2026-12-09T11:33",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-11T12:00",
    "f_cierre": "2026-12-17T17:00",
@@ -682,18 +732,20 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-11T08:57:28.25"
   },
   {
    "id": "355-41-LP26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Descartada",
+   "estado": "Sin confirmar",
    "resp_licitacion": "",
    "resp_producto": "",
-   "vendedor": "Cristian Pérez",
+   "vendedor": "Cristian Perez",
    "nombre": "MANTENCION PLANTA DE AGUA DE HEMODIALISIS DEL HHR.",
-   "cliente": "Servicio de Salud Metropolitano Oriente - HOSPITAL HANGA ROA",
-   "f_notificacion": "2026-12-09T00:00",
+   "cliente": "Servicio de Salud Metropolitano Oriente",
+   "f_notificacion": "2026-12-09T11:14",
    "f_confirmacion": null,
    "f_foro": "2026-12-11T20:00",
    "f_cierre": "2026-12-18T20:00",
@@ -701,10 +753,12 @@
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "5. No comercializado",
-   "resp_descarte": "Alexis Flores",
+   "motivo_descarte": "",
+   "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-09T11:44:59.7"
   },
   {
    "id": "4776-66-LE26",
@@ -714,8 +768,8 @@
    "resp_producto": "",
    "vendedor": "Alan Osorio",
    "nombre": "SUMINISTRO DE INSUMOS MÉDICOS PARA EL CENTRO DE SALUD CAPREDENA SANTIAGO",
-   "cliente": "CAJA DE PREVISION DE LA DEFENSA NACIONAL - U. ADQUISICIONES CENTRO SALUD Y REHABILITACION",
-   "f_notificacion": "2026-12-09T00:00",
+   "cliente": "CAJA DE PREVISION DE LA DEFENSA NACIONAL",
+   "f_notificacion": "2026-12-09T11:34",
    "f_confirmacion": null,
    "f_foro": "2026-12-11T18:00",
    "f_cierre": "2026-12-21T15:00",
@@ -726,7 +780,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-09T12:21:42.37"
   },
   {
    "id": "1057492-161-LE26",
@@ -736,8 +792,8 @@
    "resp_producto": "",
    "vendedor": "Karen Morales",
    "nombre": "SUM BRONCOSCOPIO Y TORULAS DE BIOLUMINISCENCIA CEQ COMODATO",
-   "cliente": "HOSPITAL ORIENTE DR LUIS TISNE BROUSSE - HOSPITAL ORIENTE DR LUIS TISNE BROUSSE",
-   "f_notificacion": "2026-12-09T00:00",
+   "cliente": "HOSPITAL ORIENTE DR LUIS TISNE BROUSSE",
+   "f_notificacion": "2026-12-09T11:09",
    "f_confirmacion": null,
    "f_foro": "2026-12-14T15:00",
    "f_cierre": "2026-12-21T15:00",
@@ -748,7 +804,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-09T11:47:55.167"
   },
   {
    "id": "359-141-LP26",
@@ -756,10 +814,10 @@
    "estado": "Confirmada",
    "resp_licitacion": "Andrea Montero",
    "resp_producto": "",
-   "vendedor": "Camilo Jofré",
+   "vendedor": "Camilo Jofre",
    "nombre": "INSUMOS DESINFECTANTES E INSUMOS DE ESTERILIZACION",
    "cliente": "Instituto Nacional del Cancer",
-   "f_notificacion": "2026-12-09T00:00",
+   "f_notificacion": "2026-12-09T11:09",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-21T16:00",
    "f_cierre": "2026-12-29T16:00",
@@ -770,18 +828,20 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-10T17:28:49.813"
   },
   {
    "id": "1952-110-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Descartada",
+   "estado": "Sin confirmar",
    "resp_licitacion": "",
    "resp_producto": "",
    "vendedor": "Claudia Kiger",
    "nombre": "CS. SIST ENCLAVIJADO ENDOMEDULAR Y FRACTURA DE MAN",
-   "cliente": "Hospital Villarrica - Hospital Villarrica",
-   "f_notificacion": "2026-12-09T00:00",
+   "cliente": "Hospital Villarrica",
+   "f_notificacion": "2026-12-09T09:10",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-15T17:00",
    "f_cierre": "2026-12-30T15:30",
@@ -789,10 +849,12 @@
    "preguntas": "",
    "visita": "NO",
    "muestras": "NO",
-   "motivo_descarte": "5. No comercializado",
-   "resp_descarte": "Katherine Cáceres",
+   "motivo_descarte": "",
+   "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-09T11:50:39.053"
   },
   {
    "id": "1499-223-LP26",
@@ -824,8 +886,8 @@
    "resp_producto": "",
    "vendedor": "Alan Osorio",
    "nombre": "LE INS2 ADQUISICION DE INSUMOS CLINICOS PARA CENTRO QUIRURGICO",
-   "cliente": "HOSPITAL NAVAL ALMIRANTE NEF - HOSPITAL NAVAL ALMIRANTE NEF",
-   "f_notificacion": "2026-12-10T00:00",
+   "cliente": "HOSPITAL NAVAL ALMIRANTE NEF",
+   "f_notificacion": "2026-12-10T09:13",
    "f_confirmacion": null,
    "f_foro": "2026-12-14T11:40",
    "f_cierre": "2026-12-21T15:40",
@@ -836,7 +898,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-10T09:21:24.613"
   },
   {
    "id": "1057918-12-LE26",
@@ -847,7 +911,7 @@
    "vendedor": "Camilo Jofré",
    "nombre": "EQUIPOS CLÍNICOS HOSPITAL PICHIDEGUA",
    "cliente": "SERVICIO DE SALUD LIBERTADOR BDO OHIGGINS",
-   "f_notificacion": "2026-12-10T00:00",
+   "f_notificacion": "2026-12-10T09:10",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-12T14:54",
    "f_cierre": "2026-12-21T16:18",
@@ -858,7 +922,9 @@
    "motivo_descarte": "3. Por presupuesto",
    "resp_descarte": "Jaime Alarcón",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "Eliminada",
+   "falcon_gestion": "2026-12-10T17:29:13.45"
   },
   {
    "id": "3959-25-LE26",
@@ -866,10 +932,10 @@
    "estado": "Sin confirmar",
    "resp_licitacion": "",
    "resp_producto": "",
-   "vendedor": "Daniela Muñoz",
+   "vendedor": "Daniela Munoz",
    "nombre": "EQUIPAMIENTO CLINICO LICTACION II",
-   "cliente": "I MUNICIPALIDAD DE NAVIDAD - Unidad de Salud",
-   "f_notificacion": "2026-12-10T00:00",
+   "cliente": "I MUNICIPALIDAD DE NAVIDAD",
+   "f_notificacion": "2026-12-10T09:04",
    "f_confirmacion": null,
    "f_foro": "2026-12-12T23:59",
    "f_cierre": "2026-12-21T18:37",
@@ -880,7 +946,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-10T09:24:00.887"
   },
   {
    "id": "188-119-LE26",
@@ -888,10 +956,10 @@
    "estado": "Sin confirmar",
    "resp_licitacion": "",
    "resp_producto": "",
-   "vendedor": "Daniela Muñoz",
+   "vendedor": "Daniela Munoz",
    "nombre": "SILLONES ODONTOLÓGICOS PARA LOS CENTROS DE SALUD",
-   "cliente": "ORP MUNICIPAL DE EDUC SALUD CULTURA Y RECREACION DE LA FLORIDA",
-   "f_notificacion": "2026-12-10T00:00",
+   "cliente": "CORP MUNICIPAL DE EDUC SALUD CULTURA Y RECREACION DE LA FLORIDA",
+   "f_notificacion": "2026-12-10T09:09",
    "f_confirmacion": null,
    "f_foro": "2026-12-14T16:00",
    "f_cierre": "2026-12-22T15:00",
@@ -902,7 +970,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-10T09:25:03.847"
   },
   {
    "id": "418-83-LE26",
@@ -913,7 +983,7 @@
    "vendedor": "Eglys Ramirez",
    "nombre": "SERVICIO DE MANTENCIÓN EQUIPOS ESTERILIZACIÓN",
    "cliente": "SERVICIO NACIONAL DE SALUD HOSPITAL DE PUERTO AYSEN",
-   "f_notificacion": "2026-12-10T00:00",
+   "f_notificacion": "2026-12-10T11:09",
    "f_confirmacion": "2026-12-10T00:00",
    "f_foro": "2026-12-15T18:00",
    "f_cierre": "2026-12-21T18:00",
@@ -924,7 +994,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-10T11:27:23.727"
   },
   {
    "id": "635-223-L126",
@@ -935,7 +1007,7 @@
    "vendedor": "Karen Morales",
    "nombre": "ADQUISICION DE ELECTROBISTURI CON CARRO PARA PABELLON CIRUGIA MENOR PARA HOSPITAL DR. JUAN NOE",
    "cliente": "SERVICIO DE SALUD DE ARICA Y PARINACOTA",
-   "f_notificacion": "2026-12-11T00:00",
+   "f_notificacion": "2026-12-11T09:26",
    "f_confirmacion": null,
    "f_foro": "2026-12-11T15:06",
    "f_cierre": "2026-12-15T14:49",
@@ -946,7 +1018,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-11T09:30:40.907"
   },
   {
    "id": "1057430-92-LE26",
@@ -957,7 +1031,7 @@
    "vendedor": "Alan Osorio",
    "nombre": "Adquisición Equipo Electrocirugía 2do llamado",
    "cliente": "SERVICIO NACIONAL DE SALUD HOSPITAL DE LOTA",
-   "f_notificacion": "2026-12-11T00:00",
+   "f_notificacion": "2026-12-11T09:27",
    "f_confirmacion": null,
    "f_foro": "2026-12-15T17:00",
    "f_cierre": "2026-12-21T15:00",
@@ -968,7 +1042,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-11T09:32:16.313"
   },
   {
    "id": "1293138-21-LR26",
@@ -978,8 +1054,8 @@
    "resp_producto": "",
    "vendedor": "Karen Morales",
    "nombre": "TORRE DE ENDOSCOPIA GASTRO",
-   "cliente": "Servicio de Salud Metropolitano Occidente - EQUIPAMIENTO NUEVO HOSPITAL DE MELIPILLA",
-   "f_notificacion": "2026-12-11T00:00",
+   "cliente": "Servicio de Salud Metropolitano Occidente",
+   "f_notificacion": "2026-12-11T09:27",
    "f_confirmacion": null,
    "f_foro": "2026-12-15T15:31",
    "f_cierre": "2027-01-11T15:32",
@@ -990,7 +1066,9 @@
    "motivo_descarte": "",
    "resp_descarte": "",
    "adjudicada": "",
-   "motivo_no_adj": ""
+   "motivo_no_adj": "",
+   "falcon": "En proceso",
+   "falcon_gestion": "2026-12-11T10:04:31.563"
   }
  ]
 }
