@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-11T14:14",
+ "generado": "2026-12-11T16:14",
  "fuente": "Falcon + Excel (licitaciones.xlsx)",
  "licitaciones": [
   {
@@ -1079,30 +1079,6 @@
    "motivo_no_adj": "",
    "falcon": "En proceso",
    "falcon_gestion": "2026-12-11T10:04:31.563"
-  },
-  {
-   "id": "1447790-14-LE26",
-   "nombre": "ADQUISICIÓN DE RAYOS X DENTAL PROYECTO HPC",
-   "cliente": "SERVICIO DE SALUD METROPOLITANO SUR ORIENTE",
-   "f_notificacion": "2026-11-12T08:51",
-   "f_cierre": "2026-12-11T15:01",
-   "f_adjudicacion": "2027-02-25T18:00",
-   "estado": "Confirmada",
-   "vendedor": "Daniela Munoz",
-   "resp_licitacion": "Nicol Retamal",
-   "falcon": "Cotizada",
-   "falcon_gestion": "2026-12-11T13:51:53.313",
-   "motivo_descarte": "",
-   "resp_descarte": "",
-   "linea": "",
-   "resp_producto": "",
-   "f_confirmacion": null,
-   "f_foro": null,
-   "preguntas": "",
-   "visita": "",
-   "muestras": "",
-   "adjudicada": "",
-   "motivo_no_adj": ""
   },
   {
    "id": "608-244-LR26",
