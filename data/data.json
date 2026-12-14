@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T18:14",
+ "generado": "2026-12-14T20:14",
  "fuente": "Falcon + Excel (licitaciones.xlsx)",
  "licitaciones": [
   {
@@ -1183,17 +1183,17 @@
    "f_notificacion": "2026-11-23T10:25",
    "f_cierre": "2026-12-21T15:00",
    "f_adjudicacion": "2027-02-15T17:00",
-   "f_foro": "2026-12-02T20:11",
    "estado": "Confirmada",
    "vendedor": "Equipo Licitaciones",
    "resp_licitacion": "Nicol Retamal",
-   "linea": "Cardiología consumibles",
    "falcon": "Cotizada",
    "falcon_gestion": "2026-12-14T17:19:05.353",
    "motivo_descarte": "",
    "resp_descarte": "",
+   "linea": "",
    "resp_producto": "",
    "f_confirmacion": null,
+   "f_foro": null,
    "preguntas": "",
    "visita": "",
    "muestras": "",
