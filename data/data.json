@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T12:14",
+ "generado": "2026-12-14T14:14",
  "fuente": "Falcon + Excel (licitaciones.xlsx)",
  "licitaciones": [
   {
@@ -728,7 +728,7 @@
    "estado": "Confirmada",
    "resp_licitacion": "Nicol Retamal",
    "resp_producto": "",
-   "vendedor": "Camilo Jofre",
+   "vendedor": "Luis Guajardo",
    "nombre": "ADQUISICIÓN DE EQUIPO LAVADORA ULTRASÓNICA NHA",
    "cliente": "Servicio de Salud Chiloé",
    "f_notificacion": "2026-12-09T11:33",
@@ -744,7 +744,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon": "En proceso",
-   "falcon_gestion": "2026-12-11T08:57:28.25"
+   "falcon_gestion": "2026-12-14T13:46:57.91"
   },
   {
    "id": "355-41-LP26",
@@ -1264,30 +1264,6 @@
    "resp_descarte": "",
    "linea": "",
    "resp_producto": "",
-   "f_confirmacion": null,
-   "f_foro": null,
-   "preguntas": "",
-   "visita": "",
-   "muestras": "",
-   "adjudicada": "",
-   "motivo_no_adj": ""
-  },
-  {
-   "id": "1001-31-LP26",
-   "nombre": "SERV.ARRIENDO Y MANTENCION BAÑOS QUIMICOS Y OTROS",
-   "cliente": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
-   "f_notificacion": "2026-12-14T11:25",
-   "f_cierre": "2026-12-14T15:00",
-   "f_adjudicacion": "2026-12-30T18:00",
-   "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "falcon_gestion": "2026-12-14T11:25:57.43",
-   "motivo_descarte": "",
-   "resp_descarte": "",
-   "linea": "",
-   "resp_licitacion": "",
-   "resp_producto": "",
-   "vendedor": "",
    "f_confirmacion": null,
    "f_foro": null,
    "preguntas": "",
