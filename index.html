@@ -173,7 +173,7 @@
     <div class="ptitle"><h2 id="tTitulo">Confirmadas</h2><span class="pill" id="tTotal">0</span><small id="tPag"></small></div>
     <table>
       <colgroup><col style="width:11%"><col style="width:9%"><col style="width:18%"><col style="width:21%"><col style="width:19%"><col style="width:11%"><col style="width:11%"></colgroup>
-      <thead><tr><th>ID</th><th>Línea</th><th>Cliente</th><th>Licitación</th><th>Cierre</th><th>Falcon</th><th>Vendedor</th></tr></thead>
+      <thead><tr><th>ID</th><th>Línea</th><th>Cliente</th><th>Licitación</th><th>Cierre</th><th>Estado</th><th>Vendedor</th></tr></thead>
       <tbody id="tBody"></tbody>
     </table>
     <div class="dots" id="tDots"></div>
@@ -263,7 +263,7 @@ function armar(){
   $("kUrg").textContent = urg.length;
   // si hay datos de Falcon, el KPI dice cuántas faltan por cotizar
   $("kUrgTxt").textContent = urg.some(l => l.falcon)
-    ? `${urg.filter(l => !cotizada(l)).length} sin cotizar en Falcon` : "requieren atención";
+    ? `${urg.filter(l => !cotizada(l)).length} sin cotizar` : "requieren atención";
 
   pantallas = [
     {titulo:"Confirmadas", filas:conf},

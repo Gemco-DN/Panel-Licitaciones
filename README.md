@@ -31,7 +31,7 @@ FECHA CIERRE FORO DE PREGUNTAS, FECHA DE CIERRE, Fecha adjudicación, PREGUNTAS 
 VISITA, MUESTRAS, MOTIVO DESCARTE, RESPONSABLE DEL DESCARTE.
 
 
-## Falcon (FalicApp) como fuente principal
+## Falcon como fuente principal
 
 `build_data.py` combina dos fuentes por ID de licitación:
 
@@ -44,15 +44,16 @@ VISITA, MUESTRAS, MOTIVO DESCARTE, RESPONSABLE DEL DESCARTE.
   responsable de productos, visita, muestras, preguntas, responsable del descarte, adjudicación
   y motivo de no adjudicación. Las licitaciones que están solo en el Excel se mantienen.
 
-**Etiquetas**: cuando la API empiece a entregar `extension.tags`, la línea de negocio sale sola de
-ahí (la primera etiqueta que coincida con una línea conocida del Excel); hasta entonces viene del Excel.
-Lo mismo con la fecha del foro (`enquiryPeriod`).
+**Etiquetas**: la línea de negocio sale de `extension.tags` (la primera etiqueta que coincida con una
+línea conocida del Excel) y la fecha del foro, de `enquiryPeriod`. Ambas vienen solo en el detalle, así que se
+guardan en `data.json` (`falcon_linea`, `falcon_foro`). Si Falcon no las trae, se usa el Excel.
 
-El detalle de cada licitación (estado interno, vendedor, responsable) solo se pide si cambió en Falcon
+El detalle de cada licitación (estado interno, vendedor, responsable) solo se pide si cambió en Falcon,
+o si está abierta y le falta la etiqueta o el foro,
 desde la publicación anterior, para respetar el límite de 12 consultas por minuto.
 Si Falcon falla, el panel se actualiza con el Excel y lo último que se trajo de Falcon.
 
-En el panel, la columna **Falcon** muestra la Condición: las cotizadas en verde, con la alerta de
+En el panel, la columna **Estado** muestra la Condición de Falcon: las cotizadas en verde, con la alerta de
 cierre sin parpadear; el KPI "Cierran en ≤2 días" dice cuántas faltan por cotizar
 (qué cuenta como cotizada: `falconListo` en `CFG` de `index.html`).
 

@@ -1,5 +1,5 @@
 """
-Cliente de la API de FalicApp (Falconsoft).
+Cliente de la API de Falcon.
 
 API: https://falicapp.falconapps.cl/falicapi/swagger/index.html
   - POST /api/token                -> token (vigencia 5 h; se pide uno nuevo en cada ejecución)
@@ -33,7 +33,7 @@ def pedir_credenciales():
     if not sys.stdin.isatty():
         return
     if not os.environ.get("FALCON_TENANT", "").strip():
-        os.environ["FALCON_TENANT"] = input("Empresa (la misma del login de FalicApp): ").strip()
+        os.environ["FALCON_TENANT"] = input("Empresa (la misma del login de Falcon): ").strip()
     if not os.environ.get("FALCON_EMAIL", "").strip():
         os.environ["FALCON_EMAIL"] = input("Usuario / correo de Falcon: ").strip()
     if not os.environ.get("FALCON_PASSWORD", ""):
