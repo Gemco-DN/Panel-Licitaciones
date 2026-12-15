@@ -1,4 +1,4 @@
-name: Actualizar datos desde SharePoint
+name: Actualizar datos desde Falcon
 
 # Actualiza cada 2 horas, lun-vie a las 08:13, 10:13 ... 20:13 hora Chile, todo en GitHub (sin PC):
 #  - El job "siguiente" espera hasta el próximo horario (08:13, 10:13 ...) y lanza la siguiente ejecución él mismo.
@@ -36,23 +36,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install openpyxl requests tzdata
+      - run: pip install requests tzdata
 
-      - name: Descargar Excel desde SharePoint
-        env:
-          SP_TENANT_ID: ${{ secrets.SP_TENANT_ID }}
-          SP_CLIENT_ID: ${{ secrets.SP_CLIENT_ID }}
-          SP_CLIENT_SECRET: ${{ secrets.SP_CLIENT_SECRET }}
-          # SP_FILE_URL_NUEVO = Excel nuevo; SP_FILE_URL queda para el panel anterior
-          SP_FILE_URL: ${{ secrets.SP_FILE_URL_NUEVO }}
-        run: python scripts/descargar_sharepoint.py "$RUNNER_TEMP/licitaciones.xlsx"
-
-      - name: Generar data.json (con la Condición de Falcon)
+      - name: Generar data.json desde Falcon
         env:
           FALCON_EMAIL: ${{ secrets.FALCON_EMAIL }}
           FALCON_PASSWORD: ${{ secrets.FALCON_PASSWORD }}
           FALCON_TENANT: ${{ secrets.FALCON_TENANT }}
-        run: python scripts/build_data.py "$RUNNER_TEMP/licitaciones.xlsx" data/data.json
+        run: python scripts/build_data.py data/data.json
 
       - name: Publicar
         run: |

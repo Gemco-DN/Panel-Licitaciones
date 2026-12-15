@@ -1,22 +1,37 @@
 """
-Lee el Excel de licitaciones (tabla PPublicas) y genera data/data.json
-para el panel. Las columnas se buscan por NOMBRE (sin tildes ni mayúsculas), no por
-posición, así que reordenar o agregar columnas en el Excel no rompe el panel.
+Descarga las licitaciones de Falcon y genera data/data.json para el panel.
 
-Uso:  python scripts/build_data.py "ruta/al/DN-PL-Licitaciones 2027-1.0.xlsx" [salida.json]
+Si Falcon no responde, termina con error y NO toca data.json: el panel sigue mostrando los
+últimos datos publicados, con la hora de esa publicación.
+
+Uso (con FALCON_EMAIL, FALCON_PASSWORD y FALCON_TENANT definidas; si faltan, las pregunta):
+  python scripts/build_data.py [salida.json]
 """
 import json
 import re
 import sys
+import time
 import unicodedata
-import warnings
-from datetime import datetime, date, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import openpyxl
+import falcon
 
-warnings.filterwarnings("ignore")
+DESDE = "2026-12-01"    # todas las licitaciones incorporadas a Falcon desde esta fecha (historial del panel)
+DIAS_ABIERTAS = 120     # y además las que siguen abiertas, incorporadas en estos días previos
+EXCLUIR_MOTIVOS = ["ERROR ASIGNACION"]   # eliminadas por error: no son descartes reales
+INTENTOS, ESPERA = 3, 60                 # reintentos (y segundos entre ellos) si Falcon no responde
+# Nombres de las líneas de negocio en el panel. La línea sale de la etiqueta de Falcon; esta lista fija cómo
+# se escribe (para no duplicarla en los gráficos) y cuál elegir si hay varias etiquetas. Una etiqueta que no
+# está aquí igual se muestra, tal como viene.
+LINEAS = [
+    "Cardiología consumibles", "Cardiología equipos", "Contrato Mantenimiento", "Dental consumibles", "Dental equipos",
+    "Endoscopía consumibles", "Endoscopía equipos", "Esterilización consumibles", "Esterilización equipos",
+    "Traumatología consumibles", "Traumatología equipos",
+]
+# resultado de GEMCO en Falcon -> "adjudicada" en el panel ("No Participada" no cuenta como perdida)
+RESULTADOS = {"ADJUDICADA": "SI", "NO ADJUDICADA": "NO"}
 
 
 def norm(s):
@@ -24,105 +39,7 @@ def norm(s):
     return re.sub(r"[^A-Z0-9]+", " ", s.upper()).strip()
 
 
-# campo del panel -> posibles nombres de columna en el Excel (normalizados)
-COLUMNAS = {
-    "id": ["ID", "ID LICITACION"],
-    "linea": ["LINEA DE NEGOCIO"],
-    "estado": ["ESTADO", "ESTADO LICITACION"],
-    "resp_licitacion": ["RESPONSABLE LICITACIONES", "RESPONSABLE LICITACION"],
-    "resp_producto": ["RESPONSABLE DE PRODUCTOS"],
-    "vendedor": ["VENDEDOR", "EJECUTIVO"],
-    "nombre": ["NOMBRE LICITACION", "EQUIPAMIENTO"],
-    "cliente": ["CLIENTE", "CLIENTE LICITACION"],
-    "f_notificacion": ["FECHA DE NOTIFICACION"],
-    "f_confirmacion": ["FECHA DE CONFIRMACION"],
-    "f_foro": ["FECHA CIERRE FORO DE PREGUNTAS"],
-    "f_cierre": ["FECHA DE CIERRE", "FECHA CIERRE"],
-    "f_adjudicacion": ["FECHA ADJUDICACION"],
-    "preguntas": ["PREGUNTAS REALIZADAS"],
-    "visita": ["VISITA"],
-    "muestras": ["MUESTRAS"],
-    "motivo_descarte": ["MOTIVO DESCARTE"],
-    "resp_descarte": ["RESPONSABLE DEL DESCARTE"],
-    "adjudicada": ["ADJUDICADA"],
-    "motivo_no_adj": ["MOTIVO NO ADJUDICACION"],
-}
-
-def a_fecha(v):
-    """Convierte celdas de fecha (datetime, serial Excel o texto) a ISO; None si no aplica."""
-    if v is None or v == "":
-        return None
-    if isinstance(v, datetime):
-        return v.isoformat(timespec="minutes")
-    if isinstance(v, date):
-        return datetime(v.year, v.month, v.day).isoformat(timespec="minutes")
-    if isinstance(v, (int, float)) and 20000 < v < 80000:
-        return (datetime(1899, 12, 30) + timedelta(days=float(v))).isoformat(timespec="minutes")
-    s = str(v).strip()
-    for fmt in ("%d-%m-%Y %H:%M", "%d/%m/%Y %H:%M", "%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d"):
-        try:
-            return datetime.strptime(s, fmt).isoformat(timespec="minutes")
-        except ValueError:
-            pass
-    return None  # "Sin información", "N/A", etc.
-
-
-def texto(v):
-    if v is None:
-        return ""
-    if isinstance(v, float) and v.is_integer():
-        v = int(v)
-    return str(v).strip()
-
-
-def leer_tabla(wb, nombre_tabla, hoja_preferida, mapa):
-    ws, ref = None, None
-    for w in wb.worksheets:
-        if nombre_tabla in w.tables:
-            ws, ref = w, w.tables[nombre_tabla].ref
-            break
-    if ws is None:
-        if hoja_preferida not in wb.sheetnames:
-            raise SystemExit(f"No se encontró la tabla '{nombre_tabla}' ni la hoja '{hoja_preferida}'")
-        ws = wb[hoja_preferida]
-        ref = ws.dimensions
-    filas = list(ws[ref])
-    # fila de encabezado = primera fila que contenga el campo "id"
-    hdr_idx = next(
-        (i for i, f in enumerate(filas[:10]) if any(norm(c.value) in mapa["id"] for c in f)), None
-    )
-    if hdr_idx is None:
-        raise SystemExit(f"No se encontró el encabezado en '{nombre_tabla}'")
-    encabezados = [norm(c.value) for c in filas[hdr_idx]]
-    idx, faltantes = {}, []
-    for campo, alias in mapa.items():
-        pos = next((encabezados.index(a) for a in alias if a in encabezados), None)
-        if pos is None:
-            faltantes.append(campo)
-        else:
-            idx[campo] = pos
-    if faltantes:
-        print(f"[aviso] {nombre_tabla}: columnas no encontradas -> {faltantes}", file=sys.stderr)
-    salida = []
-    for f in filas[hdr_idx + 1:]:
-        vals = [c.value for c in f]
-        if not texto(vals[idx["id"]]):
-            continue
-        salida.append({campo: vals[pos] for campo, pos in idx.items()})
-    return salida
-
-
-# ---------------------------------------------------------------- Falcon
-# Falcon es la fuente principal de lo que entrega su API; el Excel completa lo que no tiene
-# (línea de negocio mientras la API no entregue las etiquetas, visita, muestras, adjudicación...).
-DESDE_FALCON = "2026-12-01"   # todas las licitaciones incorporadas a Falcon desde esta fecha (historial del panel)
-DIAS_ABIERTAS = 120           # y además las abiertas (no eliminadas, sin cerrar) incorporadas en estos días previos
-EXCLUIR_MOTIVOS = ["ERROR ASIGNACION"]   # eliminadas por error: no son descartes reales
-# campos que vienen de Falcon cuando la licitación está ahí (el resto, del Excel)
-CAMPOS_FALCON = ["nombre", "cliente", "f_notificacion", "f_cierre", "f_adjudicacion", "f_foro",
-                 "estado", "motivo_descarte", "vendedor", "resp_licitacion", "linea", "adjudicada"]
-# datos propios de Falcon que se guardan en data.json para la siguiente actualización
-CONTROL_FALCON = ["falcon", "falcon_gestion", "falcon_linea", "falcon_foro"]
+CONOCIDAS = {norm(l): l for l in LINEAS}
 
 
 def _fecha(s):
@@ -134,162 +51,144 @@ def _personas(lista):
 
 
 def _motivo(m):
-    """'3 Por presupuesto' -> '3. Por presupuesto' (mismo formato que el Excel)."""
+    """'3 Por presupuesto' -> '3. Por presupuesto'."""
     return re.sub(r"^\s*(\d+)\s*[.)-]?\s*", r"\1. ", (m or "").strip()) if m else ""
 
 
-def _linea(tags, lineas_conocidas):
-    """Línea de negocio desde las etiquetas de Falcon: la primera que sea una línea conocida
-    (escrita como en el Excel, para no duplicarla en los gráficos), o si no, la primera etiqueta."""
+def _linea(tags):
     tags = [str(t).strip() for t in tags or [] if str(t).strip()]
-    return next((lineas_conocidas[norm(t)] for t in tags if norm(t) in lineas_conocidas), tags[0] if tags else "")
+    return next((CONOCIDAS[norm(t)] for t in tags if norm(t) in CONOCIDAS), tags[0] if tags else "")
 
 
-# resultado de GEMCO en Falcon -> columna "Adjudicada" del Excel ("No Participada" no cuenta como perdida)
-RESULTADOS = {"ADJUDICADA": "SI", "NO ADJUDICADA": "NO"}
+def excluida(x):
+    e = x.get("extension") or {}
+    return bool(e.get("isDeleted")) and any(m in norm(e.get("deletedReason")) for m in EXCLUIR_MOTIVOS)
 
 
-def desde_falcon(x, det, previo, lineas_conocidas):
-    """Campos del panel a partir del listado (x), el detalle (det, puede ser None) y lo publicado antes."""
+def abierta(x, ahora):
+    return (not (x.get("extension") or {}).get("isDeleted")
+            and (_fecha((x.get("tenderPeriod") or {}).get("endDate")) or "") >= ahora)
+
+
+def falta_detalle(x, previo, ahora):
+    """El detalle (situación, vendedor, etiquetas, foro, resultado) solo se pide cuando hace falta, por el
+    límite de 12 consultas por minuto: la primera vez (también las eliminadas) y, si no está eliminada, cuando
+    cambia en Falcon, si sigue abierta sin etiqueta o foro, o si se adjudicó y aún no se conoce el resultado
+    de GEMCO (la adjudicación no cambia lastUpdatedDate)."""
+    e = x.get("extension") or {}
+    if previo.get("falcon_linea") is None:
+        return True
+    if e.get("isDeleted"):
+        return False
+    return (previo.get("falcon_gestion") != e.get("lastUpdatedDate")
+            or (abierta(x, ahora) and not (previo.get("linea") and previo.get("f_foro")))
+            or (norm(x.get("status")) == "ADJUDICADA" and not e.get("result") and not previo.get("adjudicada")))
+
+
+def licitacion(x, det, previo):
+    """Fila del panel a partir del listado (x), el detalle (det; None si no se pidió) y lo publicado antes."""
     e, de = x.get("extension") or {}, (det or {}).get("extension") or {}
-    borrada = e.get("isDeleted")
-    acts = de.get("activities") or []
-    if borrada:
-        estado = "Descartada"
-    elif acts and acts[0].get("procurementUserStatus"):
-        estado = acts[0]["procurementUserStatus"]          # actividades vienen de la más nueva a la más vieja
-    else:
-        estado = previo.get("estado") or "Sin confirmar"
-    # etiqueta y foro solo vienen en el detalle: se guardan aparte para las actualizaciones que no lo piden
-    linea, foro = previo.get("falcon_linea"), previo.get("falcon_foro")
-    if det:
-        linea = _linea(de.get("tags"), lineas_conocidas)
-        foro = _fecha((det.get("enquiryPeriod") or {}).get("endDate")) or ""
+    borrada = bool(e.get("isDeleted"))
+    situacion = next((a["procurementUserStatus"] for a in de.get("activities") or []    # de la más nueva a la más vieja
+                      if a.get("procurementUserStatus")), "")
+    previa = previo.get("estado") if previo.get("estado") != "Descartada" else ""       # pudo haberse restaurado
     # el listado trae "Adjudicada", pero "No Adjudicada" solo viene en el detalle
     resultado = RESULTADOS.get(norm(e.get("result")) or norm(de.get("result")), "")
+    linea = _linea(de.get("tags")) if det else previo.get("linea", "")
     return {
         "id": x["id"],
-        "adjudicada": resultado or (previo.get("adjudicada", "") if not det else ""),
+        "linea": linea,
+        "estado": "Descartada" if borrada else situacion or previa or "Sin confirmar",
+        "falcon": "Eliminada" if borrada else (e.get("status") or "").strip(),
+        "vendedor": _personas(de.get("sellers")) if det else previo.get("vendedor", ""),
         "nombre": (x.get("title") or "").strip(),
         "cliente": ((x.get("procuringEntity") or {}).get("name") or (x.get("buyer") or {}).get("name") or "").strip(),
         "f_notificacion": _fecha(x.get("createdDate")),
+        "f_foro": _fecha((det.get("enquiryPeriod") or {}).get("endDate")) if det else previo.get("f_foro"),
         "f_cierre": _fecha((x.get("tenderPeriod") or {}).get("endDate")),
         "f_adjudicacion": _fecha((x.get("awardPeriod") or {}).get("endDate")),
-        "f_foro": foro,
-        "estado": estado,
         "motivo_descarte": _motivo(e.get("deletedReason")) if borrada else "",
-        "vendedor": _personas(de.get("sellers")) if det else previo.get("vendedor", ""),
-        "resp_licitacion": _personas(de.get("users")) if det else previo.get("resp_licitacion", ""),
-        "linea": linea,
-        "falcon_linea": linea,
-        "falcon_foro": foro,
-        "falcon": "Eliminada" if borrada else (e.get("status") or "").strip() or "Sin registro",
+        "adjudicada": resultado or ("" if det else previo.get("adjudicada", "")),
+        "motivo_no_adj": "",   # la API de Falcon no lo entrega
+        # control para la siguiente actualización; None = falta leer el detalle (se reintenta)
+        "falcon_linea": linea if det else previo.get("falcon_linea"),
         "falcon_gestion": e.get("lastUpdatedDate"),
     }
 
 
-def combinar_falcon(excel, destino):
-    """Une Falcon y el Excel por ID. Si Falcon no está configurado o falla, deja el Excel y
-    conserva lo que se había traído de Falcon en la publicación anterior."""
-    anterior = {}
-    try:
-        anterior = {l["id"]: l for l in json.loads(destino.read_text(encoding="utf-8"))["licitaciones"]}
-    except (OSError, ValueError, KeyError):
-        pass
-    por_id = {l["id"]: l for l in excel}
-    try:
-        import falcon
-        if not falcon.configurado():
-            raise RuntimeError("no configurado (faltan los secrets FALCON_*)")
-        cli = falcon.Cliente()
-        hasta = datetime.now() + timedelta(days=1)
-        desde = datetime.fromisoformat(DESDE_FALCON)
-        t, listado = min(desde, datetime.now() - timedelta(days=DIAS_ABIERTAS)), {}
-        while t < hasta:  # la API acepta rangos de máx. 30 días
-            fin = min(t + timedelta(days=30), hasta)
-            for x in cli.buscar(t, fin):
-                listado[x["id"]] = x
-            t = fin
-    except Exception as e:  # Falcon caído no debe impedir actualizar el panel
-        print(f"[aviso] Falcon no disponible: {e}. Se usa el Excel y lo último traído de Falcon.", file=sys.stderr)
-        for i, prev in anterior.items():
-            if not prev.get("falcon"):
-                continue
-            if i not in por_id:          # vino solo de Falcon: se mantiene tal como se publicó
-                por_id[i] = prev
-            else:                        # está en ambos: los campos de Falcon, como se publicaron
-                linea_excel = por_id[i].get("linea")
-                por_id[i] = {**por_id[i], **{k: prev.get(k) for k in CAMPOS_FALCON + CONTROL_FALCON}}
-                por_id[i]["linea"] = por_id[i]["linea"] or linea_excel
-        return list(por_id.values()), "Excel (Falcon no disponible)"
+def descargar_listado():
+    """Sesión + todas las licitaciones del periodo. Reintenta; si no lo logra o viene vacío, lanza error."""
+    for intento in range(1, INTENTOS + 1):
+        try:
+            cli = falcon.Cliente()
+            hasta = datetime.now() + timedelta(days=1)
+            t, listado = min(datetime.fromisoformat(DESDE), datetime.now() - timedelta(days=DIAS_ABIERTAS)), {}
+            while t < hasta:  # la API acepta rangos de máx. 30 días
+                fin = min(t + timedelta(days=30), hasta)
+                listado.update((x["id"], x) for x in cli.buscar(t, fin))
+                t = fin
+            if not listado:
+                raise RuntimeError("el listado vino vacío")
+            return cli, listado
+        except Exception as e:
+            print(f"[intento {intento}/{INTENTOS}] {e}", file=sys.stderr)
+            if intento < INTENTOS:
+                time.sleep(ESPERA)
+    raise SystemExit("Falcon no disponible: no se actualiza; el panel queda con los últimos datos publicados.")
 
-    lineas = {norm(l["linea"]): l["linea"] for l in excel if l.get("linea")}
-    resultado, detalles = dict(por_id), 0
+
+def construir(anterior):
+    """Lista de licitaciones del panel. anterior = {id: fila} de la última publicación."""
+    cli, listado = descargar_listado()
     ahora = datetime.now(ZoneInfo("America/Santiago")).replace(tzinfo=None).isoformat(timespec="minutes")
+    filas, pedidos, fallidos = [], 0, []
     for i, x in listado.items():
-        e = x.get("extension") or {}
-        abierta = not e.get("isDeleted") and (_fecha((x.get("tenderPeriod") or {}).get("endDate")) or "") >= ahora
-        if i not in por_id:
-            if e.get("isDeleted") and any(m in norm(e.get("deletedReason")) for m in EXCLUIR_MOTIVOS):
-                continue
-            # anteriores a DESDE_FALCON: solo si siguen abiertas o ya estaban en el panel (para no traer todo el historial)
-            if (x.get("createdDate") or "") < DESDE_FALCON and not abierta and i not in anterior:
-                continue
-        previo = anterior.get(i) or por_id.get(i) or {}
-        # el detalle (estado interno, vendedor, etiquetas, foro, resultado) solo se pide cuando hace falta, por el
-        # límite de 12 consultas/min: la primera vez (también eliminadas); si no está eliminada, cuando cambia en
-        # Falcon, si sigue abierta sin etiqueta o foro, o si se adjudicó y aún no se conoce el resultado de GEMCO
-        # (la adjudicación no cambia lastUpdatedDate)
-        det = None
-        cambio = (previo.get("falcon_gestion") != e.get("lastUpdatedDate")
-                  or (abierta and not (previo.get("falcon_linea") and previo.get("falcon_foro")))
-                  or (norm(x.get("status")) == "ADJUDICADA" and not e.get("result") and not previo.get("adjudicada")))
-        if previo.get("falcon_linea") is None or (cambio and not e.get("isDeleted")):
+        # anteriores a DESDE: solo si siguen abiertas o ya estaban en el panel
+        if excluida(x) or ((x.get("createdDate") or "") < DESDE and not abierta(x, ahora) and i not in anterior):
+            continue
+        previo, det = anterior.get(i, {}), None
+        pedir = falta_detalle(x, previo, ahora)
+        if pedir:
+            pedidos += 1
             try:
                 det = cli.licitacion(i)
-                detalles += 1
             except Exception as err:
                 print(f"[falcon] {i}: {err}", file=sys.stderr)
-        f = desde_falcon(x, det, previo, lineas)
-        base = por_id.get(i, {})
-        nuevo = {**base, **{k: v for k, v in f.items() if v}}   # Falcon manda; si viene vacío, queda el Excel
-        nuevo.update({k: f[k] for k in ("falcon_linea", "falcon_foro") if f[k] is not None})   # "" = leído y sin dato
-        if nuevo["estado"] != "Descartada":
-            nuevo["motivo_descarte"] = nuevo["resp_descarte"] = ""
-        for k in COLUMNAS:               # mismas claves que las filas del Excel
-            nuevo.setdefault(k, None if k.startswith("f_") else "")
-        resultado[i] = nuevo
-    solo_excel = [i for i in por_id if i not in listado]
-    print(f"Falcon: {len(listado)} en el listado, {detalles} detalles pedidos; "
-          f"{len(resultado)} licitaciones ({len(solo_excel)} solo en el Excel)")
-    return list(resultado.values()), "Falcon + Excel"
+        fila = licitacion(x, det, previo)
+        if pedir and not det:    # no se pudo leer: conserva lo anterior y se reintenta en la próxima actualización
+            fallidos.append(i)
+            fila["falcon_gestion"] = previo.get("falcon_gestion")
+        filas.append(fila)
+    # las anteriores a DESDE que ya salieron del rango consultado se mantienen como estaban
+    filas += [l for i, l in anterior.items()
+              if i not in listado and l.get("falcon") and (l.get("f_notificacion") or "9") < DESDE]
+    sin_linea = [l["id"] for l in filas if not l["linea"]]
+    print(f"Falcon: {len(listado)} en el listado, {pedidos} detalles pedidos ({len(fallidos)} fallidos); {len(filas)} licitaciones")
+    if fallidos:
+        print(f"[aviso] detalle no leído, se reintenta en la próxima actualización: {', '.join(fallidos)}", file=sys.stderr)
+    if sin_linea:
+        print(f"[aviso] sin etiqueta de línea de negocio en Falcon: {', '.join(sin_linea)}", file=sys.stderr)
+    return filas
 
 
 def main():
-    origen = Path(sys.argv[1]) if len(sys.argv) > 1 else None
-    destino = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "data" / "data.json"
-    if not origen or not origen.exists():
-        raise SystemExit(f"Excel no encontrado: {origen}")
-
-    wb = openpyxl.load_workbook(origen, data_only=True)
-
-    licitaciones = []
-    for r in leer_tabla(wb, "PPublicas", "PPublicas", COLUMNAS):
-        item = {}
-        for campo, v in r.items():
-            item[campo] = a_fecha(v) if campo.startswith("f_") else texto(v)
-        licitaciones.append(item)
-
-    licitaciones, fuente = combinar_falcon(licitaciones, destino)
-
+    destino = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data" / "data.json"
+    falcon.pedir_credenciales()
+    if not falcon.configurado():
+        raise SystemExit("Faltan FALCON_EMAIL, FALCON_PASSWORD o FALCON_TENANT")
+    try:
+        anterior = {l["id"]: l for l in json.loads(destino.read_text(encoding="utf-8"))["licitaciones"]}
+    except (OSError, ValueError, KeyError):
+        anterior = {}
+    filas = construir(anterior)
     data = {
         "generado": datetime.now(ZoneInfo("America/Santiago")).replace(tzinfo=None).isoformat(timespec="minutes"),
-        "fuente": f"{fuente} ({origen.name})",
-        "licitaciones": licitaciones,
+        "fuente": "Falcon",
+        "licitaciones": filas,
     }
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"OK: {len(licitaciones)} licitaciones -> {destino}")
+    print(f"OK: {len(filas)} licitaciones -> {destino}")
 
 
 if __name__ == "__main__":
