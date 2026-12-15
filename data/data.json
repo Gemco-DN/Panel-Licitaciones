@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-15T10:23",
+ "generado": "2026-12-15T12:15",
  "fuente": "Falcon",
  "version": 2,
  "licitaciones": [
@@ -1057,7 +1057,7 @@
    "cliente": "Hospital San José de Melipilla",
    "f_notificacion": "2026-12-07T09:26",
    "f_foro": "2026-12-11T15:00",
-   "f_cierre": "2026-12-17T17:00",
+   "f_cierre": "2026-12-18T16:00",
    "f_adjudicacion": "2027-02-17T17:00",
    "motivo_descarte": "",
    "adjudicada": "",
@@ -1427,10 +1427,10 @@
   },
   {
    "id": "507428-170-LE26",
-   "linea": "",
+   "linea": "Dental equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Camilo Jofre",
    "nombre": "ADQUISICIÓN INSTRUMENTAL ROTATORIO ODONTOLÓGICO NHA",
    "cliente": "Servicio de Salud Chiloé",
    "f_notificacion": "2026-12-15T10:05",
@@ -1440,8 +1440,8 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:05:04.22"
+   "falcon_linea": "Dental equipos",
+   "falcon_gestion": "2026-12-15T11:22:19.003"
   },
   {
    "id": "2080-403-LE26",
@@ -1463,10 +1463,10 @@
   },
   {
    "id": "1530393-43-LP26",
-   "linea": "",
+   "linea": "Endoscopía consumibles",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Alan Osorio",
    "nombre": "DISPOSITIVOS MÉDICOS PARA GASTROENTEROLOGÍA Y OTROS",
    "cliente": "SERVICIO DE SALUD DEL MAULE HOSPITAL DE LINARES",
    "f_notificacion": "2026-12-15T10:04",
@@ -1476,15 +1476,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:04:28.143"
+   "falcon_linea": "Endoscopía consumibles",
+   "falcon_gestion": "2026-12-15T11:40:02.52"
   },
   {
    "id": "1057049-467-LP26",
-   "linea": "",
+   "linea": "Traumatología consumibles",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Claudia Kiger",
    "nombre": "BMC ADQ CLAVO ENDOMEDULAR MOTORIZADO CON COMODATO",
    "cliente": "SERV SALUD METROPOLITANO CENTRAL HOSPITAL CLINICO SAN BORJA ARRIARAN",
    "f_notificacion": "2026-12-15T10:04",
@@ -1494,15 +1494,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:04:22.88"
+   "falcon_linea": "Traumatología consumibles",
+   "falcon_gestion": "2026-12-15T11:45:48.383"
   },
   {
    "id": "621-1182-LE26",
-   "linea": "",
+   "linea": "Endoscopía consumibles",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Cesibel Sevilla",
    "nombre": "KIT GASTROSTOMIA PERCUTANEO ENDOSC 14 FR 16 FR 18 FR 20 FR 1000023551",
    "cliente": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
    "f_notificacion": "2026-12-15T10:04",
@@ -1512,15 +1512,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:04:09.573"
+   "falcon_linea": "Endoscopía consumibles",
+   "falcon_gestion": "2026-12-15T11:46:46.3"
   },
   {
    "id": "1549-119-LE26",
-   "linea": "",
+   "linea": "Dental equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Camilo Jofre",
    "nombre": "ARRIENDO 3 EQ DE RX INTRAORAL CON 3 DIGITALIZADORE",
    "cliente": "SERVICIO DE SALUD METROPOLITANA NORTE HOSPITAL SAN JOSE",
    "f_notificacion": "2026-12-15T10:03",
@@ -1530,15 +1530,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:03:57.977"
+   "falcon_linea": "Dental equipos",
+   "falcon_gestion": "2026-12-15T10:47:19.12"
   },
   {
    "id": "1057422-46-LE26",
-   "linea": "",
+   "linea": "Contrato Mantenimiento",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Eglys Ramirez",
    "nombre": "CONVENIO DE MANTENCION DE AUTOCLAVES",
    "cliente": "SERVICIO DE SALUD BIO BIO HOSPITAL DE YU",
    "f_notificacion": "2026-12-15T10:03",
@@ -1548,15 +1548,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:03:41.593"
+   "falcon_linea": "Contrato Mantenimiento",
+   "falcon_gestion": "2026-12-15T10:45:33.9"
   },
   {
    "id": "2505-10-LE26",
-   "linea": "",
+   "linea": "Dental equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Luis Guajardo",
    "nombre": "SILLONES DENTALES CESFAM RIO CLARO",
    "cliente": "I MUNICIPALIDAD DE RIO CLARO",
    "f_notificacion": "2026-12-15T10:03",
@@ -1566,15 +1566,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:03:09.4"
+   "falcon_linea": "Dental equipos",
+   "falcon_gestion": "2026-12-15T10:31:02.66"
   },
   {
    "id": "898-241-LE26",
-   "linea": "",
+   "linea": "Dental equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Daniela Munoz",
    "nombre": "Sillones clinicos para Urgencia",
    "cliente": "HOSPITAL CLAUDIO VICUNA",
    "f_notificacion": "2026-12-15T10:06",
@@ -1584,14 +1584,14 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:06:12.403"
+   "falcon_linea": "Dental equipos",
+   "falcon_gestion": "2026-12-15T11:21:20.49"
   },
   {
    "id": "2145-94-LE26",
    "linea": "Contrato Mantenimiento",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
+   "falcon": "En proceso",
    "vendedor": "Cristian Perez",
    "nombre": "CONVENIO DE MANTENIMIENTO PREVENTIVO Y CORRECTIVO DE EQUIPOS MÉDICOS",
    "cliente": "SERVICIO DE SALUD COQUIMBO HOSPITAL DE LOS VILOS",
@@ -1603,14 +1603,14 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-15T10:06:27.433"
+   "falcon_gestion": "2026-12-15T10:15:23.313"
   },
   {
    "id": "1057461-72-LE26",
-   "linea": "",
+   "linea": "Dental equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Luis Guajardo",
    "nombre": "ADQUISICIÓN DE INSUMOS E INSTRUMENTAL PERIODONCIA.",
    "cliente": "SERVICIO DE SALUD DEL MAULE HOSPITAL DE CAUQUENES",
    "f_notificacion": "2026-12-15T10:02",
@@ -1620,15 +1620,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T10:02:42.277"
+   "falcon_linea": "Dental equipos",
+   "falcon_gestion": "2026-12-15T10:26:32.857"
   },
   {
    "id": "1058900-15-LE26",
-   "linea": "",
+   "linea": "Contrato Mantenimiento",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Cristian Perez",
    "nombre": "Servicio de Mantención Preventiva y Correctiva para Autoclaves del Departamento de Odontología",
    "cliente": "UNIVERSIDAD DE LA SERENA",
    "f_notificacion": "2026-12-15T09:59",
@@ -1638,8 +1638,8 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-15T09:59:26.277"
+   "falcon_linea": "Contrato Mantenimiento",
+   "falcon_gestion": "2026-12-15T10:46:16.717"
   }
  ]
 }
