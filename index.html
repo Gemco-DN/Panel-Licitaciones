@@ -198,7 +198,7 @@
     <div class="agrid">
       <div class="panel" style="grid-area:est"><div class="ptitle"><h2>Estado de las licitaciones</h2></div><div class="ch" id="gEstado"></div></div>
       <div class="panel" style="grid-area:lin"><div class="ptitle"><h2>Por línea de negocio</h2><small class="r">sin descartadas</small></div><div class="ch" id="gLinea"></div></div>
-      <div class="panel" style="grid-area:mes"><div class="ptitle"><h2>Por mes de cierre</h2></div><div class="ch" id="gMes"></div></div>
+      <div class="panel" style="grid-area:mes"><div class="ptitle"><h2>Por mes de cierre</h2><small class="r">sin descartadas</small></div><div class="ch" id="gMes"></div></div>
       <div class="panel" style="grid-area:adj"><div class="ptitle"><h2>Adjudicación</h2><small class="r" id="aTot"></small></div><div class="ch" id="gAdj"></div></div>
       <div class="panel" style="grid-area:noa"><div class="ptitle"><h2>Motivos de no adjudicación</h2><small class="r" id="nTot"></small></div><div class="ch" id="gNoAdj"></div></div>
       <div class="panel" style="grid-area:mot"><div class="ptitle"><h2>Motivos de descarte</h2><small class="r" id="mTot"></small></div><div class="ch" id="gMotivo"></div></div>
@@ -481,8 +481,8 @@ function analisis(){
   const fLin = f.filter(l => normEstado(l.estado) !== "descartada");
   barras("gLinea", contar(fLin, l => l.linea).map(x => ({...x, c: colLinea(x.t)})));
 
-  // 3. mes de cierre
-  porMes("gMes", f);
+  // 3. mes de cierre (sin descartadas)
+  porMes("gMes", fLin);
 
   // 4. adjudicación: solo licitaciones con resultado (Sí / No / En evaluación); al centro, la tasa Sí / (Sí + No)
   const adj = ADJ.map(e => ({...e, n: f.filter(l => normEstado(l.adjudicada) === e.k).length})).filter(e => e.n);
