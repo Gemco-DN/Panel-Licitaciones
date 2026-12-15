@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-15T14:14",
+ "generado": "2026-12-15T16:14",
  "fuente": "Falcon",
  "version": 2,
  "licitaciones": [
@@ -902,6 +902,24 @@
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización consumibles",
    "falcon_gestion": "2026-12-10T08:59:52.37"
+  },
+  {
+   "id": "2239-8-LR26",
+   "linea": "Convenio Marco",
+   "estado": "Confirmada",
+   "falcon": "En proceso",
+   "vendedor": "Equipo Licitaciones",
+   "nombre": "Convenio Marco de Insumos y Dispositivos Médicos",
+   "cliente": "Dirección de Compras y Contratación Pública",
+   "f_notificacion": "2026-12-15T14:44",
+   "f_foro": "2026-12-11T18:00",
+   "f_cierre": "2027-01-26T15:15",
+   "f_adjudicacion": "2027-03-23T23:59",
+   "motivo_descarte": "",
+   "adjudicada": "",
+   "motivo_no_adj": "",
+   "falcon_linea": "Convenio Marco",
+   "falcon_gestion": "2026-12-15T14:59:09.983"
   },
   {
    "id": "608-243-LP26",
