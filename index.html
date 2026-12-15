@@ -60,13 +60,20 @@
   .fal{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:#eef1f6;color:var(--gris)}
   .fal.pen{background:#fdf0c8;color:#7d5700} .fal.ok{background:#d9f2e6;color:#13663f}
   tr.cotizada .caja .d i{animation:none}
-  /* pantallas bajas (notebooks): Seguimiento más compacto para que quepa sin scroll */
+  /* Seguimiento llena la pantalla: ajustarFilas() fija el alto de fila (--fila) y la escala de la letra (--esc) */
+  #vTv{--fila:auto;--esc:1;display:flex;flex-direction:column;flex:none}
+  #vTv .dots{margin-top:auto;padding-top:12px}
+  #tBody tr{height:var(--fila)}
+  #tBody td{font-size:calc(14px*var(--esc))} #tBody td.id{font-size:calc(12.5px*var(--esc))}
+  #tBody .linea,#tBody .fal{font-size:calc(12px*var(--esc))} #tBody .eq{font-size:calc(12.5px*var(--esc))}
+  #tBody .caja .f{font-size:calc(14px*var(--esc))} #tBody .caja .d{font-size:calc(13px*var(--esc))}
+  /* pantallas bajas (notebooks): márgenes más chicos para que quepan más filas sin scroll */
   @media (max-height:820px){
     body:not(.va) main{padding-top:12px;padding-bottom:12px}
     .kpis{margin-bottom:12px} .kpi{padding:7px 18px}
     #vTv{padding-top:10px;padding-bottom:10px} #vTv .ptitle{margin-bottom:4px}
     #vTv th{padding-top:5px;padding-bottom:5px} #vTv td{padding-top:5px;padding-bottom:5px}
-    #vTv .caja{padding-top:3px;padding-bottom:3px;gap:1px} #vTv .dots{margin-top:8px}
+    #vTv .caja{padding-top:3px;padding-bottom:3px;gap:1px} #vTv .dots{padding-top:8px}
   }
   .vacio{padding:40px;text-align:center;color:var(--gris)}
   .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
@@ -287,7 +294,8 @@ function armar(){
 // la mayor cantidad de filas (hasta CFG.filasPorPagina) con la que todas las páginas caben sin scroll
 function ajustarFilas(){
   if (!pantallas.length || $("vTv").classList.contains("oculto")) return;
-  const main = document.querySelector("main"), pant = iPantalla, primera = iPagina * filasPag;
+  const main = document.querySelector("main"), tv = $("vTv"), pant = iPantalla, primera = iPagina * filasPag;
+  tv.style.cssText = "";                         // medir con el tamaño mínimo
   const caben = () => pantallas.every((p, i) => {
     for (let pag = 0; pag * filasPag < Math.max(1, p.filas.length); pag++){
       iPantalla = i; iPagina = pag; pintar();
@@ -297,6 +305,12 @@ function ajustarFilas(){
   });
   filasPag = CFG.filasPorPagina;
   while (!caben() && filasPag > 1) filasPag--;
+  // reparte el espacio que sobra entre las filas; la letra crece según el alto de fila y el ancho de la pantalla
+  const limite = main.getBoundingClientRect().bottom - parseFloat(getComputedStyle(main).paddingBottom);
+  const r = tv.getBoundingClientRect();
+  const fila = Math.min(140, Math.floor(($("tBody").offsetHeight + limite - r.bottom) / filasPag) - 1);
+  const esc = Math.max(1, Math.min(1.6, fila / 64, innerWidth / 1366));
+  if (limite > r.bottom) tv.style.cssText = `--fila:${fila}px;--esc:${esc.toFixed(3)};min-height:${Math.floor(limite - r.top)}px`;
   iPantalla = pant;                              // sigue en la misma pantalla y licitación
   iPagina = Math.min(Math.floor(primera / filasPag), Math.max(0, Math.ceil(pantallas[pant].filas.length / filasPag) - 1));
   pintar();
