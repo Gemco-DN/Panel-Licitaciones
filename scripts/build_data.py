@@ -19,8 +19,9 @@ from zoneinfo import ZoneInfo
 import falcon
 
 DESDE = "2026-12-01"    # todas las licitaciones incorporadas a Falcon desde esta fecha (historial del panel)
-DIAS_ABIERTAS = 120     # y además las que siguen abiertas, incorporadas en estos días previos
+DIAS_ABIERTAS = 120     # y además las incorporadas en estos días previos que seguían vigentes en esa fecha (ver en_alcance)
 EXCLUIR_MOTIVOS = ["ERROR ASIGNACION"]   # eliminadas por error: no son descartes reales
+VERSION = 2   # al subirla, la próxima actualización vuelve a leer todo desde Falcon sin reutilizar lo publicado
 INTENTOS, ESPERA = 3, 60                 # reintentos (y segundos entre ellos) si Falcon no responde
 # Nombres de las líneas de negocio en el panel. La línea sale de la etiqueta de Falcon; esta lista fija cómo
 # se escribe (para no duplicarla en los gráficos) y cuál elegir si hay varias etiquetas. Una etiqueta que no
@@ -68,6 +69,16 @@ def excluida(x):
 def abierta(x, ahora):
     return (not (x.get("extension") or {}).get("isDeleted")
             and (_fecha((x.get("tenderPeriod") or {}).get("endDate")) or "") >= ahora)
+
+
+def en_alcance(x):
+    """Incorporada desde DESDE, o anterior pero vigente en esa fecha: eliminada o cerrada después de DESDE.
+    En las eliminadas, lastUpdatedDate del listado es la fecha de eliminación."""
+    e = x.get("extension") or {}
+    if (x.get("createdDate") or "") >= DESDE:
+        return True
+    fin = e.get("lastUpdatedDate") if e.get("isDeleted") else (x.get("tenderPeriod") or {}).get("endDate")
+    return (fin or "") >= DESDE
 
 
 def falta_detalle(x, previo, ahora):
@@ -143,8 +154,7 @@ def construir(anterior):
     ahora = datetime.now(ZoneInfo("America/Santiago")).replace(tzinfo=None).isoformat(timespec="minutes")
     filas, pedidos, fallidos = [], 0, []
     for i, x in listado.items():
-        # anteriores a DESDE: solo si siguen abiertas o ya estaban en el panel
-        if excluida(x) or ((x.get("createdDate") or "") < DESDE and not abierta(x, ahora) and i not in anterior):
+        if excluida(x) or not (en_alcance(x) or i in anterior):
             continue
         previo, det = anterior.get(i, {}), None
         pedir = falta_detalle(x, previo, ahora)
@@ -177,13 +187,15 @@ def main():
     if not falcon.configurado():
         raise SystemExit("Faltan FALCON_EMAIL, FALCON_PASSWORD o FALCON_TENANT")
     try:
-        anterior = {l["id"]: l for l in json.loads(destino.read_text(encoding="utf-8"))["licitaciones"]}
+        publicado = json.loads(destino.read_text(encoding="utf-8"))
+        anterior = {l["id"]: l for l in publicado["licitaciones"]} if publicado.get("version") == VERSION else {}
     except (OSError, ValueError, KeyError):
         anterior = {}
     filas = construir(anterior)
     data = {
         "generado": datetime.now(ZoneInfo("America/Santiago")).replace(tzinfo=None).isoformat(timespec="minutes"),
         "fuente": "Falcon",
+        "version": VERSION,
         "licitaciones": filas,
     }
     destino.parent.mkdir(parents=True, exist_ok=True)

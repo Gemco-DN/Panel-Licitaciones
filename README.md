@@ -37,8 +37,8 @@ La API no entrega el motivo de no adjudicación, así que ese gráfico los muest
 vendedor.** Las que no tienen etiqueta aparecen en el registro de la actualización ("sin etiqueta de línea
 de negocio").
 
-Qué licitaciones entran: las incorporadas a Falcon desde `DESDE` (01-12-2026) y las anteriores que seguían
-abiertas. Los nombres de las líneas están en `LINEAS`, en `build_data.py`.
+Qué licitaciones entran: las incorporadas a Falcon desde `DESDE` (01-12-2026) y las anteriores que ese día
+seguían vigentes, es decir, que se cerraron o eliminaron después. Los nombres de las líneas están en `LINEAS`, en `build_data.py`.
 
 Para respetar el límite de 12 consultas por minuto, el detalle se pide una vez por licitación y de nuevo solo
 si cambió en Falcon, si está abierta y le falta la etiqueta o el foro, o si se adjudicó y falta el resultado.
