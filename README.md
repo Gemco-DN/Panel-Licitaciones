@@ -41,16 +41,19 @@ VISITA, MUESTRAS, MOTIVO DESCARTE, RESPONSABLE DEL DESCARTE.
   de su última actividad), motivo de descarte, vendedor, responsable y la *Condición*
   (En proceso, Cotizada…). Lo que Falcon trae manda sobre el Excel.
 - **Excel**: lo que la API aún no entrega o Falcon no tiene: **línea de negocio**, fecha del foro,
-  responsable de productos, visita, muestras, preguntas, responsable del descarte, adjudicación
+  responsable de productos, visita, muestras, preguntas, responsable del descarte
   y motivo de no adjudicación. Las licitaciones que están solo en el Excel se mantienen.
 
 **Etiquetas**: la línea de negocio sale de `extension.tags` (la primera etiqueta que coincida con una
 línea conocida del Excel) y la fecha del foro, de `enquiryPeriod`. Ambas vienen solo en el detalle, así que se
 guardan en `data.json` (`falcon_linea`, `falcon_foro`). Si Falcon no las trae, se usa el Excel.
 
-El detalle de cada licitación (estado interno, vendedor, responsable) solo se pide si cambió en Falcon,
-o si está abierta y le falta la etiqueta o el foro,
-desde la publicación anterior, para respetar el límite de 12 consultas por minuto.
+**Adjudicada** sale del resultado de GEMCO en Falcon: Adjudicada = SI, No Adjudicada = NO; "No Participada"
+queda vacío. El listado de la API no trae "No Adjudicada": solo viene en el detalle.
+
+Para respetar el límite de 12 consultas por minuto, el detalle se pide una vez por licitación (también las
+eliminadas) y de nuevo solo si cambió en Falcon, si está abierta y le falta la etiqueta o el foro, o si se
+adjudicó y falta el resultado.
 Si Falcon falla, el panel se actualiza con el Excel y lo último que se trajo de Falcon.
 
 En el panel, la columna **Estado** muestra la Condición de Falcon: las cotizadas en verde, con la alerta de

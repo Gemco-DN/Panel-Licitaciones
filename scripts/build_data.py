@@ -120,7 +120,7 @@ DIAS_ABIERTAS = 120           # y además las abiertas (no eliminadas, sin cerra
 EXCLUIR_MOTIVOS = ["ERROR ASIGNACION"]   # eliminadas por error: no son descartes reales
 # campos que vienen de Falcon cuando la licitación está ahí (el resto, del Excel)
 CAMPOS_FALCON = ["nombre", "cliente", "f_notificacion", "f_cierre", "f_adjudicacion", "f_foro",
-                 "estado", "motivo_descarte", "vendedor", "resp_licitacion", "linea"]
+                 "estado", "motivo_descarte", "vendedor", "resp_licitacion", "linea", "adjudicada"]
 # datos propios de Falcon que se guardan en data.json para la siguiente actualización
 CONTROL_FALCON = ["falcon", "falcon_gestion", "falcon_linea", "falcon_foro"]
 
@@ -145,6 +145,10 @@ def _linea(tags, lineas_conocidas):
     return next((lineas_conocidas[norm(t)] for t in tags if norm(t) in lineas_conocidas), tags[0] if tags else "")
 
 
+# resultado de GEMCO en Falcon -> columna "Adjudicada" del Excel ("No Participada" no cuenta como perdida)
+RESULTADOS = {"ADJUDICADA": "SI", "NO ADJUDICADA": "NO"}
+
+
 def desde_falcon(x, det, previo, lineas_conocidas):
     """Campos del panel a partir del listado (x), el detalle (det, puede ser None) y lo publicado antes."""
     e, de = x.get("extension") or {}, (det or {}).get("extension") or {}
@@ -161,8 +165,11 @@ def desde_falcon(x, det, previo, lineas_conocidas):
     if det:
         linea = _linea(de.get("tags"), lineas_conocidas)
         foro = _fecha((det.get("enquiryPeriod") or {}).get("endDate")) or ""
+    # el listado trae "Adjudicada", pero "No Adjudicada" solo viene en el detalle
+    resultado = RESULTADOS.get(norm(e.get("result")) or norm(de.get("result")), "")
     return {
         "id": x["id"],
+        "adjudicada": resultado or (previo.get("adjudicada", "") if not det else ""),
         "nombre": (x.get("title") or "").strip(),
         "cliente": ((x.get("procuringEntity") or {}).get("name") or (x.get("buyer") or {}).get("name") or "").strip(),
         "f_notificacion": _fecha(x.get("createdDate")),
@@ -225,17 +232,19 @@ def combinar_falcon(excel, destino):
         if i not in por_id:
             if e.get("isDeleted") and any(m in norm(e.get("deletedReason")) for m in EXCLUIR_MOTIVOS):
                 continue
-            # anteriores a DESDE_FALCON: solo si siguen abiertas (para no traer todo el historial)
-            if (x.get("createdDate") or "") < DESDE_FALCON and not abierta:
+            # anteriores a DESDE_FALCON: solo si siguen abiertas o ya estaban en el panel (para no traer todo el historial)
+            if (x.get("createdDate") or "") < DESDE_FALCON and not abierta and i not in anterior:
                 continue
         previo = anterior.get(i) or por_id.get(i) or {}
-        # el detalle (estado interno, vendedor, etiquetas, foro) solo se pide si la licitación no está eliminada y
-        # cambió en Falcon, nunca se le ha leído la etiqueta, o sigue abierta sin etiqueta o sin foro
-        # (así se respeta el límite de 12 consultas/min)
+        # el detalle (estado interno, vendedor, etiquetas, foro, resultado) solo se pide cuando hace falta, por el
+        # límite de 12 consultas/min: la primera vez (también eliminadas); si no está eliminada, cuando cambia en
+        # Falcon, si sigue abierta sin etiqueta o foro, o si se adjudicó y aún no se conoce el resultado de GEMCO
+        # (la adjudicación no cambia lastUpdatedDate)
         det = None
-        falta = previo.get("falcon_linea") is None or (
-            abierta and not (previo.get("falcon_linea") and previo.get("falcon_foro")))
-        if not e.get("isDeleted") and (falta or previo.get("falcon_gestion") != e.get("lastUpdatedDate")):
+        cambio = (previo.get("falcon_gestion") != e.get("lastUpdatedDate")
+                  or (abierta and not (previo.get("falcon_linea") and previo.get("falcon_foro")))
+                  or (norm(x.get("status")) == "ADJUDICADA" and not e.get("result") and not previo.get("adjudicada")))
+        if previo.get("falcon_linea") is None or (cambio and not e.get("isDeleted")):
             try:
                 det = cli.licitacion(i)
                 detalles += 1
