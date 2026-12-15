@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-15T12:15",
+ "generado": "2026-12-15T14:14",
  "fuente": "Falcon",
  "version": 2,
  "licitaciones": [
@@ -1500,8 +1500,8 @@
   {
    "id": "621-1182-LE26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Cesibel Sevilla",
    "nombre": "KIT GASTROSTOMIA PERCUTANEO ENDOSC 14 FR 16 FR 18 FR 20 FR 1000023551",
    "cliente": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
@@ -1509,11 +1509,11 @@
    "f_foro": "2026-12-21T17:30",
    "f_cierre": "2027-01-05T16:00",
    "f_adjudicacion": "2027-03-16T17:30",
-   "motivo_descarte": "",
+   "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-15T11:46:46.3"
+   "falcon_gestion": "2026-12-15T12:33:41.95"
   },
   {
    "id": "1549-119-LE26",
