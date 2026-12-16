@@ -376,7 +376,7 @@ const PARES = [[P.azul,P.celeste],[P.morado,P.lavanda],[P.verdeAz,P.turquesa],[P
 const PAR_EXTRA = ["#5b6b82","#a3afc2"];
 const GRIS = "#9aa3b5";
 // colores fijos por significado (no cambian al filtrar)
-const COL_ESTADO = {"gestionada en mp":P.morado, "confirmada":P.azul, "sin confirmar":P.turquesa, "revocada":P.lavanda, "descartada":P.naranjo};
+const COL_ESTADO = {"cotizada":P.morado, "confirmada":P.azul, "sin confirmar":P.turquesa, "revocada":P.lavanda, "descartada":P.naranjo};
 const ORDEN_ESTADOS = Object.keys(COL_ESTADO);
 const ADJ = [{k:"si", t:"Adjudicada", c:P.verdeAz}, {k:"no", t:"No adjudicada", c:P.rojo},
              {k:"en evaluacion", t:"En evaluación", c:P.morado}];
@@ -476,9 +476,9 @@ function analisis(){
 
   // 1. estado
   const iE = t => { const i = ORDEN_ESTADOS.indexOf(normEstado(t)); return i < 0 ? 99 : i; };
-  // las que ya tienen la oferta gestionada en Mercado Público se separan de las confirmadas
-  const estadoMP = l => l.oferta_mp && normEstado(l.estado) !== "descartada" ? "Gestionada en MP" : l.estado;
-  dona("gEstado", contar(f, estadoMP).sort((x,y) => iE(x.t) - iE(y.t))
+  // las cotizadas en Falcon (ya participadas) se separan de las confirmadas
+  const estadoFalcon = l => cotizada(l) && normEstado(l.estado) !== "descartada" ? "Cotizada" : l.estado;
+  dona("gEstado", contar(f, estadoFalcon).sort((x,y) => iE(x.t) - iE(y.t))
     .map(x => ({...x, c: COL_ESTADO[normEstado(x.t)] || GRIS})), "LICITACIONES");
 
   // 2. línea de negocio (sin descartadas), de mayor a menor cantidad de licitaciones

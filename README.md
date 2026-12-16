@@ -28,7 +28,7 @@ Excel (SharePoint) ─► respaldo si Falcon no responde, y motivo de no adjudic
 |---|---|
 | Línea de negocio | Etiqueta de la licitación |
 | Estado Confirmada / Sin confirmar | Situación de la última actividad |
-| Gestionada en MP (gráfico de estado) | Actividad "Oferta gestionada en Mercado Público" en el historial |
+| Cotizada (gráfico de estado) | Condición: ya participada, se cuenta aparte de las confirmadas |
 | Descartada y su motivo | Licitación eliminada y motivo de eliminación (sin "Error asignación") |
 | Columna **Estado** (En proceso, Cotizada…) | Condición |
 | Cliente | Organismo comprador |
