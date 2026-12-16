@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-16T14:13",
+ "generado": "2026-12-16T16:15",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-16T14:13",
+ "falcon_ok": "2026-12-16T16:15",
  "version": 2,
  "licitaciones": [
   {
@@ -764,7 +764,7 @@
    "id": "4422-3-LE26",
    "linea": "Contrato Mantenimiento",
    "estado": "Confirmada",
-   "falcon": "En proceso",
+   "falcon": "Cotizada",
    "vendedor": "Eglys Ramirez",
    "nombre": "Mantención Esterilizador Autoclave",
    "cliente": "DIRECCION PREVISION DE CARABINEROS DE CHILE",
@@ -776,7 +776,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-10T12:57:37.323"
+   "falcon_gestion": "2026-12-16T14:35:48.37"
   },
   {
    "id": "1057049-462-LP26",
@@ -1699,8 +1699,8 @@
   {
    "id": "1057421-54-L126",
    "linea": "Esterilización equipos",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Luis Guajardo",
    "nombre": "Compra de Autoclave Vertical para el Hospital de Laja",
    "cliente": "SERVICIO DE SALUD BIO BIO HOSPITAL DE LAJA",
@@ -1708,11 +1708,11 @@
    "f_foro": "2026-12-16T18:00",
    "f_cierre": "2026-12-21T15:00",
    "f_adjudicacion": "2026-12-24T15:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización equipos",
-   "falcon_gestion": "2026-12-16T12:27:10.983"
+   "falcon_gestion": "2026-12-16T15:47:15.767"
   },
   {
    "id": "1057539-185-LP26",
