@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T08:14",
+ "generado": "2026-12-16T10:14",
  "fuente": "Falcon",
  "version": 2,
  "licitaciones": [
@@ -492,7 +492,7 @@
   {
    "id": "1057539-159-LR26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Claudia Kiger",
    "nombre": "CONVENIO SUMINISTRO DE IMPLANTES Y ELEMENTOS DE OSTEOSÍNTESIS PARA CIRUGÍA DE MANO Y MUÑECA CON CAJAS EN CONSIGNACIÓN",
@@ -505,7 +505,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
-   "falcon_gestion": "2026-11-30T11:18:01.187"
+   "falcon_gestion": "2026-12-16T09:31:10.157"
   },
   {
    "id": "1374899-53-LR26",
@@ -996,7 +996,7 @@
   {
    "id": "1511-67-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Claudia Kiger",
    "nombre": "SUMINISTRO INSUMOS GENERALES HC",
@@ -1009,7 +1009,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
-   "falcon_gestion": "2026-12-07T09:45:28.627"
+   "falcon_gestion": "2026-12-16T09:27:55.607"
   },
   {
    "id": "1057389-81-LE26",
@@ -1284,8 +1284,8 @@
   {
    "id": "188-119-LE26",
    "linea": "Dental equipos",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Daniela Munoz",
    "nombre": "SILLONES ODONTOLÓGICOS PARA LOS CENTROS DE SALUD",
    "cliente": "CORP MUNICIPAL DE EDUC SALUD CULTURA Y RECREACION DE LA FLORIDA",
@@ -1293,11 +1293,11 @@
    "f_foro": "2026-12-14T16:00",
    "f_cierre": "2026-12-22T15:00",
    "f_adjudicacion": "2026-12-30T16:30",
-   "motivo_descarte": "",
+   "motivo_descarte": "3. Por presupuesto",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
-   "falcon_gestion": "2026-12-10T09:25:03.847"
+   "falcon_gestion": "2026-12-16T09:22:19.397"
   },
   {
    "id": "3959-25-LE26",
@@ -1410,8 +1410,8 @@
   {
    "id": "1663-173-LE26",
    "linea": "Traumatología equipos",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Claudia Kiger",
    "nombre": "EQUIPAMIENTO PARA CIRUGIA MAXILOFACIAL",
    "cliente": "Hospital de Quellón",
@@ -1419,11 +1419,11 @@
    "f_foro": "2026-12-15T17:00",
    "f_cierre": "2026-12-21T17:00",
    "f_adjudicacion": "2027-01-20T18:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología equipos",
-   "falcon_gestion": "2026-12-14T09:16:08.037"
+   "falcon_gestion": "2026-12-16T09:27:04.71"
   },
   {
    "id": "1057417-172-LP26",
@@ -1464,7 +1464,7 @@
   {
    "id": "2080-403-LE26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Eglys Ramirez",
    "nombre": "SERV. MTTO LAVADORA ULTRASONICA PARA EL HDFRZ",
@@ -1477,12 +1477,12 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-14T14:56:22.78"
+   "falcon_gestion": "2026-12-16T09:30:32.193"
   },
   {
    "id": "1530393-43-LP26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Alan Osorio",
    "nombre": "DISPOSITIVOS MÉDICOS PARA GASTROENTEROLOGÍA Y OTROS",
@@ -1495,7 +1495,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-15T11:40:02.52"
+   "falcon_gestion": "2026-12-16T09:14:23.543"
   },
   {
    "id": "1057049-467-LP26",
@@ -1590,8 +1590,8 @@
   {
    "id": "898-241-LE26",
    "linea": "Dental equipos",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Daniela Munoz",
    "nombre": "Sillones clinicos para Urgencia",
    "cliente": "HOSPITAL CLAUDIO VICUNA",
@@ -1599,16 +1599,16 @@
    "f_foro": "2026-12-18T15:00",
    "f_cierre": "2026-12-28T16:00",
    "f_adjudicacion": "2027-01-30T17:30",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
-   "falcon_gestion": "2026-12-15T11:21:20.49"
+   "falcon_gestion": "2026-12-16T09:20:59.85"
   },
   {
    "id": "2145-94-LE26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Cristian Perez",
    "nombre": "CONVENIO DE MANTENIMIENTO PREVENTIVO Y CORRECTIVO DE EQUIPOS MÉDICOS",
@@ -1621,7 +1621,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-15T10:15:23.313"
+   "falcon_gestion": "2026-12-16T09:17:05.65"
   },
   {
    "id": "1057461-72-LE26",
@@ -1644,8 +1644,8 @@
   {
    "id": "1058900-15-LE26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Cristian Perez",
    "nombre": "Servicio de Mantención Preventiva y Correctiva para Autoclaves del Departamento de Odontología",
    "cliente": "UNIVERSIDAD DE LA SERENA",
@@ -1653,11 +1653,11 @@
    "f_foro": "2026-12-18T09:00",
    "f_cierre": "2026-12-28T15:01",
    "f_adjudicacion": "2027-03-25T17:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-15T10:46:16.717"
+   "falcon_gestion": "2026-12-16T09:22:46.477"
   }
  ]
 }
