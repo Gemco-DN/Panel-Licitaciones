@@ -21,7 +21,7 @@ import falcon
 DESDE = "2026-12-01"    # todas las licitaciones incorporadas a Falcon desde esta fecha (historial del panel)
 DIAS_ABIERTAS = 120     # y además las incorporadas en estos días previos que seguían vigentes en esa fecha (ver en_alcance)
 EXCLUIR_MOTIVOS = ["ERROR ASIGNACION"]   # eliminadas por error: no son descartes reales
-VERSION = 2   # al subirla, la próxima actualización vuelve a leer todo desde Falcon sin reutilizar lo publicado
+VERSION = 3   # al subirla, la próxima actualización vuelve a leer todo desde Falcon sin reutilizar lo publicado
 INTENTOS, ESPERA = 3, 60                 # reintentos (y segundos entre ellos) si Falcon no responde
 # Nombres de las líneas de negocio en el panel. La línea sale de la etiqueta de Falcon; esta lista fija cómo
 # se escribe (para no duplicarla en los gráficos) y cuál elegir si hay varias etiquetas. Una etiqueta que no
@@ -71,6 +71,13 @@ def abierta(x, ahora):
             and (_fecha((x.get("tenderPeriod") or {}).get("endDate")) or "") >= ahora)
 
 
+def _oferta_mp(det):
+    """Fecha en que Falcon registró "Oferta gestionada en Mercado Público" ("" = sin ese registro)."""
+    fechas = [a.get("activityDate") for a in ((det or {}).get("extension") or {}).get("activities") or []
+              if "OFERTA GESTIONADA" in norm(a.get("activityType"))]
+    return _fecha(max((f for f in fechas if f), default="")) or ""
+
+
 def en_alcance(x):
     """Incorporada desde DESDE, o anterior pero vigente en esa fecha: eliminada o cerrada después de DESDE.
     En las eliminadas, lastUpdatedDate del listado es la fecha de eliminación."""
@@ -84,7 +91,7 @@ def en_alcance(x):
 def falta_detalle(x, previo, ahora):
     """El detalle (situación, vendedor, etiquetas, foro, resultado) solo se pide cuando hace falta, por el
     límite de 12 consultas por minuto: la primera vez (también las eliminadas) y, si no está eliminada, cuando
-    cambia en Falcon, si sigue abierta sin etiqueta o foro, o si se adjudicó y aún no se conoce el resultado
+    cambia en Falcon, si sigue abierta sin etiqueta o foro, si está cotizada sin oferta en Mercado Público, o si se adjudicó y aún no se conoce el resultado
     de GEMCO (la adjudicación no cambia lastUpdatedDate)."""
     e = x.get("extension") or {}
     if previo.get("falcon_linea") is None:
@@ -93,6 +100,7 @@ def falta_detalle(x, previo, ahora):
         return False
     return (previo.get("falcon_gestion") != e.get("lastUpdatedDate")
             or (abierta(x, ahora) and not (previo.get("linea") and previo.get("f_foro")))
+            or (norm(e.get("status")) == "COTIZADA" and abierta(x, ahora) and not previo.get("oferta_mp"))
             or (norm(x.get("status")) == "ADJUDICADA" and not e.get("result") and not previo.get("adjudicada")))
 
 
@@ -111,6 +119,7 @@ def licitacion(x, det, previo):
         "linea": linea,
         "estado": "Descartada" if borrada else situacion or previa or "Sin confirmar",
         "falcon": "Eliminada" if borrada else (e.get("status") or "").strip(),
+        "oferta_mp": _oferta_mp(det) if det else previo.get("oferta_mp", ""),
         "vendedor": _personas(de.get("sellers")) if det else previo.get("vendedor", ""),
         "nombre": (x.get("title") or "").strip(),
         "cliente": ((x.get("procuringEntity") or {}).get("name") or (x.get("buyer") or {}).get("name") or "").strip(),

@@ -25,6 +25,7 @@ Falcon (API) ─► GitHub Actions cada 2 h ─► data/data.json ─► index.h
 |---|---|
 | Línea de negocio | Etiqueta de la licitación |
 | Estado Confirmada / Sin confirmar | Situación de la última actividad |
+| Gestionada en MP (gráfico de estado) | Actividad "Oferta gestionada en Mercado Público" en el historial |
 | Descartada y su motivo | Licitación eliminada y motivo de eliminación (sin "Error asignación") |
 | Columna **Estado** (En proceso, Cotizada…) | Condición |
 | Cliente | Organismo comprador |
