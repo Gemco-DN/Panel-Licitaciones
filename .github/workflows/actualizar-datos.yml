@@ -36,14 +36,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests tzdata
+      - run: pip install openpyxl requests tzdata
+
+      - name: Descargar el Excel de respaldo
+        continue-on-error: true   # sin el Excel, el panel se actualiza igual desde Falcon
+        env:
+          SP_TENANT_ID: ${{ secrets.SP_TENANT_ID }}
+          SP_CLIENT_ID: ${{ secrets.SP_CLIENT_ID }}
+          SP_CLIENT_SECRET: ${{ secrets.SP_CLIENT_SECRET }}
+          SP_FILE_URL: ${{ secrets.SP_FILE_URL_NUEVO }}
+        run: python scripts/descargar_sharepoint.py "$RUNNER_TEMP/licitaciones.xlsx"
 
       - name: Generar data.json desde Falcon
         env:
           FALCON_EMAIL: ${{ secrets.FALCON_EMAIL }}
           FALCON_PASSWORD: ${{ secrets.FALCON_PASSWORD }}
           FALCON_TENANT: ${{ secrets.FALCON_TENANT }}
-        run: python scripts/build_data.py data/data.json
+        run: python scripts/build_data.py data/data.json "$RUNNER_TEMP/licitaciones.xlsx"
 
       - name: Publicar
         run: |

@@ -5,6 +5,7 @@ Panel web estático (GitHub Pages) que muestra el estado de las licitaciones ges
 ```
 Falcon (API) ─► GitHub Actions cada 2 h ─► data/data.json ─► index.html (GitHub Pages)
                      build_data.py                            datos cada 5 min; página nueva en ≤2 min
+Excel (SharePoint) ─► respaldo si Falcon no responde, y motivo de no adjudicación
 ```
 
 ## Archivos
@@ -15,6 +16,8 @@ Falcon (API) ─► GitHub Actions cada 2 h ─► data/data.json ─► index.h
 | `data/data.json` | Datos que lee el panel. Lo genera el script; no se edita a mano. |
 | `scripts/build_data.py` | Descarga las licitaciones de Falcon y escribe `data.json`. |
 | `scripts/falcon.py` | Cliente de la API de Falcon (inicio de sesión, búsqueda, detalle, límite de consultas). |
+| `scripts/descargar_sharepoint.py` | Descarga el Excel de respaldo por Microsoft Graph. |
+| `scripts/excel.py` | Lee el Excel de respaldo (hoja PPublicas, columnas por nombre). |
 | `scripts/explorar_falcon.py` | Inventario de lo que entrega la API, para revisar a mano. |
 | `scripts/generar_demo.py` | Genera `data/demo.json`, los datos ficticios de `?demo=1`. |
 | `.github/workflows/actualizar-datos.yml` | Actualización automática. |
@@ -32,7 +35,7 @@ Falcon (API) ─► GitHub Actions cada 2 h ─► data/data.json ─► index.h
 | Vendedor | Vendedores asignados |
 | Adjudicación | Resultado de GEMCO: Adjudicada o No Adjudicada ("No Participada" no se cuenta) |
 
-La API no entrega el motivo de no adjudicación, así que ese gráfico los muestra "Sin motivo".
+La API no entrega el motivo de no adjudicación: sale de la columna "Motivo no adjudicación" del Excel.
 
 **Para que una licitación se vea bien en el panel, en Falcon debe tener etiqueta de línea de negocio y
 vendedor.** Las que no tienen etiqueta aparecen en el registro de la actualización ("sin etiqueta de línea
@@ -58,15 +61,21 @@ el `schedule` de GitHub se atrasa o se salta; de noche y fin de semana la cadena
 
 Para actualizar a mano: Actions → *Actualizar datos desde Falcon* → *Run workflow*.
 
-Secrets necesarios: `FALCON_EMAIL`, `FALCON_PASSWORD` y `FALCON_TENANT` (la "Empresa" del login).
+Secrets necesarios: `FALCON_EMAIL`, `FALCON_PASSWORD` y `FALCON_TENANT` (la "Empresa" del login). Para el Excel:
+`SP_TENANT_ID`, `SP_CLIENT_ID`, `SP_CLIENT_SECRET` y `SP_FILE_URL_NUEVO` (enlace para compartir del Excel).
 
-**Si Falcon no responde** (3 intentos), la ejecución termina con error y no publica nada: el panel mantiene los
-últimos datos y la hora de esa publicación. La siguiente ejecución lo vuelve a intentar.
+**Si Falcon no responde** (3 intentos), se usa el Excel y el panel muestra "Falcon sin conexión · datos del Excel":
+
+- Las primeras 24 horas (`HORAS_GRACIA`) se mantiene lo último de Falcon y se agregan las licitaciones nuevas del Excel.
+- Después, el Excel también actualiza las que ya estaban, salvo las descartadas, que no se reabren.
+- Cuando Falcon vuelve, se vuelve a leer de ahí todo lo que vino del Excel.
+
+Si tampoco se puede leer el Excel, no se publica nada y quedan los últimos datos. Con Falcon funcionando, una falla
+del Excel no afecta al panel. Las licitaciones que están en el Excel y no en el panel se listan en el registro.
 
 ## Versiones anteriores
 
-Hasta el 15-12-2026 el panel combinaba Falcon con un Excel de SharePoint. El último commit con el Excel es
-`85f3ff3`. El panel anterior está en la rama `respaldo-panel-anterior` y el tag `panel-anterior-2026-12-01`.
+Hasta el 15-12-2026 el panel combinaba siempre Falcon con el Excel. El último commit de esa versión es `85f3ff3`. El panel anterior está en la rama `respaldo-panel-anterior` y el tag `panel-anterior-2026-12-01`.
 
 ## Pruebas manuales
 

@@ -19,6 +19,8 @@
   .sub{opacity:.85;font-size:14px;border-left:1px solid rgba(255,255,255,.35);padding-left:20px}
   .act{margin-left:auto;text-align:right;font-family:Consolas,monospace;font-size:12px;opacity:.9}
   .act b{display:block;font-size:15px}
+  #respaldo{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:4px;background:#fdf0c8;color:#7d5700;font-weight:700}
+  #respaldo[hidden]{display:none}
   nav{display:flex;gap:6px}
   nav button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
   nav button.on{background:#fff;color:var(--azul)}
@@ -174,7 +176,7 @@
       <button id="fLimpiar" type="button">Limpiar filtros</button>
     </div>
   </div>
-  <div class="act">Actualizado<b id="actualizado">—</b></div>
+  <div class="act">Actualizado<b id="actualizado">—</b><span id="respaldo" hidden>Falcon sin conexión · datos del Excel</span></div>
 </header>
 
 <main>
@@ -242,6 +244,7 @@ async function cargar(){
     if (DEMO) j.generado = new Date().toISOString().slice(0,16);
     DATA = j.licitaciones.map(l => ({...l, cierre: l.f_cierre ? new Date(new Date(l.f_cierre).getTime() + desfase) : null}));
     const g = DEMO ? new Date() : new Date(j.generado);
+    $("respaldo").hidden = !/^Excel/.test(j.fuente || "");
     $("actualizado").textContent = isNaN(g) ? j.generado :
       `${g.getFullYear()}-${String(g.getMonth()+1).padStart(2,"0")}-${String(g.getDate()).padStart(2,"0")} ${String(g.getHours()).padStart(2,"0")}:${String(g.getMinutes()).padStart(2,"0")}`;
     armar();

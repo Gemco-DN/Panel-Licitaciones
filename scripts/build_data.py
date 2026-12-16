@@ -1,11 +1,11 @@
 """
 Descarga las licitaciones de Falcon y genera data/data.json para el panel.
 
-Si Falcon no responde, termina con error y NO toca data.json: el panel sigue mostrando los
-últimos datos publicados, con la hora de esa publicación.
+Si Falcon no responde, usa el Excel de respaldo (ver respaldo). Si tampoco hay Excel, termina con error y NO
+toca data.json: el panel sigue mostrando los últimos datos publicados, con la hora de esa publicación.
 
 Uso (con FALCON_EMAIL, FALCON_PASSWORD y FALCON_TENANT definidas; si faltan, las pregunta):
-  python scripts/build_data.py [salida.json]
+  python scripts/build_data.py [salida.json] [respaldo.xlsx]
 """
 import json
 import re
@@ -16,12 +16,14 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import excel
 import falcon
 
 DESDE = "2026-12-01"    # todas las licitaciones incorporadas a Falcon desde esta fecha (historial del panel)
 DIAS_ABIERTAS = 120     # y además las incorporadas en estos días previos que seguían vigentes en esa fecha (ver en_alcance)
 EXCLUIR_MOTIVOS = ["ERROR ASIGNACION"]   # eliminadas por error: no son descartes reales
 VERSION = 3   # al subirla, la próxima actualización vuelve a leer todo desde Falcon sin reutilizar lo publicado
+HORAS_GRACIA = 24        # sin Falcon: antes de esto el Excel solo agrega licitaciones; después, también las actualiza
 INTENTOS, ESPERA = 3, 60                 # reintentos (y segundos entre ellos) si Falcon no responde
 # Nombres de las líneas de negocio en el panel. La línea sale de la etiqueta de Falcon; esta lista fija cómo
 # se escribe (para no duplicarla en los gráficos) y cuál elegir si hay varias etiquetas. Una etiqueta que no
@@ -129,15 +131,21 @@ def licitacion(x, det, previo):
         "f_adjudicacion": _fecha((x.get("awardPeriod") or {}).get("endDate")),
         "motivo_descarte": _motivo(e.get("deletedReason")) if borrada else "",
         "adjudicada": resultado or ("" if det else previo.get("adjudicada", "")),
-        "motivo_no_adj": "",   # la API de Falcon no lo entrega
+        "motivo_no_adj": "",   # se completa con el Excel (ver main)
         # control para la siguiente actualización; None = falta leer el detalle (se reintenta)
         "falcon_linea": linea if det else previo.get("falcon_linea"),
         "falcon_gestion": e.get("lastUpdatedDate"),
     }
 
 
+class FalconCaido(Exception):
+    pass
+
+
 def descargar_listado():
-    """Sesión + todas las licitaciones del periodo. Reintenta; si no lo logra o viene vacío, lanza error."""
+    """Sesión + todas las licitaciones del periodo. Reintenta; si no lo logra o viene vacío, lanza FalconCaido."""
+    if not falcon.configurado():
+        raise FalconCaido("faltan FALCON_EMAIL, FALCON_PASSWORD o FALCON_TENANT")
     for intento in range(1, INTENTOS + 1):
         try:
             cli = falcon.Cliente()
@@ -154,7 +162,7 @@ def descargar_listado():
             print(f"[intento {intento}/{INTENTOS}] {e}", file=sys.stderr)
             if intento < INTENTOS:
                 time.sleep(ESPERA)
-    raise SystemExit("Falcon no disponible: no se actualiza; el panel queda con los últimos datos publicados.")
+    raise FalconCaido(f"no respondió en {INTENTOS} intentos")
 
 
 def construir(anterior):
@@ -190,26 +198,82 @@ def construir(anterior):
     return filas
 
 
+def respaldo(publicadas, planilla, actualizar):
+    """Filas del panel sin Falcon: lo último publicado más las licitaciones nuevas del Excel. Con actualizar=True
+    (caída larga) el Excel también corrige las ya publicadas. Todo lo que sale del Excel queda con falcon_linea
+    vacío, para volver a leerlo completo cuando Falcon responda."""
+    filas, nuevas, cambiadas = {i: dict(l) for i, l in publicadas.items()}, [], []
+    for i, x in planilla.items():
+        if any(m in norm(x["motivo_descarte"]) for m in EXCLUIR_MOTIVOS):
+            continue
+        x = {**x, "linea": _linea([x["linea"]])}
+        if i not in filas:
+            filas[i] = {**x, "estado": x["estado"] or "Sin confirmar", "falcon": "", "oferta_mp": "",
+                        "falcon_linea": None, "falcon_gestion": None}
+            nuevas.append(i)
+            continue
+        f = filas[i]
+        if not actualizar or f["estado"] == "Descartada":   # una descartada en Falcon no se reabre desde el Excel
+            continue
+        cambios = {}
+        for k, v in x.items():
+            if not v or k in ("id", "f_notificacion", "motivo_no_adj") or norm(v) == norm(f.get(k)):
+                continue
+            if k.startswith("f_") and v.endswith("T00:00") and v[:10] == (f.get(k) or "")[:10]:
+                continue                                    # misma fecha, pero el Excel no trae la hora
+            cambios[k] = v
+        if cambios:
+            f.update(cambios, falcon_linea=None)
+            cambiadas.append(i)
+    print(f"Respaldo: {len(filas)} licitaciones; nuevas desde el Excel {nuevas}; actualizadas {cambiadas}")
+    return list(filas.values())
+
+
 def main():
     destino = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data" / "data.json"
     falcon.pedir_credenciales()
-    if not falcon.configurado():
-        raise SystemExit("Faltan FALCON_EMAIL, FALCON_PASSWORD o FALCON_TENANT")
     try:
         publicado = json.loads(destino.read_text(encoding="utf-8"))
-        anterior = {l["id"]: l for l in publicado["licitaciones"]} if publicado.get("version") == VERSION else {}
+        publicadas = {l["id"]: l for l in publicado["licitaciones"]}
     except (OSError, ValueError, KeyError):
-        anterior = {}
-    filas = construir(anterior)
+        publicado, publicadas = {}, {}
+    planilla = {}
+    if len(sys.argv) > 2:
+        try:
+            planilla = excel.leer(sys.argv[2])
+            print(f"Excel de respaldo: {len(planilla)} licitaciones")
+        except (Exception, SystemExit) as e:    # el Excel es solo respaldo: si falla, el panel sigue con Falcon
+            print(f"::warning::No se pudo leer el Excel de respaldo: {e}")
+
+    ahora = datetime.now(ZoneInfo("America/Santiago")).replace(tzinfo=None)
+    version, falcon_ok = VERSION, ahora.isoformat(timespec="minutes")
+    try:
+        filas = construir(publicadas if publicado.get("version") == VERSION else {})
+        fuente = "Falcon"
+        solo_excel = [i for i in planilla if i not in {l["id"] for l in filas}]
+        if solo_excel:
+            print(f"[aviso] en el Excel y no en el panel: {', '.join(solo_excel)}", file=sys.stderr)
+    except FalconCaido as e:
+        if not planilla:
+            raise SystemExit(f"Falcon: {e}, y no hay Excel de respaldo. El panel queda con los últimos datos publicados.")
+        version, fuente = publicado.get("version"), "Excel (Falcon no disponible)"
+        falcon_ok = publicado.get("falcon_ok") or publicado.get("generado") or ""
+        larga = falcon_ok < (ahora - timedelta(hours=HORAS_GRACIA)).isoformat(timespec="minutes")
+        print(f"::warning::Falcon: {e}. Se usa el Excel de respaldo (última lectura de Falcon: {falcon_ok or 'nunca'}).")
+        filas = respaldo(publicadas, planilla, larga)
+    for l in filas:    # único dato que siempre sale del Excel: la API de Falcon no lo entrega
+        l["motivo_no_adj"] = (planilla.get(l["id"]) or publicadas.get(l["id"]) or {}).get("motivo_no_adj") or ""
+
     data = {
-        "generado": datetime.now(ZoneInfo("America/Santiago")).replace(tzinfo=None).isoformat(timespec="minutes"),
-        "fuente": "Falcon",
-        "version": VERSION,
+        "generado": ahora.isoformat(timespec="minutes"),
+        "fuente": fuente,
+        "falcon_ok": falcon_ok,
+        "version": version,
         "licitaciones": filas,
     }
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"OK: {len(filas)} licitaciones -> {destino}")
+    print(f"OK: {len(filas)} licitaciones ({fuente}) -> {destino}")
 
 
 if __name__ == "__main__":
