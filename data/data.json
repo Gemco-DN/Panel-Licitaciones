@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-17T12:13",
+ "generado": "2026-12-17T14:12",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-17T12:13",
+ "falcon_ok": "2026-12-17T14:12",
  "version": 2,
  "licitaciones": [
   {
@@ -1805,29 +1805,11 @@
    "falcon_gestion": "2026-12-17T12:12:52.977"
   },
   {
-   "id": "788110-64-LE26",
-   "linea": "",
-   "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
-   "nombre": "MANTENCIÓN EQUIPO CLINICO DISAM",
-   "cliente": "I MUNICIPALIDAD DE SAN VICENTE",
-   "f_notificacion": "2026-12-17T10:54",
-   "f_foro": "2026-12-22T19:30",
-   "f_cierre": "2026-12-28T15:18",
-   "f_adjudicacion": "2027-01-29T16:19",
-   "motivo_descarte": "",
-   "adjudicada": "",
-   "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-17T10:54:29.547"
-  },
-  {
    "id": "5586-202-LP26",
-   "linea": "",
+   "linea": "Esterilización equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Luis Guajardo",
    "nombre": "PROVISIÓN INSTALACIÓN Y PUESTA EN MARCHA DE 40 SILLONES ODONTOLÓGICOS PARA CLÍNICA ODONTOLÓGICA DOCENTE ASISTENCIAL UFRO",
    "cliente": "UNIVERSIDAD DE LA FRONTERA",
    "f_notificacion": "2026-12-17T10:54",
@@ -1837,14 +1819,14 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-17T10:54:09.987"
+   "falcon_linea": "Esterilización equipos",
+   "falcon_gestion": "2026-12-17T12:15:55.05"
   },
   {
    "id": "574-4-LE26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Cristian Perez",
    "nombre": "MANTENIMIENTO INTEGRAL CENTRAL ESTERILIZACION 2027",
    "cliente": "DR. VICTOR HUGO MOLL DE CABILDO",
@@ -1852,11 +1834,11 @@
    "f_foro": "2026-12-18T10:00",
    "f_cierre": "2026-12-21T20:00",
    "f_adjudicacion": "2026-12-22T17:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-17T11:34:30.143"
+   "falcon_gestion": "2026-12-17T13:44:08.437"
   }
  ]
 }
