@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-17T16:13",
+ "generado": "2026-12-17T18:12",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-17T16:13",
+ "falcon_ok": "2026-12-17T18:12",
  "version": 2,
  "licitaciones": [
   {
@@ -681,7 +681,7 @@
    "f_notificacion": "2026-12-02T09:42",
    "f_foro": "2026-12-07T09:00",
    "f_cierre": "2026-12-14T15:01",
-   "f_adjudicacion": "2027-03-15T19:00",
+   "f_adjudicacion": "2026-12-17T17:03",
    "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
@@ -843,9 +843,9 @@
    "f_notificacion": "2026-12-04T09:15",
    "f_foro": "2026-12-06T20:00",
    "f_cierre": "2026-12-14T15:05",
-   "f_adjudicacion": "2026-12-22T17:00",
+   "f_adjudicacion": "2026-12-17T17:24",
    "motivo_descarte": "",
-   "adjudicada": "",
+   "adjudicada": "NO",
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
    "falcon_gestion": "2026-12-14T14:22:09.823"
@@ -1070,7 +1070,7 @@
    "id": "1058078-80-LE26",
    "linea": "Endoscopía consumibles",
    "estado": "Confirmada",
-   "falcon": "En proceso",
+   "falcon": "Cotizada",
    "vendedor": "Cesibel Sevilla",
    "nombre": "Compra de Kit percutáneo de gastrostomía endoscópica para El Hospital San José de Melipilla",
    "cliente": "Hospital San José de Melipilla",
@@ -1082,7 +1082,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-15T09:20:14.657"
+   "falcon_gestion": "2026-12-17T17:41:24.137"
   },
   {
    "id": "1395-82-LE26",
@@ -1753,7 +1753,7 @@
   {
    "id": "1514-169-LP26",
    "linea": "Traumatología equipos",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Claudia Kiger",
    "nombre": "“ARRIENDO DE SET DE MOTORES TRAUMATOLÓGICOS PARA EL HOSPITAL DE CASTRO”",
@@ -1766,7 +1766,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología equipos",
-   "falcon_gestion": "2026-12-16T12:40:29.473"
+   "falcon_gestion": "2026-12-17T17:48:29.157"
   },
   {
    "id": "1057547-527-LP26",
