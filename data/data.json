@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-18T10:13",
+ "generado": "2026-12-18T12:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-18T10:13",
+ "falcon_ok": "2026-12-18T12:13",
  "version": 2,
  "licitaciones": [
   {
@@ -1283,6 +1283,24 @@
    "falcon_gestion": "2026-12-10T17:29:13.45"
   },
   {
+   "id": "1057536-166-LR26",
+   "linea": "Contrato Mantenimiento",
+   "estado": "Sin confirmar",
+   "falcon": "En proceso",
+   "vendedor": "Eglys Ramirez",
+   "nombre": "SERVICIOS DE MANTENIMIENTO EQUIPOS MÉDICOS SSDR",
+   "cliente": "SERVICIO SALUD DEL RELONCAVI",
+   "f_notificacion": "2026-12-18T10:50",
+   "f_foro": "2026-12-24T17:00",
+   "f_cierre": "2027-01-12T17:00",
+   "f_adjudicacion": "2027-02-16T17:00",
+   "motivo_descarte": "",
+   "adjudicada": "",
+   "motivo_no_adj": "",
+   "falcon_linea": "Contrato Mantenimiento",
+   "falcon_gestion": "2026-12-18T10:51:19.867"
+  },
+  {
    "id": "188-119-LE26",
    "linea": "Dental equipos",
    "estado": "Descartada",
@@ -1616,7 +1634,7 @@
    "cliente": "SERVICIO DE SALUD COQUIMBO HOSPITAL DE LOS VILOS",
    "f_notificacion": "2026-12-15T10:06",
    "f_foro": "2026-12-17T20:00",
-   "f_cierre": "2026-12-21T20:00",
+   "f_cierre": "2026-12-22T20:00",
    "f_adjudicacion": "2026-12-31T14:26",
    "motivo_descarte": "",
    "adjudicada": "",
@@ -1880,7 +1898,7 @@
    "id": "1057544-427-LE26",
    "linea": "Endoscopía consumibles",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
+   "falcon": "En proceso",
    "vendedor": "Alan Osorio",
    "nombre": "Suministro de Insumos Diversos Quirúrgicos y Suturas",
    "cliente": "SERVICIO DE SALUD DE TALCAHUANO HOSPITAL",
@@ -1892,14 +1910,14 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-18T09:30:48.857"
+   "falcon_gestion": "2026-12-18T10:14:41.877"
   },
   {
    "id": "619133-156-LE26",
-   "linea": "",
+   "linea": "Esterilización consumibles",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Valentina Berrueta",
    "nombre": "CONVENIO SUMINISTRO ADQUISICION DE INSUMOS DESECHABLES PARA EL HOSPITAL SAN CAMILO",
    "cliente": "SERVICIO SALUD SAN FELIPE LOS ANDES HOSP",
    "f_notificacion": "2026-12-18T09:27",
@@ -1909,15 +1927,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-18T09:27:20.873"
+   "falcon_linea": "Esterilización consumibles",
+   "falcon_gestion": "2026-12-18T10:35:11.593"
   },
   {
    "id": "2080-426-LP26",
-   "linea": "",
+   "linea": "Esterilización consumibles",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Camilo Jofre",
    "nombre": "SUMINISTRO DETERGENTE ROPA HOSPITALARIA CON DISPEN",
    "cliente": "SERVICIO DE SALUD DEL LIBERTADOR B O'HIGGINS HOSPITAL REG RANCAGUA",
    "f_notificacion": "2026-12-18T09:27",
@@ -1927,15 +1945,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-18T09:27:15.913"
+   "falcon_linea": "Esterilización consumibles",
+   "falcon_gestion": "2026-12-18T10:41:08.437"
   },
   {
    "id": "514862-171-LE26",
-   "linea": "",
+   "linea": "Esterilización consumibles",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Daniela Munoz",
    "nombre": "10033139 INSUMOS GRUPO III REPUESTOSSUTURAR ETC",
    "cliente": "CORPORACION MUNICIPAL DE PENALOLEN PARA EL DESARRO",
    "f_notificacion": "2026-12-18T09:10",
@@ -1945,15 +1963,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-18T09:10:16.477"
+   "falcon_linea": "Esterilización consumibles",
+   "falcon_gestion": "2026-12-18T10:37:20.39"
   },
   {
    "id": "1447790-15-LP26",
-   "linea": "",
+   "linea": "Esterilización equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Daniela Munoz",
    "nombre": "ADQUISICIÓN AUTOCLAVE VERTICAL Y ESTUFA CO2 HPC.",
    "cliente": "SERVICIO DE SALUD METROPOLITANO SUR ORIENTE",
    "f_notificacion": "2026-12-18T09:10",
@@ -1963,8 +1981,8 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-18T09:10:12.197"
+   "falcon_linea": "Esterilización equipos",
+   "falcon_gestion": "2026-12-18T10:42:09.51"
   }
  ]
 }
