@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21T12:13",
+ "generado": "2026-12-21T14:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-21T12:13",
+ "falcon_ok": "2026-12-21T14:13",
  "version": 2,
  "licitaciones": [
   {
@@ -656,7 +656,7 @@
    "id": "948354-182-LP26",
    "linea": "Endoscopía equipos",
    "estado": "Confirmada",
-   "falcon": "En proceso",
+   "falcon": "Cotizada",
    "vendedor": "Sebastian Aldana",
    "nombre": "ADQUISICIÓN DE 3 FIBROBRONCOSCOPIOS VIDEO BRONCOSCOPIOS FLEXIBLES PARA EL HOSPITAL DIPRECA",
    "cliente": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
@@ -668,7 +668,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía equipos",
-   "falcon_gestion": "2026-12-10T13:42:10.827"
+   "falcon_gestion": "2026-12-21T13:40:45.947"
   },
   {
    "id": "1057935-23-LE26",
@@ -1124,7 +1124,7 @@
    "id": "4776-66-LE26",
    "linea": "Endoscopía consumibles",
    "estado": "Confirmada",
-   "falcon": "En proceso",
+   "falcon": "Cotizada",
    "vendedor": "Alan Osorio",
    "nombre": "SUMINISTRO DE INSUMOS MÉDICOS PARA EL CENTRO DE SALUD CAPREDENA SANTIAGO",
    "cliente": "CAJA DE PREVISION DE LA DEFENSA NACIONAL",
@@ -1136,7 +1136,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-21T10:50:28.107"
+   "falcon_gestion": "2026-12-21T14:11:02.05"
   },
   {
    "id": "507428-175-LE26",
@@ -1352,7 +1352,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-10T11:27:23.727"
+   "falcon_gestion": "2026-12-21T13:52:20.78"
   },
   {
    "id": "1057430-92-LE26",
@@ -1897,8 +1897,8 @@
   {
    "id": "1057544-427-LE26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Alan Osorio",
    "nombre": "Suministro de Insumos Diversos Quirúrgicos y Suturas",
    "cliente": "SERVICIO DE SALUD DE TALCAHUANO HOSPITAL",
@@ -1906,11 +1906,11 @@
    "f_foro": "2026-12-21T17:00",
    "f_cierre": "2026-12-28T15:01",
    "f_adjudicacion": "2027-01-27T17:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-18T10:14:41.877"
+   "falcon_gestion": "2026-12-21T13:58:57.993"
   },
   {
    "id": "619133-156-LE26",
@@ -2005,8 +2005,8 @@
   {
    "id": "1523-167-LE26",
    "linea": "Dental equipos",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Luis Guajardo",
    "nombre": "BASES PPTA 78-26 SUM. DE INSUMOS Y DISPOSIT. MEDIC",
    "cliente": "SERVICIO NACIONAL ARAUCANIA SUR HOSPITAL DR ABRAHAM GODOY PENA LAUTARO",
@@ -2014,11 +2014,11 @@
    "f_foro": "2026-12-23T15:00",
    "f_cierre": "2026-12-30T15:00",
    "f_adjudicacion": "2029-03-29T16:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
-   "falcon_gestion": "2026-12-21T10:53:02.783"
+   "falcon_gestion": "2026-12-21T12:40:23.31"
   },
   {
    "id": "1950-89-LP26",
@@ -2077,8 +2077,8 @@
   {
    "id": "514862-173-LE26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Cesibel Sevilla",
    "nombre": "10033135 ADQ. INSUMOS DEL GRUPO II ATENCION PACIEN",
    "cliente": "CORPORACION MUNICIPAL DE PENALOLEN PARA EL DESARRO",
@@ -2086,11 +2086,11 @@
    "f_foro": "2026-12-23T18:00",
    "f_cierre": "2027-01-04T15:30",
    "f_adjudicacion": "2027-02-01T23:59",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-21T10:55:56.053"
+   "falcon_gestion": "2026-12-21T13:58:43.89"
   }
  ]
 }
