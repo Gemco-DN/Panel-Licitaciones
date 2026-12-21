@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21T14:13",
+ "generado": "2026-12-21T16:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-21T14:13",
+ "falcon_ok": "2026-12-21T16:13",
  "version": 2,
  "licitaciones": [
   {
@@ -662,7 +662,7 @@
    "cliente": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
    "f_notificacion": "2026-12-01T09:21",
    "f_foro": "2026-12-04T15:00",
-   "f_cierre": "2026-12-21T16:00",
+   "f_cierre": "2026-12-23T16:00",
    "f_adjudicacion": "2027-04-29T18:00",
    "motivo_descarte": "",
    "adjudicada": "",
@@ -1340,7 +1340,7 @@
    "id": "418-83-LE26",
    "linea": "Contrato Mantenimiento",
    "estado": "Confirmada",
-   "falcon": "En proceso",
+   "falcon": "Cotizada",
    "vendedor": "Eglys Ramirez",
    "nombre": "SERVICIO DE MANTENCIÓN EQUIPOS ESTERILIZACIÓN",
    "cliente": "SERVICIO NACIONAL DE SALUD HOSPITAL DE PUERTO AYSEN",
@@ -1352,7 +1352,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-21T13:52:20.78"
+   "falcon_gestion": "2026-12-21T14:38:02.54"
   },
   {
    "id": "1057430-92-LE26",
