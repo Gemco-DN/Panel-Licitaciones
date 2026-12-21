@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21T08:13",
+ "generado": "2026-12-21T10:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-21T08:13",
+ "falcon_ok": "2026-12-21T10:13",
  "version": 2,
  "licitaciones": [
   {
@@ -1249,8 +1249,8 @@
   {
    "id": "3191-123-LE26",
    "linea": "Endoscopía consumibles",
-   "estado": "Confirmada",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Alan Osorio",
    "nombre": "LE INS2 ADQUISICION DE INSUMOS CLINICOS PARA CENTRO QUIRURGICO",
    "cliente": "HOSPITAL NAVAL ALMIRANTE NEF",
@@ -1258,11 +1258,11 @@
    "f_foro": "2026-12-14T11:40",
    "f_cierre": "2026-12-21T15:40",
    "f_adjudicacion": "2027-01-20T18:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "4. Dirigida",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-16T13:57:15.93"
+   "falcon_gestion": "2026-12-21T09:15:26.37"
   },
   {
    "id": "1057918-12-LE26",
@@ -1375,8 +1375,8 @@
   {
    "id": "1293138-21-LR26",
    "linea": "Endoscopía equipos",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Sebastian Aldana",
    "nombre": "TORRE DE ENDOSCOPIA GASTRO",
    "cliente": "Servicio de Salud Metropolitano Occidente",
@@ -1384,11 +1384,11 @@
    "f_foro": "2026-12-15T15:31",
    "f_cierre": "2027-01-11T15:32",
    "f_adjudicacion": "2027-03-22T19:52",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía equipos",
-   "falcon_gestion": "2026-12-17T15:02:20.693"
+   "falcon_gestion": "2026-12-21T09:14:19.01"
   },
   {
    "id": "635-223-L126",
@@ -1519,8 +1519,8 @@
   {
    "id": "1057049-467-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Claudia Kiger",
    "nombre": "BMC ADQ CLAVO ENDOMEDULAR MOTORIZADO CON COMODATO",
    "cliente": "SERV SALUD METROPOLITANO CENTRAL HOSPITAL CLINICO SAN BORJA ARRIARAN",
@@ -1528,11 +1528,11 @@
    "f_foro": "2026-12-22T12:00",
    "f_cierre": "2027-01-04T15:30",
    "f_adjudicacion": "2027-05-11T18:30",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
-   "falcon_gestion": "2026-12-15T11:45:48.383"
+   "falcon_gestion": "2026-12-21T09:56:36.763"
   },
   {
    "id": "621-1182-LE26",
@@ -1789,7 +1789,7 @@
   {
    "id": "1057547-527-LP26",
    "linea": "Esterilización consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Daniela Munoz",
    "nombre": "CONVENIO SUMINISTRO DE INSUMOS PARA ESTERILIZACIÓN",
@@ -1802,7 +1802,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización consumibles",
-   "falcon_gestion": "2026-12-16T12:39:55.143"
+   "falcon_gestion": "2026-12-21T09:11:03.01"
   },
   {
    "id": "980313-57-LE26",
@@ -1861,8 +1861,8 @@
   {
    "id": "1108338-69-L126",
    "linea": "Contrato Mantenimiento",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Cristian Perez",
    "nombre": "ADQUISICION DE SERVICIO DE MANTENCION PREVENTIVA Y CORRECTIVA DE AUTOCLAVE",
    "cliente": "CONSULTORIO GENERAL N°2 DE LOS ANDES",
@@ -1870,11 +1870,11 @@
    "f_foro": "2026-12-18T14:07",
    "f_cierre": "2026-12-28T15:00",
    "f_adjudicacion": "2026-12-30T14:07",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-18T09:45:35.007"
+   "falcon_gestion": "2026-12-21T09:19:57.387"
   },
   {
    "id": "1070620-145-LP26",
@@ -1951,8 +1951,8 @@
   {
    "id": "514862-171-LE26",
    "linea": "Esterilización consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Daniela Munoz",
    "nombre": "10033139 INSUMOS GRUPO III REPUESTOSSUTURAR ETC",
    "cliente": "CORPORACION MUNICIPAL DE PENALOLEN PARA EL DESARRO",
@@ -1960,16 +1960,16 @@
    "f_foro": "2026-12-22T18:00",
    "f_cierre": "2027-01-04T15:30",
    "f_adjudicacion": "2027-02-01T23:59",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización consumibles",
-   "falcon_gestion": "2026-12-18T10:37:20.39"
+   "falcon_gestion": "2026-12-21T09:20:47.353"
   },
   {
    "id": "1447790-15-LP26",
    "linea": "Esterilización equipos",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Daniela Munoz",
    "nombre": "ADQUISICIÓN AUTOCLAVE VERTICAL Y ESTUFA CO2 HPC.",
@@ -1982,7 +1982,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización equipos",
-   "falcon_gestion": "2026-12-18T10:42:09.51"
+   "falcon_gestion": "2026-12-21T09:09:54"
   }
  ]
 }
