@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21T16:13",
+ "generado": "2026-12-21T17:12",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-21T16:13",
+ "falcon_ok": "2026-12-21T17:12",
  "version": 2,
  "licitaciones": [
   {
@@ -1573,7 +1573,7 @@
   {
    "id": "1057422-46-LE26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Eglys Ramirez",
    "nombre": "CONVENIO DE MANTENCION DE AUTOCLAVES",
@@ -1586,7 +1586,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-15T10:45:33.9"
+   "falcon_gestion": "2026-12-21T16:26:04.1"
   },
   {
    "id": "2505-10-LE26",
