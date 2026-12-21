@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21T17:12",
+ "generado": "2026-12-21T18:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-21T17:12",
+ "falcon_ok": "2026-12-21T18:13",
  "version": 2,
  "licitaciones": [
   {
@@ -591,7 +591,7 @@
    "f_notificacion": "2026-12-01T11:58",
    "f_foro": "2026-12-02T15:07",
    "f_cierre": "2026-12-07T15:00",
-   "f_adjudicacion": "2026-12-31T15:32",
+   "f_adjudicacion": "2026-12-21T17:55",
    "motivo_descarte": "3. Por presupuesto",
    "adjudicada": "",
    "motivo_no_adj": "",
@@ -1634,7 +1634,7 @@
    "cliente": "SERVICIO DE SALUD COQUIMBO HOSPITAL DE LOS VILOS",
    "f_notificacion": "2026-12-15T10:06",
    "f_foro": "2026-12-17T20:00",
-   "f_cierre": "2026-12-24T11:59",
+   "f_cierre": "2026-12-28T20:00",
    "f_adjudicacion": "2026-12-31T14:26",
    "motivo_descarte": "",
    "adjudicada": "",
