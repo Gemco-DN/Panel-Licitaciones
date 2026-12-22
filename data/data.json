@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-22T16:13",
+ "generado": "2026-12-22T18:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-22T16:13",
+ "falcon_ok": "2026-12-22T18:13",
  "version": 2,
  "licitaciones": [
   {
@@ -435,6 +435,24 @@
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización equipos",
    "falcon_gestion": "2026-12-11T13:10:07.86"
+  },
+  {
+   "id": "2111-363-LR26",
+   "linea": "",
+   "estado": "Confirmada",
+   "falcon": "En proceso",
+   "vendedor": "Ana Oyarce",
+   "nombre": "Servicio de Arriendo de Máquina CEC",
+   "cliente": "HOSPITAL DE URGENCIA ASISTENCIA PUBLICA DR ALEJANDRO DEL RIO",
+   "f_notificacion": "2026-12-22T16:40",
+   "f_foro": "2026-12-03T18:00",
+   "f_cierre": "2026-12-28T15:01",
+   "f_adjudicacion": "2027-01-27T15:00",
+   "motivo_descarte": "",
+   "adjudicada": "",
+   "motivo_no_adj": "",
+   "falcon_linea": "",
+   "falcon_gestion": "2026-12-22T16:40:27.14"
   },
   {
    "id": "3328-134-LP26",
@@ -1645,8 +1663,8 @@
   {
    "id": "1057461-72-LE26",
    "linea": "Dental equipos",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Luis Guajardo",
    "nombre": "ADQUISICIÓN DE INSUMOS E INSTRUMENTAL PERIODONCIA.",
    "cliente": "SERVICIO DE SALUD DEL MAULE HOSPITAL DE CAUQUENES",
@@ -1654,11 +1672,11 @@
    "f_foro": "2026-12-17T15:30",
    "f_cierre": "2026-12-24T11:00",
    "f_adjudicacion": "2027-01-25T18:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
-   "falcon_gestion": "2026-12-15T10:26:32.857"
+   "falcon_gestion": "2026-12-22T17:15:14.21"
   },
   {
    "id": "1058900-15-LE26",
