@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-23T14:52",
+ "generado": "2026-12-23T16:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-23T14:52",
+ "falcon_ok": "2026-12-23T16:13",
  "version": 2,
  "licitaciones": [
   {
@@ -438,7 +438,7 @@
   },
   {
    "id": "2111-363-LR26",
-   "linea": "",
+   "linea": "Cardiología equipos",
    "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Ana Oyarce",
@@ -451,8 +451,8 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-22T16:40:27.14"
+   "falcon_linea": "Cardiología equipos",
+   "falcon_gestion": "2026-12-23T15:01:53.413"
   },
   {
    "id": "3328-134-LP26",
@@ -1419,7 +1419,7 @@
    "f_notificacion": "2026-12-11T09:26",
    "f_foro": "2026-12-11T15:06",
    "f_cierre": "2026-12-15T14:49",
-   "f_adjudicacion": "2026-12-28T18:49",
+   "f_adjudicacion": "2026-12-23T14:38",
    "motivo_descarte": "3. Por presupuesto",
    "adjudicada": "",
    "motivo_no_adj": "",
@@ -1609,7 +1609,7 @@
   {
    "id": "2505-10-LE26",
    "linea": "Dental equipos",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Luis Guajardo",
    "nombre": "SILLONES DENTALES CESFAM RIO CLARO",
@@ -1622,7 +1622,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
-   "falcon_gestion": "2026-12-15T10:31:02.66"
+   "falcon_gestion": "2026-12-23T15:51:13.693"
   },
   {
    "id": "898-241-LE26",
