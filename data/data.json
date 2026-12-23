@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-23T10:13",
+ "generado": "2026-12-23T12:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-23T10:13",
+ "falcon_ok": "2026-12-23T12:13",
  "version": 2,
  "licitaciones": [
   {
@@ -1238,7 +1238,7 @@
    "cliente": "Instituto Nacional del Cancer",
    "f_notificacion": "2026-12-09T11:09",
    "f_foro": "2026-12-21T16:00",
-   "f_cierre": "2026-12-29T16:00",
+   "f_cierre": "2026-12-30T16:00",
    "f_adjudicacion": "2027-04-30T10:02",
    "motivo_descarte": "",
    "adjudicada": "",
@@ -1573,8 +1573,8 @@
   {
    "id": "1549-119-LE26",
    "linea": "Dental equipos",
-   "estado": "Confirmada",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Camilo Jofre",
    "nombre": "ARRIENDO 3 EQ DE RX INTRAORAL CON 3 DIGITALIZADORE",
    "cliente": "SERVICIO DE SALUD METROPOLITANA NORTE HOSPITAL SAN JOSE",
@@ -1582,11 +1582,11 @@
    "f_foro": "2026-12-21T15:01",
    "f_cierre": "2026-12-28T15:01",
    "f_adjudicacion": "2027-02-28T15:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
-   "falcon_gestion": "2026-12-17T14:14:40.77"
+   "falcon_gestion": "2026-12-23T11:57:57.02"
   },
   {
    "id": "1057422-46-LE26",
@@ -2005,8 +2005,8 @@
   {
    "id": "2710-110-LE26",
    "linea": "Dental equipos",
-   "estado": "Confirmada",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Daniela Munoz",
    "nombre": "EQUIPOS RAYOS DENTAL CON DIGITADOR DE PLACAS",
    "cliente": "MUNICIPALIDAD DE OVALLE",
@@ -2014,11 +2014,11 @@
    "f_foro": "2026-12-21T11:58",
    "f_cierre": "2026-12-23T14:00",
    "f_adjudicacion": "2026-12-31T16:21",
-   "motivo_descarte": "",
+   "motivo_descarte": "3. Por presupuesto",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
-   "falcon_gestion": "2026-12-21T11:47:49.897"
+   "falcon_gestion": "2026-12-23T10:47:22.45"
   },
   {
    "id": "1523-167-LE26",
@@ -2181,6 +2181,42 @@
    "motivo_no_adj": "",
    "falcon_linea": "Dental equipos",
    "falcon_gestion": "2026-12-22T09:13:07.183"
+  },
+  {
+   "id": "2157-179-LP26",
+   "linea": "Traumatología consumibles",
+   "estado": "Sin confirmar",
+   "falcon": "En proceso",
+   "vendedor": "Claudia Kiger",
+   "nombre": "SUMINISTRO PLACA DE RADIO DISTAL PARA FRACTURAS COMPLEJAS Y DE RIM VOLAR",
+   "cliente": "SERVICIO NAC DE SALUD HOSPITAL TRAUMATOLOGICO",
+   "f_notificacion": "2026-12-23T11:38",
+   "f_foro": "2026-12-29T17:02",
+   "f_cierre": "2027-01-12T17:04",
+   "f_adjudicacion": "2027-04-12T17:06",
+   "motivo_descarte": "",
+   "adjudicada": "",
+   "motivo_no_adj": "",
+   "falcon_linea": "Traumatología consumibles",
+   "falcon_gestion": "2026-12-23T11:51:03.293"
+  },
+  {
+   "id": "1057472-171-LE26",
+   "linea": "Endoscopía consumibles",
+   "estado": "Sin confirmar",
+   "falcon": "En proceso",
+   "vendedor": "Cesibel Sevilla",
+   "nombre": "Suministro de Insumos de Cirugía",
+   "cliente": "Hospital Clínico Metropolitano El Carmen Doctor Luis Valentín Ferrada",
+   "f_notificacion": "2026-12-23T11:37",
+   "f_foro": "2026-12-28T18:00",
+   "f_cierre": "2027-01-05T18:00",
+   "f_adjudicacion": "2027-03-05T18:00",
+   "motivo_descarte": "",
+   "adjudicada": "",
+   "motivo_no_adj": "",
+   "falcon_linea": "Endoscopía consumibles",
+   "falcon_gestion": "2026-12-23T11:50:40.33"
   }
  ]
 }
