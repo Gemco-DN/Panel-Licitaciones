@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-23T08:13",
+ "generado": "2026-12-23T10:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-23T08:13",
+ "falcon_ok": "2026-12-23T10:13",
  "version": 2,
  "licitaciones": [
   {
@@ -1951,8 +1951,8 @@
   {
    "id": "2080-426-LP26",
    "linea": "Esterilización consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Camilo Jofre",
    "nombre": "SUMINISTRO DETERGENTE ROPA HOSPITALARIA CON DISPEN",
    "cliente": "SERVICIO DE SALUD DEL LIBERTADOR B O'HIGGINS HOSPITAL REG RANCAGUA",
@@ -1960,11 +1960,11 @@
    "f_foro": "2026-12-24T15:00",
    "f_cierre": "2027-01-15T15:00",
    "f_adjudicacion": "2027-03-16T18:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización consumibles",
-   "falcon_gestion": "2026-12-18T10:41:08.437"
+   "falcon_gestion": "2026-12-23T09:47:55.703"
   },
   {
    "id": "514862-171-LE26",
