@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-23T16:13",
+ "generado": "2026-12-23T18:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-23T16:13",
+ "falcon_ok": "2026-12-23T18:13",
  "version": 2,
  "licitaciones": [
   {
@@ -1383,7 +1383,7 @@
    "f_notificacion": "2026-12-11T09:27",
    "f_foro": "2026-12-15T17:00",
    "f_cierre": "2026-12-21T15:00",
-   "f_adjudicacion": "2027-01-20T17:00",
+   "f_adjudicacion": "2026-12-23T15:19",
    "motivo_descarte": "3. Por presupuesto",
    "adjudicada": "",
    "motivo_no_adj": "",
@@ -1850,7 +1850,7 @@
    "cliente": "UNIVERSIDAD DE LA FRONTERA",
    "f_notificacion": "2026-12-17T10:54",
    "f_foro": "2026-12-28T12:00",
-   "f_cierre": "2027-01-06T15:01",
+   "f_cierre": "2027-01-12T12:00",
    "f_adjudicacion": "2027-01-27T19:00",
    "motivo_descarte": "",
    "adjudicada": "",
