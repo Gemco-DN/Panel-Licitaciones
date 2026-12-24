@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-24T10:13",
+ "generado": "2026-12-24T12:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-24T10:13",
+ "falcon_ok": "2026-12-24T12:13",
  "version": 2,
  "licitaciones": [
   {
@@ -452,7 +452,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Cardiología equipos",
-   "falcon_gestion": "2026-12-23T15:01:53.413"
+   "falcon_gestion": "2026-12-24T10:45:08.807"
   },
   {
    "id": "3328-134-LP26",
@@ -1238,7 +1238,7 @@
    "cliente": "Instituto Nacional del Cancer",
    "f_notificacion": "2026-12-09T11:09",
    "f_foro": "2026-12-21T16:00",
-   "f_cierre": "2026-12-30T16:00",
+   "f_cierre": "2027-01-04T16:00",
    "f_adjudicacion": "2027-04-30T10:02",
    "motivo_descarte": "",
    "adjudicada": "",
@@ -2220,10 +2220,10 @@
   },
   {
    "id": "1002772-156-LR26",
-   "linea": "",
+   "linea": "Esterilización consumibles",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Camilo Jofre",
    "nombre": "SUMINISTRO CEPILLOS PARA INSTRUMENTOS CANULADOS",
    "cliente": "SERVICIO SALUD OCCIDENTE HOSPITAL DR FELIX BULNES CERDA",
    "f_notificacion": "2026-12-24T09:02",
@@ -2233,8 +2233,8 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-24T09:02:23.377"
+   "falcon_linea": "Esterilización consumibles",
+   "falcon_gestion": "2026-12-24T11:25:48.477"
   },
   {
    "id": "580075-15-LE26",
@@ -2255,29 +2255,11 @@
    "falcon_gestion": "2026-12-24T09:01:18.503"
   },
   {
-   "id": "1549-124-LP26",
-   "linea": "",
-   "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
-   "nombre": "SUMINISTRO DE CAJAS DE INSTRUMENTAL QUIRÚRGICO",
-   "cliente": "SERVICIO DE SALUD METROPOLITANA NORTE HOSPITAL SAN JOSE",
-   "f_notificacion": "2026-12-24T09:00",
-   "f_foro": "2027-01-07T15:00",
-   "f_cierre": "2027-01-22T15:00",
-   "f_adjudicacion": "2027-03-23T17:00",
-   "motivo_descarte": "",
-   "adjudicada": "",
-   "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-24T09:00:52.337"
-  },
-  {
    "id": "4291-87-L126",
-   "linea": "",
+   "linea": "Esterilización equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Valentina Berrueta",
    "nombre": "ADQUISICIÓN DE EQUIPAMIENTO CLÍNICO Y DE LABORATORIO UA",
    "cliente": "UNIVERSIDAD DE ANTOFAGASTA",
    "f_notificacion": "2026-12-24T09:00",
@@ -2287,15 +2269,15 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-24T09:00:31.503"
+   "falcon_linea": "Esterilización equipos",
+   "falcon_gestion": "2026-12-24T11:23:23.937"
   },
   {
    "id": "1171142-129-LR26",
-   "linea": "",
+   "linea": "Endoscopía equipos",
    "estado": "Sin confirmar",
-   "falcon": "Sin gestionar",
-   "vendedor": "",
+   "falcon": "En proceso",
+   "vendedor": "Alan Osorio",
    "nombre": "LIC 91-26 ARRIENDO EQUIPAMIENTO ENDOSONOGRAFIA",
    "cliente": "HOSPITAL COMPLEJO ASISTENCIAL PADRE LAS CASAS",
    "f_notificacion": "2026-12-24T09:00",
@@ -2305,8 +2287,8 @@
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
-   "falcon_linea": "",
-   "falcon_gestion": "2026-12-24T09:00:33.627"
+   "falcon_linea": "Endoscopía equipos",
+   "falcon_gestion": "2026-12-24T11:35:08.857"
   }
  ]
 }
