@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-28T12:13",
+ "generado": "2026-12-28T14:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-28T12:13",
+ "falcon_ok": "2026-12-28T14:13",
  "version": 2,
  "licitaciones": [
   {
@@ -452,7 +452,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Cardiología equipos",
-   "falcon_gestion": "2026-12-24T10:45:08.807"
+   "falcon_gestion": "2026-12-28T12:36:04.753"
   },
   {
    "id": "3328-134-LP26",
@@ -1592,7 +1592,7 @@
    "id": "1057422-46-LE26",
    "linea": "Contrato Mantenimiento",
    "estado": "Confirmada",
-   "falcon": "En proceso",
+   "falcon": "Cotizada",
    "vendedor": "Eglys Ramirez",
    "nombre": "CONVENIO DE MANTENCION DE AUTOCLAVES",
    "cliente": "SERVICIO DE SALUD BIO BIO HOSPITAL DE YU",
@@ -1604,7 +1604,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-21T16:26:04.1"
+   "falcon_gestion": "2026-12-28T12:35:48.033"
   },
   {
    "id": "2505-10-LE26",
@@ -2307,6 +2307,24 @@
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
    "falcon_gestion": "2026-12-28T10:04:36.857"
+  },
+  {
+   "id": "1488-53-LR26",
+   "linea": "",
+   "estado": "Sin confirmar",
+   "falcon": "En proceso",
+   "vendedor": "Eglys Ramirez",
+   "nombre": "PPTA 393-26 CONT SERV MANT PREV REP EQ ESTERILIZA",
+   "cliente": "Hospital Doctor Hernán Henríquez Aravena",
+   "f_notificacion": "2026-12-28T12:43",
+   "f_foro": "2027-01-12T10:00",
+   "f_cierre": "2027-01-27T15:00",
+   "f_adjudicacion": "2027-04-27T17:00",
+   "motivo_descarte": "",
+   "adjudicada": "",
+   "motivo_no_adj": "",
+   "falcon_linea": "",
+   "falcon_gestion": "2026-12-28T12:45:39.413"
   }
  ]
 }
