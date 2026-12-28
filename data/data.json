@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-28T10:13",
+ "generado": "2026-12-28T12:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-28T10:13",
+ "falcon_ok": "2026-12-28T12:13",
  "version": 2,
  "licitaciones": [
   {
@@ -1658,7 +1658,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-16T09:17:05.65"
+   "falcon_gestion": "2026-12-28T10:29:13.717"
   },
   {
    "id": "1057461-72-LE26",
@@ -1843,8 +1843,8 @@
   {
    "id": "5586-202-LP26",
    "linea": "Esterilización equipos",
-   "estado": "Confirmada",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Luis Guajardo",
    "nombre": "PROVISIÓN INSTALACIÓN Y PUESTA EN MARCHA DE 40 SILLONES ODONTOLÓGICOS PARA CLÍNICA ODONTOLÓGICA DOCENTE ASISTENCIAL UFRO",
    "cliente": "UNIVERSIDAD DE LA FRONTERA",
@@ -1852,11 +1852,11 @@
    "f_foro": "2026-12-28T12:00",
    "f_cierre": "2027-01-12T12:00",
    "f_adjudicacion": "2027-01-27T19:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "3. Por presupuesto",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización equipos",
-   "falcon_gestion": "2026-12-28T09:16:31.51"
+   "falcon_gestion": "2026-12-28T11:57:45.86"
   },
   {
    "id": "574-4-LE26",
@@ -2059,7 +2059,7 @@
   {
    "id": "1950-90-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Claudia Kiger",
    "nombre": "104-26 Sum. Osteosintesis Ext. Superior H.P",
@@ -2072,7 +2072,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
-   "falcon_gestion": "2026-12-21T10:56:32.813"
+   "falcon_gestion": "2026-12-28T11:55:23.723"
   },
   {
    "id": "2125-45-LE26",
@@ -2113,7 +2113,7 @@
   {
    "id": "3191-133-LE26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Alan Osorio",
    "nombre": "LE INS3 ADQUISICIÓN DE INSUMOS CLÍNICOS",
@@ -2126,7 +2126,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-22T09:10:02.777"
+   "falcon_gestion": "2026-12-28T11:53:32.71"
   },
   {
    "id": "1380-255-LP26",
@@ -2185,8 +2185,8 @@
   {
    "id": "2157-179-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Claudia Kiger",
    "nombre": "SUMINISTRO PLACA DE RADIO DISTAL PARA FRACTURAS COMPLEJAS Y DE RIM VOLAR",
    "cliente": "SERVICIO NAC DE SALUD HOSPITAL TRAUMATOLOGICO",
@@ -2194,11 +2194,11 @@
    "f_foro": "2026-12-29T17:02",
    "f_cierre": "2027-01-12T17:04",
    "f_adjudicacion": "2027-04-12T17:06",
-   "motivo_descarte": "",
+   "motivo_descarte": "4. Dirigida",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
-   "falcon_gestion": "2026-12-23T11:51:03.293"
+   "falcon_gestion": "2026-12-28T11:56:10.797"
   },
   {
    "id": "1057472-171-LE26",
@@ -2221,7 +2221,7 @@
   {
    "id": "1002772-156-LR26",
    "linea": "Esterilización consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Camilo Jofre",
    "nombre": "SUMINISTRO CEPILLOS PARA INSTRUMENTOS CANULADOS",
@@ -2234,7 +2234,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización consumibles",
-   "falcon_gestion": "2026-12-24T11:25:48.477"
+   "falcon_gestion": "2026-12-28T11:56:34.093"
   },
   {
    "id": "580075-15-LE26",
@@ -2275,7 +2275,7 @@
   {
    "id": "1171142-129-LR26",
    "linea": "Endoscopía equipos",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Alan Osorio",
    "nombre": "LIC 91-26 ARRIENDO EQUIPAMIENTO ENDOSONOGRAFIA",
@@ -2288,7 +2288,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía equipos",
-   "falcon_gestion": "2026-12-24T11:35:08.857"
+   "falcon_gestion": "2026-12-28T11:56:59.957"
   },
   {
    "id": "1070620-152-LE26",
