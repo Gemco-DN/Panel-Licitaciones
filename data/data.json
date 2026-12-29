@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-29T12:13",
+ "generado": "2026-12-29T14:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-29T12:13",
+ "falcon_ok": "2026-12-29T14:13",
  "version": 2,
  "licitaciones": [
   {
@@ -1160,7 +1160,7 @@
    "id": "507428-175-LE26",
    "linea": "Esterilización equipos",
    "estado": "Confirmada",
-   "falcon": "En proceso",
+   "falcon": "Cotizada",
    "vendedor": "Luis Guajardo",
    "nombre": "ADQUISICIÓN DE EQUIPO LAVADORA ULTRASÓNICA NHA",
    "cliente": "Servicio de Salud Chiloé",
@@ -1172,7 +1172,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización equipos",
-   "falcon_gestion": "2026-12-14T13:46:57.91"
+   "falcon_gestion": "2026-12-29T12:36:44.037"
   },
   {
    "id": "355-41-LP26",
@@ -1232,7 +1232,7 @@
    "id": "359-141-LP26",
    "linea": "Esterilización consumibles",
    "estado": "Confirmada",
-   "falcon": "En proceso",
+   "falcon": "Cotizada",
    "vendedor": "Camilo Jofre",
    "nombre": "INSUMOS DESINFECTANTES E INSUMOS DE ESTERILIZACION",
    "cliente": "Instituto Nacional del Cancer",
@@ -1244,7 +1244,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización consumibles",
-   "falcon_gestion": "2026-12-10T17:28:49.813"
+   "falcon_gestion": "2026-12-29T13:31:30.73"
   },
   {
    "id": "1057492-161-LE26",
