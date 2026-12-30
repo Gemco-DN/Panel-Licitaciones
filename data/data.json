@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-29T21:30",
+ "generado": "2026-12-30T08:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-29T21:30",
+ "falcon_ok": "2026-12-30T08:13",
  "version": 2,
  "licitaciones": [
   {
@@ -915,7 +915,7 @@
    "f_notificacion": "2026-12-04T09:42",
    "f_foro": "2026-12-07T15:00",
    "f_cierre": "2026-12-11T15:00",
-   "f_adjudicacion": "2027-02-09T18:00",
+   "f_adjudicacion": "2026-12-29T11:02",
    "motivo_descarte": "9. Sin respuesta del Ejecutivo",
    "adjudicada": "",
    "motivo_no_adj": "",
@@ -969,7 +969,7 @@
    "f_notificacion": "2026-12-07T08:58",
    "f_foro": "2026-12-14T17:00",
    "f_cierre": "2026-12-28T15:01",
-   "f_adjudicacion": "2027-01-29T17:31",
+   "f_adjudicacion": "2026-12-29T17:58",
    "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
@@ -1167,7 +1167,7 @@
    "f_notificacion": "2026-12-09T11:33",
    "f_foro": "2026-12-11T12:00",
    "f_cierre": "2026-12-29T17:00",
-   "f_adjudicacion": "2027-02-26T17:00",
+   "f_adjudicacion": "2027-03-01T17:00",
    "motivo_descarte": "",
    "adjudicada": "",
    "motivo_no_adj": "",
