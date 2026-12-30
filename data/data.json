@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-30T16:13",
+ "generado": "2026-12-30T18:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-30T16:13",
+ "falcon_ok": "2026-12-30T18:13",
  "version": 2,
  "licitaciones": [
   {
@@ -429,7 +429,7 @@
    "f_notificacion": "2026-11-26T09:49",
    "f_foro": "2026-12-01T21:00",
    "f_cierre": "2026-12-15T15:01",
-   "f_adjudicacion": "2026-12-31T16:40",
+   "f_adjudicacion": "2026-12-30T17:17",
    "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
@@ -897,7 +897,7 @@
    "f_notificacion": "2026-12-04T09:42",
    "f_foro": "2026-12-07T15:30",
    "f_cierre": "2026-12-15T15:01",
-   "f_adjudicacion": "2027-01-04T23:59",
+   "f_adjudicacion": "2026-12-30T15:48",
    "motivo_descarte": "3. Por presupuesto",
    "adjudicada": "",
    "motivo_no_adj": "",
@@ -2509,7 +2509,7 @@
   {
    "id": "1499-234-LP26",
    "linea": "Cardiología consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Ana Oyarce",
    "nombre": "DGM INSUMOS DE CIRCULACIÓN EXTRACORPÓREA CIRUGÍA CARDIOVASCULAR Y TRAQUEOSTOMÍA",
@@ -2522,7 +2522,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Cardiología consumibles",
-   "falcon_gestion": "2026-12-30T09:51:09.903"
+   "falcon_gestion": "2026-12-30T16:29:50.96"
   },
   {
    "id": "5951-5-LE26",
@@ -2545,7 +2545,7 @@
   {
    "id": "699866-141-LP26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Alan Osorio",
    "nombre": "ADQUISICIÓN DE PRÓTESIS ESOFÁGICA Y STENT BILIAR AUTOEXPANDIBLE DE NITINOL Y OTROS INSUMOS PARA PROCEDIMIENTOS ENDOSCOPICOS",
@@ -2558,7 +2558,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-30T09:47:05.89"
+   "falcon_gestion": "2026-12-30T16:14:15.327"
   },
   {
    "id": "1057494-91-LP26",
