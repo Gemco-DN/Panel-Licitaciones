@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-30T15:24",
+ "generado": "2026-12-30T16:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-30T15:24",
+ "falcon_ok": "2026-12-30T16:13",
  "version": 2,
  "licitaciones": [
   {
@@ -2131,7 +2131,7 @@
   {
    "id": "1380-255-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Claudia Kiger",
    "nombre": "Propuesta Pública N°445-26 denominada ADQUISICIÓN DE CLAVOS ENDOMEDULARES PARA CIRUGÍAS DE URGENCIA",
@@ -2144,7 +2144,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
-   "falcon_gestion": "2026-12-22T09:10:50.87"
+   "falcon_gestion": "2026-12-30T16:04:30.4"
   },
   {
    "id": "948806-167-LP26",
@@ -2329,7 +2329,7 @@
   {
    "id": "2080-401-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Claudia Kiger",
    "nombre": "Suministro Placa Tibia Proximal",
@@ -2342,7 +2342,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
-   "falcon_gestion": "2026-12-29T10:46:03.547"
+   "falcon_gestion": "2026-12-30T16:03:53.6"
   },
   {
    "id": "1002772-159-LP26",
@@ -2401,7 +2401,7 @@
   {
    "id": "1057509-458-LP26",
    "linea": "Traumatología consumibles",
-   "estado": "Sin confirmar",
+   "estado": "Confirmada",
    "falcon": "En proceso",
    "vendedor": "Claudia Kiger",
    "nombre": "CONVENIO SUMINISTRO DE CLAVOS ENDOMEDULARES nat",
@@ -2414,7 +2414,7 @@
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Traumatología consumibles",
-   "falcon_gestion": "2026-12-29T10:42:12.25"
+   "falcon_gestion": "2026-12-30T16:04:19.193"
   },
   {
    "id": "1057402-246-LE26",
@@ -2617,8 +2617,8 @@
   {
    "id": "1979-254-LE26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Alan Osorio",
    "nombre": "245.26 “CONVENIO DE SUMINISTRO DE HISOPOS PARA SERVICIO DE ESTERILIZACION PARA NODO COSTERO: HOSPITAL NVA IMPERIAL”",
    "cliente": "SERVICIO DE SALUD ARAUCANIA SUR HOSPITAL DE NUEVA IMPERIAL",
@@ -2626,11 +2626,11 @@
    "f_foro": "2027-01-04T14:00",
    "f_cierre": "2027-01-11T16:00",
    "f_adjudicacion": "2027-04-09T20:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "5. No comercializado",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-30T09:44:23.433"
+   "falcon_gestion": "2026-12-30T16:03:16.84"
   }
  ]
 }
