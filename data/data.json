@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-31T12:13",
+ "generado": "2026-12-31T14:13",
  "fuente": "Falcon",
- "falcon_ok": "2026-12-31T12:13",
+ "falcon_ok": "2026-12-31T14:13",
  "version": 2,
  "licitaciones": [
   {
@@ -1753,8 +1753,8 @@
   {
    "id": "1057539-185-LP26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Eglys Ramirez",
    "nombre": "MTTO EQUIPOS CENTRAL DE COMPRESORES SOLI 2026-255",
    "cliente": "HOSPITAL PUERTO MONTT SERVICIO DE SALUD DEL RELONCAVI",
@@ -1762,11 +1762,11 @@
    "f_foro": "2026-12-25T15:00",
    "f_cierre": "2027-01-05T15:00",
    "f_adjudicacion": "2027-05-05T15:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "7. No se asiste a visita",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-16T12:36:16.813"
+   "falcon_gestion": "2026-12-31T12:36:53.887"
   },
   {
    "id": "3934-78-E226",
@@ -1807,8 +1807,8 @@
   {
    "id": "1057547-527-LP26",
    "linea": "Esterilización consumibles",
-   "estado": "Confirmada",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Daniela Munoz",
    "nombre": "CONVENIO SUMINISTRO DE INSUMOS PARA ESTERILIZACIÓN",
    "cliente": "SERVICIO DE SALUD VALDIVIA HOSPITAL BASE",
@@ -1816,11 +1816,11 @@
    "f_foro": "2026-12-28T09:00",
    "f_cierre": "2027-01-05T19:00",
    "f_adjudicacion": "2027-04-15T19:59",
-   "motivo_descarte": "",
+   "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Esterilización consumibles",
-   "falcon_gestion": "2026-12-21T09:11:03.01"
+   "falcon_gestion": "2026-12-31T12:36:07.207"
   },
   {
    "id": "980313-57-LE26",
@@ -2203,8 +2203,8 @@
   {
    "id": "1057472-171-LE26",
    "linea": "Endoscopía consumibles",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Cesibel Sevilla",
    "nombre": "Suministro de Insumos de Cirugía",
    "cliente": "Hospital Clínico Metropolitano El Carmen Doctor Luis Valentín Ferrada",
@@ -2212,11 +2212,11 @@
    "f_foro": "2026-12-28T18:00",
    "f_cierre": "2027-01-05T18:00",
    "f_adjudicacion": "2027-03-05T18:00",
-   "motivo_descarte": "",
+   "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Endoscopía consumibles",
-   "falcon_gestion": "2026-12-23T11:50:40.33"
+   "falcon_gestion": "2026-12-31T12:42:47.53"
   },
   {
    "id": "1002772-156-LR26",
@@ -2473,8 +2473,8 @@
   {
    "id": "580075-18-LE26",
    "linea": "Contrato Mantenimiento",
-   "estado": "Sin confirmar",
-   "falcon": "En proceso",
+   "estado": "Descartada",
+   "falcon": "Eliminada",
    "vendedor": "Mantenimiento Tecservice",
    "nombre": "MANTENCION Y REPARACION DE EQUIPOS DENTALES 2027",
    "cliente": "I MUNICIPALIDAD DE LITUECHE",
@@ -2482,11 +2482,11 @@
    "f_foro": "2027-01-01T14:55",
    "f_cierre": "2027-01-08T10:02",
    "f_adjudicacion": "2027-01-18T10:03",
-   "motivo_descarte": "",
+   "motivo_descarte": "2. Por EETT",
    "adjudicada": "",
    "motivo_no_adj": "",
    "falcon_linea": "Contrato Mantenimiento",
-   "falcon_gestion": "2026-12-30T09:24:42.017"
+   "falcon_gestion": "2026-12-31T12:46:53.277"
   },
   {
    "id": "1058900-16-LE26",
